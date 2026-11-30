@@ -78,7 +78,7 @@ export function createApp() {
 
   // Serve React frontend in production
   if (env.NODE_ENV === 'production') {
-    const frontendDist = path.resolve(__dirname, '../../frontend/dist');
+    const frontendDist = path.resolve(__dirname, '../public');
     app.use(express.static(frontendDist));
     // Catch-all: send index.html for any non-API route (React Router support)
     app.get('*', (_req, res) => {
