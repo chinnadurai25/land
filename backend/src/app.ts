@@ -61,10 +61,6 @@ export function createApp() {
     app.use('/api/v1/media', express.static(getLocalUploadRoot()));
   }
 
-  app.get('/', (_req, res) => {
-    res.json({ status: 'ok', service: 'landnest-api', version: '1.0.0' });
-  });
-
   app.get('/api/v1/health', (_req, res) => {
     res.json({ status: 'ok', service: 'landnest-api' });
   });
