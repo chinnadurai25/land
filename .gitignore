@@ -11,10 +11,10 @@ backend/node_modules/
 frontend/node_modules/
 
 # Build outputs
-# Both backend/dist and frontend/dist are built locally and committed.
-# Hostinger serves them directly — no compilation happens on the server.
-dist/
+# backend/dist and frontend/dist are built locally and committed for Hostinger deployment
 build/
+# Ignore any other stray dist folders but NOT backend/dist or frontend/dist
+frontend/node_modules/dist/
 
 # Logs & OS
 *.log
