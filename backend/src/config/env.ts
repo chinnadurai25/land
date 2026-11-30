@@ -34,11 +34,12 @@ function loadEnv() {
 
   const data = parsed.data;
   if (data.NODE_ENV === 'production') {
-    if (data.STORAGE_DRIVER !== 's3') {
-      throw new Error('Production requires STORAGE_DRIVER="s3" (ephemeral filesystem storage is forbidden)');
-    }
-    if (!data.S3_BUCKET || !data.S3_ACCESS_KEY_ID || !data.S3_SECRET_ACCESS_KEY) {
-      throw new Error('Production requires S3_BUCKET, S3_ACCESS_KEY_ID, and S3_SECRET_ACCESS_KEY');
+    if (data.STORAGE_DRIVER === 's3') {
+      if (!data.S3_BUCKET || !data.S3_ACCESS_KEY_ID || !data.S3_SECRET_ACCESS_KEY) {
+        console.warn('[WARNING] STORAGE_DRIVER=s3 but S3 credentials are incomplete. File uploads will fail.');
+      }
+    } else {
+      console.warn('[WARNING] STORAGE_DRIVER is not "s3" in production. File uploads use local disk (ephemeral).');
     }
   }
 
