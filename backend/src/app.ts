@@ -3,6 +3,8 @@ import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { env } from './config/env.js';
 import { errorHandler } from './lib/errors.js';
 import { attachSessionUser, csrfProtection } from './middleware/auth.js';
@@ -12,6 +14,9 @@ import { inquiriesRouter } from './routes/inquiries.routes.js';
 import { favoritesRouter } from './routes/favorites.routes.js';
 import { adminRouter } from './routes/admin.routes.js';
 import { getLocalUploadRoot } from './services/storage.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export function createApp() {
   const app = express();
@@ -74,5 +79,16 @@ export function createApp() {
   app.use('/api/v1/admin', adminRouter);
 
   app.use(errorHandler);
+
+  // Serve React frontend in production
+  if (env.NODE_ENV === 'production') {
+    const frontendDist = path.resolve(__dirname, '../../frontend/dist');
+    app.use(express.static(frontendDist));
+    // Catch-all: send index.html for any non-API route (React Router support)
+    app.get('*', (_req, res) => {
+      res.sendFile(path.join(frontendDist, 'index.html'));
+    });
+  }
+
   return app;
 }
