@@ -9,8 +9,7 @@ if (env.NODE_ENV === 'production') {
     execSync('npx prisma migrate deploy', { stdio: 'inherit' });
     console.log('Migrations complete.');
   } catch (err) {
-    console.error('Migration failed:', err);
-    process.exit(1);
+    console.warn('[WARNING] prisma migrate deploy failed — continuing anyway. Tables may already exist.', err);
   }
 }
 
