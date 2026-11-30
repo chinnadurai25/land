@@ -11,10 +11,11 @@ backend/node_modules/
 frontend/node_modules/
 
 # Build outputs
+# backend/dist is generated on Hostinger by postinstall (prisma generate && tsc)
+# frontend/dist is built locally and committed so Hostinger can serve it
 dist/
 build/
 backend/dist/
-frontend/dist/
 
 # Logs & OS
 *.log
