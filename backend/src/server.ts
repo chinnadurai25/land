@@ -1,5 +1,18 @@
 import { env } from './config/env.js';
 import { createApp } from './app.js';
+import { execSync } from 'child_process';
+
+// Run DB migrations automatically on startup in production
+if (env.NODE_ENV === 'production') {
+  try {
+    console.log('Running Prisma migrations...');
+    execSync('npx prisma migrate deploy', { stdio: 'inherit' });
+    console.log('Migrations complete.');
+  } catch (err) {
+    console.error('Migration failed:', err);
+    process.exit(1);
+  }
+}
 
 const app = createApp();
 
