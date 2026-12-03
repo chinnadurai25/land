@@ -38,7 +38,7 @@ export const PUBLICATION_STATUS_META: Record<
 > = {
   DRAFT: {
     label: 'Draft saved',
-    badgeClass: 'bg-[#EEF1E8] text-[#1F3229] border-[#C5D1C1]',
+    badgeClass: 'bg-[#E7F5EE] text-[#123326] border-[#C6E2D3]',
   },
   PENDING_REVIEW: {
     label: 'Submitted for review',
@@ -46,7 +46,7 @@ export const PUBLICATION_STATUS_META: Record<
   },
   PUBLISHED: {
     label: 'Published',
-    badgeClass: 'bg-[#245B45] text-white border-[#245B45]',
+    badgeClass: 'bg-[#1B7A56] text-white border-[#1B7A56]',
   },
   REJECTED: {
     label: 'Changes required',

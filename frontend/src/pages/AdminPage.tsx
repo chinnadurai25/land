@@ -45,7 +45,7 @@ const ACCOUNT_STATUS_BADGES: Record<AccountStatus, { label: string; badgeClass: 
   },
   APPROVED: {
     label: 'Approved',
-    badgeClass: 'bg-[#245B45] text-white border-[#245B45]',
+    badgeClass: 'bg-[#1B7A56] text-white border-[#1B7A56]',
   },
   REJECTED: {
     label: 'Rejected',
@@ -325,7 +325,7 @@ export function AdminPage() {
 
   if (authLoading) {
     return (
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 py-16 text-center text-[17px]">
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 py-16 text-center text-[16.83px]">
         Verifying administrator session...
       </main>
     );
@@ -334,30 +334,30 @@ export function AdminPage() {
   if (!user) {
     return (
       <main className="mx-auto max-w-lg px-4 sm:px-6 py-12 sm:py-16">
-        <div className="rounded-[28px] border border-[#D3DDD0] bg-white p-6 sm:p-9 shadow-sm space-y-6">
+        <div className="rounded-[28px] border border-[#C6E2D3] bg-white p-6 sm:p-9 shadow-sm space-y-6">
           <div className="text-center space-y-2">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#EEF1E8] text-[#245B45]">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E7F5EE] text-[#1B7A56]">
               <ShieldCheck className="h-7 w-7" aria-hidden="true" />
             </span>
-            <p className="text-[14px] font-bold uppercase tracking-wide text-[#245B45]">
+            <p className="text-[13.86px] font-bold uppercase tracking-wide text-[#1B7A56]">
               LANDNEST ADMIN PORTAL
             </p>
-            <h1 className="text-[24px] sm:text-[28px] font-bold text-[#1F3229]">
+            <h1 className="text-[23.76px] sm:text-[27.72px] font-bold text-[#123326]">
               Administrator Sign In
             </h1>
-            <p className="text-[15px] text-[#666666]">
+            <p className="text-[14.85px] text-[#52675D]">
               Manage user registrations, approve properties, and monitor platform activity.
             </p>
           </div>
 
           <form onSubmit={handleAdminSignIn} className="space-y-4">
             <div>
-              <label htmlFor="admin-login-email" className="block mb-1.5 text-[14px] font-bold">
+              <label htmlFor="admin-login-email" className="block mb-1.5 text-[13.86px] font-bold">
                 Admin Email
               </label>
               <div className="relative">
                 <Mail
-                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#245B45]"
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#1B7A56]"
                   aria-hidden="true"
                 />
                 <input
@@ -367,18 +367,18 @@ export function AdminPage() {
                   value={adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
                   placeholder="Enter administrator email"
-                  className="min-h-[50px] w-full rounded-2xl border border-[#D3DDD0] bg-[#FAF9F5] pl-12 pr-4 text-[16px]"
+                  className="min-h-[50px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[15.84px]"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="admin-login-password" className="block mb-1.5 text-[14px] font-bold">
+              <label htmlFor="admin-login-password" className="block mb-1.5 text-[13.86px] font-bold">
                 Password
               </label>
               <div className="relative">
                 <Lock
-                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#245B45]"
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#1B7A56]"
                   aria-hidden="true"
                 />
                 <input
@@ -388,7 +388,7 @@ export function AdminPage() {
                   value={adminPassword}
                   onChange={(e) => setAdminPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="min-h-[50px] w-full rounded-2xl border border-[#D3DDD0] bg-[#FAF9F5] pl-12 pr-4 text-[16px]"
+                  className="min-h-[50px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[15.84px]"
                 />
               </div>
             </div>
@@ -396,7 +396,7 @@ export function AdminPage() {
             {loginError && (
               <p
                 role="alert"
-                className="rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[14px] font-bold text-[#8A4A18]"
+                className="rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[13.86px] font-bold text-[#8A4A18]"
               >
                 {loginError}
               </p>
@@ -405,7 +405,7 @@ export function AdminPage() {
             <button
               type="submit"
               disabled={signingIn}
-              className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#245B45] px-6 py-3 text-[16px] font-bold text-white transition hover:bg-[#173E2F] disabled:opacity-60"
+              className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#1B7A56] px-6 py-3 text-[15.84px] font-bold text-white transition hover:bg-[#0F766E] disabled:opacity-60"
             >
               {signingIn ? 'Signing In...' : 'Open Admin Dashboard'}
             </button>
@@ -419,15 +419,15 @@ export function AdminPage() {
     return (
       <main className="mx-auto max-w-2xl px-4 sm:px-6 py-16">
         <div className="rounded-[28px] border border-[#D8B490] bg-[#FDF3E7] p-8 sm:p-10 text-center space-y-4">
-          <h1 className="text-[24px] font-bold text-[#8A4A18]">Access Restricted</h1>
-          <p className="text-[16px] text-[#1F3229]">
+          <h1 className="text-[23.76px] font-bold text-[#8A4A18]">Access Restricted</h1>
+          <p className="text-[15.84px] text-[#123326]">
             Signed in as <strong>{user.email}</strong>, which does not have administrator
             privileges.
           </p>
           <button
             type="button"
             onClick={() => void logout()}
-            className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#245B45] px-6 py-2.5 text-[15px] font-bold text-white hover:bg-[#173E2F]"
+            className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#1B7A56] px-6 py-2.5 text-[14.85px] font-bold text-white hover:bg-[#0F766E]"
           >
             Sign Out &amp; Switch Account
           </button>
@@ -447,14 +447,14 @@ export function AdminPage() {
     <main className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-[14px] font-bold uppercase tracking-wide text-[#245B45]">
+          <p className="text-[13.86px] font-bold uppercase tracking-wide text-[#1B7A56]">
             LANDNEST ADMIN CONTROL
           </p>
-          <h1 className="text-[26px] sm:text-[34px] font-bold text-[#1F3229]">
+          <h1 className="text-[25.74px] sm:text-[33.66px] font-bold text-[#123326]">
             Administrator Dashboard
           </h1>
-          <p className="text-[15px] text-[#666666]">
-            Signed in as <strong className="text-[#1F3229]">{user.email}</strong>
+          <p className="text-[14.85px] text-[#52675D]">
+            Signed in as <strong className="text-[#123326]">{user.email}</strong>
           </p>
         </div>
       </div>
@@ -465,29 +465,29 @@ export function AdminPage() {
           aria-label="Platform statistics"
           className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"
         >
-          <div className="rounded-[24px] border border-[#D3DDD0] bg-[#FDF3E7] p-5">
-            <p className="text-[14px] text-[#8A4A18] font-bold">Pending Users</p>
-            <p className="mt-1 text-[26px] font-bold text-[#8A4A18]">{stats.pendingUsers}</p>
+          <div className="rounded-[24px] border border-[#C6E2D3] bg-[#FDF3E7] p-5">
+            <p className="text-[13.86px] text-[#8A4A18] font-bold">Pending Users</p>
+            <p className="mt-1 text-[25.74px] font-bold text-[#8A4A18]">{stats.pendingUsers}</p>
           </div>
-          <div className="rounded-[24px] border border-[#D3DDD0] bg-white p-5">
-            <p className="text-[14px] text-[#666666]">Total Users</p>
-            <p className="mt-1 text-[26px] font-bold text-[#245B45]">{stats.totalUsers}</p>
+          <div className="rounded-[24px] border border-[#C6E2D3] bg-white p-5">
+            <p className="text-[13.86px] text-[#52675D]">Total Users</p>
+            <p className="mt-1 text-[25.74px] font-bold text-[#1B7A56]">{stats.totalUsers}</p>
           </div>
-          <div className="rounded-[24px] border border-[#D3DDD0] bg-[#FDF3E7] p-5">
-            <p className="text-[14px] text-[#8A4A18] font-bold">Pending Properties</p>
-            <p className="mt-1 text-[26px] font-bold text-[#8A4A18]">
+          <div className="rounded-[24px] border border-[#C6E2D3] bg-[#FDF3E7] p-5">
+            <p className="text-[13.86px] text-[#8A4A18] font-bold">Pending Properties</p>
+            <p className="mt-1 text-[25.74px] font-bold text-[#8A4A18]">
               {stats.pendingReviewListings}
             </p>
           </div>
-          <div className="rounded-[24px] border border-[#D3DDD0] bg-white p-5">
-            <p className="text-[14px] text-[#666666]">Published Listings</p>
-            <p className="mt-1 text-[26px] font-bold text-[#245B45]">
+          <div className="rounded-[24px] border border-[#C6E2D3] bg-white p-5">
+            <p className="text-[13.86px] text-[#52675D]">Published Listings</p>
+            <p className="mt-1 text-[25.74px] font-bold text-[#1B7A56]">
               {stats.publishedListings}
             </p>
           </div>
-          <div className="col-span-2 md:col-span-1 rounded-[24px] border border-[#D3DDD0] bg-[#EEF1E8] p-5">
-            <p className="text-[14px] text-[#1F3229] font-bold">New Inquiries</p>
-            <p className="mt-1 text-[26px] font-bold text-[#245B45]">{stats.newInquiries}</p>
+          <div className="col-span-2 md:col-span-1 rounded-[24px] border border-[#C6E2D3] bg-[#E7F5EE] p-5">
+            <p className="text-[13.86px] text-[#123326] font-bold">New Inquiries</p>
+            <p className="mt-1 text-[25.74px] font-bold text-[#1B7A56]">{stats.newInquiries}</p>
           </div>
         </section>
       )}
@@ -497,10 +497,10 @@ export function AdminPage() {
         <button
           type="button"
           onClick={() => setTab('users')}
-          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[16px] font-bold ${
+          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[15.84px] font-bold ${
             tab === 'users'
-              ? 'bg-[#245B45] text-white'
-              : 'border border-[#D3DDD0] bg-white text-[#1F3229]'
+              ? 'bg-[#1B7A56] text-white'
+              : 'border border-[#C6E2D3] bg-white text-[#123326]'
           }`}
         >
           <Users className="h-5 w-5" aria-hidden="true" />
@@ -510,10 +510,10 @@ export function AdminPage() {
         <button
           type="button"
           onClick={() => setTab('moderation')}
-          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[16px] font-bold ${
+          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[15.84px] font-bold ${
             tab === 'moderation'
-              ? 'bg-[#245B45] text-white'
-              : 'border border-[#D3DDD0] bg-white text-[#1F3229]'
+              ? 'bg-[#1B7A56] text-white'
+              : 'border border-[#C6E2D3] bg-white text-[#123326]'
           }`}
         >
           <ClipboardList className="h-5 w-5" aria-hidden="true" />
@@ -523,10 +523,10 @@ export function AdminPage() {
         <button
           type="button"
           onClick={() => setTab('inquiries')}
-          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[16px] font-bold ${
+          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[15.84px] font-bold ${
             tab === 'inquiries'
-              ? 'bg-[#245B45] text-white'
-              : 'border border-[#D3DDD0] bg-white text-[#1F3229]'
+              ? 'bg-[#1B7A56] text-white'
+              : 'border border-[#C6E2D3] bg-white text-[#123326]'
           }`}
         >
           <MessageSquare className="h-5 w-5" aria-hidden="true" />
@@ -536,10 +536,10 @@ export function AdminPage() {
         <button
           type="button"
           onClick={() => setTab('audit')}
-          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[16px] font-bold ${
+          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[15.84px] font-bold ${
             tab === 'audit'
-              ? 'bg-[#245B45] text-white'
-              : 'border border-[#D3DDD0] bg-white text-[#1F3229]'
+              ? 'bg-[#1B7A56] text-white'
+              : 'border border-[#C6E2D3] bg-white text-[#123326]'
           }`}
         >
           <ShieldCheck className="h-5 w-5" aria-hidden="true" />
@@ -550,9 +550,9 @@ export function AdminPage() {
       {feedback && (
         <p
           role="status"
-          className={`rounded-2xl border px-5 py-3.5 text-[14px] sm:text-[16px] font-bold ${
+          className={`rounded-2xl border px-5 py-3.5 text-[13.86px] sm:text-[15.84px] font-bold ${
             feedback.type === 'success'
-              ? 'border-[#245B45] bg-[#EEF1E8] text-[#1F3229]'
+              ? 'border-[#1B7A56] bg-[#E7F5EE] text-[#123326]'
               : 'border-[#D8B490] bg-[#FDF3E7] text-[#8A4A18]'
           }`}
         >
@@ -561,7 +561,7 @@ export function AdminPage() {
       )}
 
       {loadingData ? (
-        <p className="text-[16px] text-[#666666]">Loading management records...</p>
+        <p className="text-[15.84px] text-[#52675D]">Loading management records...</p>
       ) : tab === 'users' ? (
         <div className="space-y-5">
           {/* User Status Filters */}
@@ -571,10 +571,10 @@ export function AdminPage() {
                 key={status}
                 type="button"
                 onClick={() => setUserFilter(status)}
-                className={`min-h-[40px] rounded-full border px-4 py-1.5 text-[14px] font-bold ${
+                className={`min-h-[40px] rounded-full border px-4 py-1.5 text-[13.86px] font-bold ${
                   userFilter === status
-                    ? 'border-[#245B45] bg-[#245B45] text-white'
-                    : 'border-[#D3DDD0] bg-white text-[#1F3229] hover:bg-[#EEF1E8]'
+                    ? 'border-[#1B7A56] bg-[#1B7A56] text-white'
+                    : 'border-[#C6E2D3] bg-white text-[#123326] hover:bg-[#E7F5EE]'
                 }`}
               >
                 {status === 'ALL'
@@ -592,57 +592,57 @@ export function AdminPage() {
               return (
                 <article
                   key={u.id}
-                  className="rounded-[24px] border border-[#D3DDD0] bg-white p-5 space-y-3 shadow-sm"
+                  className="rounded-[24px] border border-[#C6E2D3] bg-white p-5 space-y-3 shadow-sm"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className={`inline-flex rounded-full border px-3 py-0.5 text-[13px] font-bold ${accBadge.badgeClass}`}
+                          className={`inline-flex rounded-full border px-3 py-0.5 text-[12.87px] font-bold ${accBadge.badgeClass}`}
                         >
                           {accBadge.label}
                         </span>
-                        <span className="rounded-full bg-[#EEF1E8] px-3 py-0.5 text-[13px] font-bold text-[#245B45]">
+                        <span className="rounded-full bg-[#E7F5EE] px-3 py-0.5 text-[12.87px] font-bold text-[#1B7A56]">
                           {u.role}
                         </span>
                       </div>
-                      <h2 className="mt-2 text-[20px] font-bold text-[#1F3229]">{u.fullName}</h2>
+                      <h2 className="mt-2 text-[19.8px] font-bold text-[#123326]">{u.fullName}</h2>
                     </div>
                     <button
                       type="button"
                       onClick={() => void handleInspectUser(u.id)}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#D3DDD0] bg-[#FAF9F5] px-3.5 py-1.5 text-[14px] font-bold text-[#1F3229] hover:bg-[#EEF1E8]"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#C6E2D3] bg-[#F7FBF8] px-3.5 py-1.5 text-[13.86px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
                     >
-                      <Eye className="h-4 w-4 text-[#245B45]" aria-hidden="true" />
+                      <Eye className="h-4 w-4 text-[#1B7A56]" aria-hidden="true" />
                       <span>Monitor</span>
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[14px] text-[#666666] bg-[#FAF9F5] rounded-2xl p-3.5 border border-[#EEF1E8]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13.86px] text-[#52675D] bg-[#F7FBF8] rounded-2xl p-3.5 border border-[#E7F5EE]">
                     <p className="break-all">
-                      <strong className="text-[#1F3229]">Email:</strong> {u.email}
+                      <strong className="text-[#123326]">Email:</strong> {u.email}
                     </p>
                     <p>
-                      <strong className="text-[#1F3229]">Phone:</strong> {u.phone}
+                      <strong className="text-[#123326]">Phone:</strong> {u.phone}
                     </p>
                     <p>
-                      <strong className="text-[#1F3229]">Registered:</strong>{' '}
+                      <strong className="text-[#123326]">Registered:</strong>{' '}
                       {new Date(u.createdAt).toLocaleDateString('en-IN')}
                     </p>
                     <p>
-                      <strong className="text-[#1F3229]">Last Login:</strong>{' '}
+                      <strong className="text-[#123326]">Last Login:</strong>{' '}
                       {u.lastLoginAt
                         ? new Date(u.lastLoginAt).toLocaleString('en-IN')
                         : 'Never signed in'}
                     </p>
-                    <p className="sm:col-span-2 font-bold text-[#1F3229]">
+                    <p className="sm:col-span-2 font-bold text-[#123326]">
                       {u._count.properties} listings • {u._count.inquiries} inquiries •{' '}
                       {u._count.favorites} saved
                     </p>
                   </div>
 
                   {u.accountReviewNote && (
-                    <p className="rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-3.5 py-2 text-[14px] text-[#8A4A18]">
+                    <p className="rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-3.5 py-2 text-[13.86px] text-[#8A4A18]">
                       <strong>Note:</strong> {u.accountReviewNote}
                     </p>
                   )}
@@ -653,7 +653,7 @@ export function AdminPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenUserStatus(u, 'APPROVED')}
-                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#245B45] px-4 py-1.5 text-[14px] font-bold text-white hover:bg-[#173E2F]"
+                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#1B7A56] px-4 py-1.5 text-[13.86px] font-bold text-white hover:bg-[#0F766E]"
                         >
                           <UserCheck className="h-4 w-4" aria-hidden="true" />
                           <span>Approve User</span>
@@ -663,7 +663,7 @@ export function AdminPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenUserStatus(u, 'REJECTED')}
-                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-1.5 text-[14px] font-bold text-[#8A4A18]"
+                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-1.5 text-[13.86px] font-bold text-[#8A4A18]"
                         >
                           <UserX className="h-4 w-4" aria-hidden="true" />
                           <span>Reject User</span>
@@ -686,10 +686,10 @@ export function AdminPage() {
                   key={status}
                   type="button"
                   onClick={() => setPropertyFilter(status)}
-                  className={`min-h-[40px] rounded-full border px-4 py-1.5 text-[14px] font-bold ${
+                  className={`min-h-[40px] rounded-full border px-4 py-1.5 text-[13.86px] font-bold ${
                     propertyFilter === status
-                      ? 'border-[#245B45] bg-[#245B45] text-white'
-                      : 'border-[#D3DDD0] bg-white text-[#1F3229] hover:bg-[#EEF1E8]'
+                      ? 'border-[#1B7A56] bg-[#1B7A56] text-white'
+                      : 'border-[#C6E2D3] bg-white text-[#123326] hover:bg-[#E7F5EE]'
                   }`}
                 >
                   {status === 'ALL'
@@ -708,71 +708,71 @@ export function AdminPage() {
               return (
                 <article
                   key={prop.id}
-                  className="rounded-[24px] border border-[#D3DDD0] bg-white p-5 space-y-4 shadow-sm"
+                  className="rounded-[24px] border border-[#C6E2D3] bg-white p-5 space-y-4 shadow-sm"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <span
-                        className={`inline-flex rounded-full border px-3 py-1 text-[14px] font-bold ${statusMeta.badgeClass}`}
+                        className={`inline-flex rounded-full border px-3 py-1 text-[13.86px] font-bold ${statusMeta.badgeClass}`}
                       >
                         {statusMeta.label}
                       </span>
-                      <h2 className="mt-2 text-[20px] font-bold text-[#1F3229]">{prop.title}</h2>
-                      <p className="text-[14px] text-[#666666]">
+                      <h2 className="mt-2 text-[19.8px] font-bold text-[#123326]">{prop.title}</h2>
+                      <p className="text-[13.86px] text-[#52675D]">
                         {formatLocationLine(prop.location.locality, prop.location.city)} •{' '}
                         {PROPERTY_TYPE_LABELS[prop.propertyType]}
                       </p>
                     </div>
 
-                    <p className="text-[20px] font-bold text-[#245B45]">
+                    <p className="text-[19.8px] font-bold text-[#1B7A56]">
                       {formatPropertyPrice(prop.price, prop.listingPurpose, prop.rentPeriod)}
                     </p>
                   </div>
 
                   {/* Property Validation Specs */}
-                  <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#EEF1E8] bg-[#FAF9F5] p-3.5 text-[14px]">
+                  <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#E7F5EE] bg-[#F7FBF8] p-3.5 text-[13.86px]">
                     <p>
-                      <strong className="text-[#1F3229]">Area:</strong>{' '}
+                      <strong className="text-[#123326]">Area:</strong>{' '}
                       {formatSqFt(prop.totalAreaSqFt)} ({prop.areaInCents} cents)
                     </p>
                     <p>
-                      <strong className="text-[#1F3229]">Rate:</strong> {formatINR(prop.pricePerSqFt)}
+                      <strong className="text-[#123326]">Rate:</strong> {formatINR(prop.pricePerSqFt)}
                       /sq.ft
                     </p>
                     <p>
-                      <strong className="text-[#1F3229]">Facing:</strong>{' '}
+                      <strong className="text-[#123326]">Facing:</strong>{' '}
                       {FACING_LABELS[prop.facingDirection]}
                     </p>
                     <p>
-                      <strong className="text-[#1F3229]">Road:</strong> {prop.roadWidth}
+                      <strong className="text-[#123326]">Road:</strong> {prop.roadWidth}
                     </p>
                     <p className="col-span-2">
-                      <strong className="text-[#1F3229]">Landmark:</strong> {prop.landmark}
+                      <strong className="text-[#123326]">Landmark:</strong> {prop.landmark}
                     </p>
                     <p className="col-span-2">
-                      <strong className="text-[#1F3229]">Approval:</strong>{' '}
+                      <strong className="text-[#123326]">Approval:</strong>{' '}
                       {APPROVAL_LABELS[prop.approvalStatus]}
                       {prop.approvalReference ? ` (${prop.approvalReference})` : ''}
                     </p>
                     <p className="col-span-2">
-                      <strong className="text-[#1F3229]">Photos:</strong> {prop.images.length} uploaded
+                      <strong className="text-[#123326]">Photos:</strong> {prop.images.length} uploaded
                     </p>
                   </div>
 
-                  <p className="text-[14px] text-[#666666] line-clamp-2">{prop.description}</p>
+                  <p className="text-[13.86px] text-[#52675D] line-clamp-2">{prop.description}</p>
 
                   {prop.owner && (
-                    <p className="text-[14px] text-[#666666]">
-                      Owner: <strong className="text-[#1F3229]">{prop.owner.fullName}</strong> (
+                    <p className="text-[13.86px] text-[#52675D]">
+                      Owner: <strong className="text-[#123326]">{prop.owner.fullName}</strong> (
                       {prop.owner.phone})
                     </p>
                   )}
 
-                  <div className="flex flex-wrap gap-2.5 pt-2 border-t border-[#EEF1E8]">
+                  <div className="flex flex-wrap gap-2.5 pt-2 border-t border-[#E7F5EE]">
                     <button
                       type="button"
                       onClick={() => handleOpenReview(prop, 'PUBLISHED')}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#245B45] px-4 py-2 text-[14px] font-bold text-white hover:bg-[#173E2F]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#1B7A56] px-4 py-2 text-[13.86px] font-bold text-white hover:bg-[#0F766E]"
                     >
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                       <span>Validate &amp; Approve</span>
@@ -781,7 +781,7 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={() => handleOpenReview(prop, 'REJECTED')}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-2 text-[14px] font-bold text-[#8A4A18]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-2 text-[13.86px] font-bold text-[#8A4A18]"
                     >
                       <XCircle className="h-4 w-4" aria-hidden="true" />
                       <span>Reject / Request Changes</span>
@@ -790,10 +790,10 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={() => void handleToggleFeatured(prop)}
-                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 text-[14px] font-bold ${
+                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 text-[13.86px] font-bold ${
                         prop.isFeatured
-                          ? 'border-[#245B45] bg-[#C8DC9F] text-[#183D2E]'
-                          : 'border-[#D3DDD0] bg-[#FAF9F5] text-[#1F3229]'
+                          ? 'border-[#1B7A56] bg-[#BFE8CF] text-[#123326]'
+                          : 'border-[#C6E2D3] bg-[#F7FBF8] text-[#123326]'
                       }`}
                     >
                       <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -803,7 +803,7 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={() => setDeleteTarget(prop)}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-2 text-[14px] font-bold text-[#8A4A18] hover:bg-[#F7E5CF]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-2 text-[13.86px] font-bold text-[#8A4A18] hover:bg-[#F7E5CF]"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                       <span>Delete</span>
@@ -819,16 +819,16 @@ export function AdminPage() {
           {inquiries.map((inq) => (
             <article
               key={inq.id}
-              className="rounded-[24px] border border-[#D3DDD0] bg-white p-5 space-y-3 shadow-sm"
+              className="rounded-[24px] border border-[#C6E2D3] bg-white p-5 space-y-3 shadow-sm"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-[18px] font-bold text-[#1F3229]">{inq.name}</h2>
-                  <p className="text-[14px] text-[#666666] break-all">
+                  <h2 className="text-[17.82px] font-bold text-[#123326]">{inq.name}</h2>
+                  <p className="text-[13.86px] text-[#52675D] break-all">
                     {inq.email} {inq.phone ? `• ${inq.phone}` : ''} • {inq.propertyType}
                   </p>
                   {inq.property && (
-                    <p className="text-[14px] font-bold text-[#245B45]">
+                    <p className="text-[13.86px] font-bold text-[#1B7A56]">
                       Property: {inq.property.title}
                     </p>
                   )}
@@ -840,14 +840,14 @@ export function AdminPage() {
                   onChange={(e) =>
                     void handleInquiryStatusChange(inq.id, e.target.value as InquiryStatus)
                   }
-                  className="min-h-[44px] rounded-full border border-[#D3DDD0] bg-[#FAF9F5] px-4 text-[14px] font-bold text-[#1F3229]"
+                  className="min-h-[44px] rounded-full border border-[#C6E2D3] bg-[#F7FBF8] px-4 text-[13.86px] font-bold text-[#123326]"
                 >
                   <option value="NEW">NEW</option>
                   <option value="CONTACTED">CONTACTED</option>
                   <option value="CLOSED">CLOSED</option>
                 </select>
               </div>
-              <p className="text-[16px] text-[#1F3229]">{inq.message}</p>
+              <p className="text-[15.84px] text-[#123326]">{inq.message}</p>
             </article>
           ))}
         </div>
@@ -856,15 +856,15 @@ export function AdminPage() {
           {auditLogs.map((log) => (
             <div
               key={log.id}
-              className="rounded-2xl border border-[#D3DDD0] bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+              className="rounded-2xl border border-[#C6E2D3] bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
             >
               <div>
-                <p className="text-[16px] font-bold text-[#1F3229]">
+                <p className="text-[15.84px] font-bold text-[#123326]">
                   {log.action} ({log.targetType})
                 </p>
-                <p className="text-[14px] text-[#666666]">{log.details}</p>
+                <p className="text-[13.86px] text-[#52675D]">{log.details}</p>
               </div>
-              <div className="text-[14px] text-[#666666]">
+              <div className="text-[13.86px] text-[#52675D]">
                 {log.admin.fullName} • {new Date(log.createdAt).toLocaleString('en-IN')}
               </div>
             </div>
@@ -886,26 +886,26 @@ export function AdminPage() {
         fullScreenMobile={false}
       >
         <div className="space-y-4">
-          <p className="text-[16px] text-[#1F3229]">
+          <p className="text-[15.84px] text-[#123326]">
             {reviewTarget?.decision === 'PUBLISHED'
               ? 'This will validate and publish the listing publicly across Landnest.'
               : 'Provide a clear review note explaining why the listing is rejected or needs updates.'}
           </p>
 
           {reviewTarget?.decision === 'PUBLISHED' && (
-            <label className="flex min-h-[44px] items-center gap-3 rounded-2xl border border-[#D3DDD0] bg-[#EEF1E8] px-4 py-3 text-[14px] font-bold text-[#1F3229]">
+            <label className="flex min-h-[44px] items-center gap-3 rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE] px-4 py-3 text-[13.86px] font-bold text-[#123326]">
               <input
                 type="checkbox"
                 checked={verifyApproval}
                 onChange={(e) => setVerifyApproval(e.target.checked)}
-                className="h-5 w-5 accent-[#245B45]"
+                className="h-5 w-5 accent-[#1B7A56]"
               />
               <span>Mark approval reference as reviewed / verified</span>
             </label>
           )}
 
           <div>
-            <label htmlFor="admin-review-note" className="block mb-1.5 text-[14px] font-bold">
+            <label htmlFor="admin-review-note" className="block mb-1.5 text-[13.86px] font-bold">
               Review Note {reviewTarget?.decision === 'REJECTED' ? '*' : '(Optional)'}
             </label>
             <textarea
@@ -915,7 +915,7 @@ export function AdminPage() {
               value={reviewNote}
               onChange={(e) => setReviewNote(e.target.value)}
               placeholder="Enter validation notes..."
-              className="w-full rounded-2xl border border-[#D3DDD0] bg-white p-3.5 text-[16px]"
+              className="w-full rounded-2xl border border-[#C6E2D3] bg-white p-3.5 text-[15.84px]"
             />
           </div>
 
@@ -923,7 +923,7 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => setReviewTarget(null)}
-              className="min-h-[48px] flex-1 rounded-full border border-[#D3DDD0] bg-white px-5 py-2.5 text-[16px] font-bold text-[#1F3229]"
+              className="min-h-[48px] flex-1 rounded-full border border-[#C6E2D3] bg-white px-5 py-2.5 text-[15.84px] font-bold text-[#123326]"
             >
               Cancel
             </button>
@@ -931,9 +931,9 @@ export function AdminPage() {
               type="button"
               disabled={submittingReview}
               onClick={() => void handleConfirmReview()}
-              className={`min-h-[48px] flex-1 rounded-full px-5 py-2.5 text-[16px] font-bold text-white disabled:opacity-60 ${
+              className={`min-h-[48px] flex-1 rounded-full px-5 py-2.5 text-[15.84px] font-bold text-white disabled:opacity-60 ${
                 reviewTarget?.decision === 'PUBLISHED'
-                  ? 'bg-[#245B45] hover:bg-[#173E2F]'
+                  ? 'bg-[#1B7A56] hover:bg-[#0F766E]'
                   : 'bg-[#8A4A18]'
               }`}
             >
@@ -961,14 +961,14 @@ export function AdminPage() {
         fullScreenMobile={false}
       >
         <div className="space-y-4">
-          <p className="text-[16px] text-[#1F3229]">
+          <p className="text-[15.84px] text-[#123326]">
             {userReviewTarget?.accountStatus === 'APPROVED'
               ? 'Approving this account allows the user to sign in, submit properties, and save favorites.'
               : 'Rejecting this account blocks sign-in and revokes any active sessions.'}
           </p>
 
           <div>
-            <label htmlFor="user-review-note" className="block mb-1.5 text-[14px] font-bold">
+            <label htmlFor="user-review-note" className="block mb-1.5 text-[13.86px] font-bold">
               Admin Note {userReviewTarget?.accountStatus === 'REJECTED' ? '*' : '(Optional)'}
             </label>
             <textarea
@@ -978,7 +978,7 @@ export function AdminPage() {
               value={userReviewNote}
               onChange={(e) => setUserReviewNote(e.target.value)}
               placeholder="Reason or verification note..."
-              className="w-full rounded-2xl border border-[#D3DDD0] bg-white p-3.5 text-[16px]"
+              className="w-full rounded-2xl border border-[#C6E2D3] bg-white p-3.5 text-[15.84px]"
             />
           </div>
 
@@ -986,7 +986,7 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => setUserReviewTarget(null)}
-              className="min-h-[48px] flex-1 rounded-full border border-[#D3DDD0] bg-white px-5 py-2.5 text-[16px] font-bold text-[#1F3229]"
+              className="min-h-[48px] flex-1 rounded-full border border-[#C6E2D3] bg-white px-5 py-2.5 text-[15.84px] font-bold text-[#123326]"
             >
               Cancel
             </button>
@@ -994,9 +994,9 @@ export function AdminPage() {
               type="button"
               disabled={submittingUserStatus}
               onClick={() => void handleConfirmUserStatus()}
-              className={`min-h-[48px] flex-1 rounded-full px-5 py-2.5 text-[16px] font-bold text-white disabled:opacity-60 ${
+              className={`min-h-[48px] flex-1 rounded-full px-5 py-2.5 text-[15.84px] font-bold text-white disabled:opacity-60 ${
                 userReviewTarget?.accountStatus === 'APPROVED'
-                  ? 'bg-[#245B45] hover:bg-[#173E2F]'
+                  ? 'bg-[#1B7A56] hover:bg-[#0F766E]'
                   : 'bg-[#8A4A18]'
               }`}
             >
@@ -1020,10 +1020,10 @@ export function AdminPage() {
         fullScreenMobile
       >
         {activityLoading || !activityData ? (
-          <p className="text-[16px] text-[#666666]">Loading user activity...</p>
+          <p className="text-[15.84px] text-[#52675D]">Loading user activity...</p>
         ) : (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#D3DDD0] bg-[#EEF1E8] p-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[14px]">
+            <div className="rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE] p-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13.86px]">
               <p>
                 <strong>Name:</strong> {activityData.user.fullName}
               </p>
@@ -1049,27 +1049,27 @@ export function AdminPage() {
             </div>
 
             <div>
-              <h3 className="text-[18px] font-bold text-[#1F3229] mb-2">
+              <h3 className="text-[17.82px] font-bold text-[#123326] mb-2">
                 Submitted Properties ({activityData.properties.length})
               </h3>
               {activityData.properties.length === 0 ? (
-                <p className="text-[14px] text-[#666666]">No properties submitted by this user.</p>
+                <p className="text-[13.86px] text-[#52675D]">No properties submitted by this user.</p>
               ) : (
                 <div className="space-y-2.5">
                   {activityData.properties.map((p) => (
                     <div
                       key={p.id}
-                      className="rounded-2xl border border-[#D3DDD0] bg-white p-4 flex flex-wrap items-center justify-between gap-2"
+                      className="rounded-2xl border border-[#C6E2D3] bg-white p-4 flex flex-wrap items-center justify-between gap-2"
                     >
                       <div>
-                        <p className="text-[16px] font-bold text-[#1F3229]">{p.title}</p>
-                        <p className="text-[14px] text-[#666666]">
+                        <p className="text-[15.84px] font-bold text-[#123326]">{p.title}</p>
+                        <p className="text-[13.86px] text-[#52675D]">
                           {formatLocationLine(p.location.locality, p.location.city)} •{' '}
                           {formatPropertyPrice(p.price, p.listingPurpose, p.rentPeriod)}
                         </p>
                       </div>
                       <span
-                        className={`rounded-full border px-3 py-1 text-[13px] font-bold ${
+                        className={`rounded-full border px-3 py-1 text-[12.87px] font-bold ${
                           PUBLICATION_STATUS_META[p.publicationStatus].badgeClass
                         }`}
                       >
@@ -1082,22 +1082,22 @@ export function AdminPage() {
             </div>
 
             <div>
-              <h3 className="text-[18px] font-bold text-[#1F3229] mb-2">
+              <h3 className="text-[17.82px] font-bold text-[#123326] mb-2">
                 Inquiries Sent ({activityData.inquiries.length})
               </h3>
               {activityData.inquiries.length === 0 ? (
-                <p className="text-[14px] text-[#666666]">No inquiries sent while signed in.</p>
+                <p className="text-[13.86px] text-[#52675D]">No inquiries sent while signed in.</p>
               ) : (
                 <div className="space-y-2.5">
                   {activityData.inquiries.map((inq) => (
                     <div
                       key={inq.id}
-                      className="rounded-2xl border border-[#D3DDD0] bg-white p-4 text-[14px]"
+                      className="rounded-2xl border border-[#C6E2D3] bg-white p-4 text-[13.86px]"
                     >
-                      <p className="font-bold text-[#1F3229]">
+                      <p className="font-bold text-[#123326]">
                         {inq.propertyType} • Status: {inq.status}
                       </p>
-                      <p className="text-[#666666] mt-1">{inq.message}</p>
+                      <p className="text-[#52675D] mt-1">{inq.message}</p>
                     </div>
                   ))}
                 </div>
@@ -1124,7 +1124,7 @@ export function AdminPage() {
         fullScreenMobile={false}
       >
         <div className="space-y-4">
-          <p className="text-[16px] text-[#1F3229]">
+          <p className="text-[15.84px] text-[#123326]">
             This will permanently delete this property listing and its uploaded photos from the
             database. This action cannot be undone.
           </p>
@@ -1133,7 +1133,7 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => setDeleteTarget(null)}
-              className="min-h-[48px] flex-1 rounded-full border border-[#D3DDD0] bg-white px-5 py-2.5 text-[16px] font-bold text-[#1F3229]"
+              className="min-h-[48px] flex-1 rounded-full border border-[#C6E2D3] bg-white px-5 py-2.5 text-[15.84px] font-bold text-[#123326]"
             >
               Cancel
             </button>
@@ -1141,7 +1141,7 @@ export function AdminPage() {
               type="button"
               disabled={deletingProperty}
               onClick={() => void handleConfirmDeleteProperty()}
-              className="min-h-[48px] flex-1 rounded-full bg-[#8A4A18] px-5 py-2.5 text-[16px] font-bold text-white hover:bg-[#723B12] disabled:opacity-60"
+              className="min-h-[48px] flex-1 rounded-full bg-[#8A4A18] px-5 py-2.5 text-[15.84px] font-bold text-white hover:bg-[#723B12] disabled:opacity-60"
             >
               {deletingProperty ? 'Deleting...' : 'Confirm Delete'}
             </button>

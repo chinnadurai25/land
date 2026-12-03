@@ -96,7 +96,7 @@ export function AccessibleModal({
             exit={{ opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#183D2E]/55 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#123326]/55 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -110,7 +110,7 @@ export function AccessibleModal({
             animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.98 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: 'easeOut' }}
-            className={`relative z-10 flex w-full flex-col bg-[#FAF9F5] border border-[#D3DDD0] shadow-2xl overflow-hidden ${
+            className={`relative z-10 flex w-full flex-col bg-[#F7FBF8] border border-[#C6E2D3] shadow-2xl overflow-hidden ${
               fullScreenMobile
                 ? 'h-full sm:h-auto sm:max-h-[92vh] sm:rounded-[28px]'
                 : 'max-h-[92vh] mx-3 rounded-[24px] sm:rounded-[28px]'
@@ -119,23 +119,23 @@ export function AccessibleModal({
               paddingBottom: fullScreenMobile ? 'env(safe-area-inset-bottom)' : undefined,
             }}
           >
-            <div className="sticky top-0 z-20 flex items-start justify-between gap-4 border-b border-[#D3DDD0] bg-[#FAF9F5]/95 px-5 py-4 sm:px-7 sm:py-5 backdrop-blur-sm">
+            <div className="sticky top-0 z-20 flex items-start justify-between gap-4 border-b border-[#C6E2D3] bg-[#F7FBF8]/95 px-5 py-4 sm:px-7 sm:py-5 backdrop-blur-sm">
               <div className="min-w-0">
                 <h2
                   id={titleId}
-                  className="text-[19px] sm:text-[24px] font-bold leading-snug text-[#1F3229] break-words"
+                  className="text-[18.81px] sm:text-[23.76px] font-bold leading-snug text-[#123326] break-words"
                 >
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className="mt-1 text-[14px] text-[#666666] break-words">{subtitle}</p>
+                  <p className="mt-1 text-[13.86px] text-[#52675D] break-words">{subtitle}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D3DDD0] bg-white text-[#1F3229] transition hover:bg-[#EEF1E8]"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C6E2D3] bg-white text-[#123326] transition hover:bg-[#E7F5EE]"
               >
                 <X className="h-6 w-6" aria-hidden="true" />
               </button>

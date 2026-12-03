@@ -23,7 +23,7 @@ export function ScrollToTopButton() {
       style={{
         bottom: 'calc(1.25rem + env(safe-area-inset-bottom))',
       }}
-      className="fixed right-4 sm:right-6 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-[#245B45] text-white shadow-lg ring-2 ring-[#FAF9F5] transition hover:bg-[#173E2F] active:scale-95"
+      className="fixed right-4 sm:right-6 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-[#1B7A56] text-white shadow-lg ring-2 ring-[#F7FBF8] transition hover:bg-[#0F766E] active:scale-95"
     >
       <ArrowUp className="h-6 w-6" aria-hidden="true" />
     </button>

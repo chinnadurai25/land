@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { Heart, MapPin, Phone, Plus } from 'lucide-react';
+import { ArrowUpRight, Heart, MapPin, Phone } from 'lucide-react';
 import type { PropertyItem } from '../types';
 import {
   FACING_LABELS,
@@ -27,6 +27,7 @@ export function PropertyCard({
   const coverImage = property.images[0];
   const imageSrc = coverImage?.thumbnailUrl || coverImage?.imageUrl || '/images/plot-bama.svg';
   const imageAlt = coverImage?.altText || `${property.title} in ${property.location.locality}`;
+  const cardSurfaces = ['bg-[#E7F5EE]', 'bg-[#E6F4F1]', 'bg-[#FDF3E7]'];
 
   return (
     <motion.article
@@ -38,18 +39,18 @@ export function PropertyCard({
         delay: shouldReduceMotion ? 0 : Math.min(index * 0.06, 0.28),
         ease: 'easeOut',
       }}
-      className="group flex flex-col justify-between rounded-[28px] border border-[#D3DDD0] bg-white p-4 sm:p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl"
+      className={`group flex flex-col justify-between rounded-[30px] border border-[#C6E2D3] ${cardSurfaces[index % cardSurfaces.length]} p-4 shadow-[0_8px_24px_rgba(18,51,38,0.06)] transition-shadow duration-300 hover:shadow-[0_20px_40px_rgba(18,51,38,0.14)] sm:p-5`}
     >
       <div>
         {/* Image Container */}
-        <div className="relative overflow-hidden rounded-[20px] bg-[#EEF1E8]">
+        <div className="relative overflow-hidden rounded-[24px] bg-white/70 p-1.5">
           <button
             type="button"
             onClick={() => onOpenDetails(property)}
             className="block w-full text-left focus-visible:outline-none"
             aria-label={`View details for ${property.title}`}
           >
-            <div className="h-[240px] sm:h-[265px] w-full overflow-hidden">
+            <div className="h-[240px] w-full overflow-hidden rounded-[19px] sm:h-[265px]">
               <SafeImage
                 src={imageSrc}
                 alt={imageAlt}
@@ -57,7 +58,7 @@ export function PropertyCard({
               />
             </div>
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#183D2E]/80 via-[#183D2E]/15 to-[#183D2E]/30"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#123326]/80 via-[#123326]/15 to-[#123326]/30"
               aria-hidden="true"
             />
           </button>
@@ -66,15 +67,15 @@ export function PropertyCard({
           <div className="pointer-events-none absolute top-3 left-3 right-3 flex flex-wrap items-start justify-between gap-2">
             <div className="flex flex-wrap gap-2">
               <span
-                className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[14px] font-bold shadow-sm ${
+                className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[13.86px] font-bold shadow-sm ${
                   property.isFeatured
-                    ? 'bg-[#C8DC9F] text-[#183D2E]'
-                    : 'bg-[#FAF9F5]/95 text-[#1F3229]'
+                    ? 'bg-[#BFE8CF] text-[#123326]'
+                    : 'bg-[#F7FBF8]/95 text-[#123326]'
                 }`}
               >
                 {property.isFeatured ? 'Featured' : 'New listing'}
               </span>
-              <span className="inline-flex items-center rounded-full bg-[#245B45]/95 px-3.5 py-1.5 text-[14px] font-bold text-white shadow-sm">
+              <span className="inline-flex items-center rounded-full bg-[#1B7A56]/95 px-3.5 py-1.5 text-[13.86px] font-bold text-white shadow-sm">
                 {property.listingPurpose === 'SALE' ? 'For Sale' : 'For Rent'}
               </span>
             </div>
@@ -90,8 +91,8 @@ export function PropertyCard({
               aria-pressed={property.isFavorited}
               className={`pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border shadow-sm transition-colors ${
                 property.isFavorited
-                  ? 'border-[#245B45] bg-[#245B45] text-white'
-                  : 'border-white/60 bg-[#FAF9F5]/90 text-[#1F3229] hover:bg-white'
+                  ? 'border-[#1B7A56] bg-[#1B7A56] text-white'
+                  : 'border-white/60 bg-[#F7FBF8]/90 text-[#123326] hover:bg-white'
               }`}
             >
               <Heart
@@ -103,10 +104,10 @@ export function PropertyCard({
 
           {/* Bottom Area Overlay */}
           <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center rounded-full bg-[#183D2E]/85 px-3.5 py-1.5 text-[14px] font-bold text-white backdrop-blur-sm">
+            <span className="inline-flex items-center rounded-full bg-[#123326]/85 px-3.5 py-1.5 text-[13.86px] font-bold text-white backdrop-blur-sm">
               {formatSqFt(property.totalAreaSqFt)}
             </span>
-            <span className="inline-flex items-center rounded-full bg-[#FAF9F5]/90 px-3 py-1 text-[14px] font-medium text-[#1F3229]">
+            <span className="inline-flex items-center rounded-full bg-[#F7FBF8]/90 px-3 py-1 text-[13.86px] font-medium text-[#123326]">
               {FACING_LABELS[property.facingDirection]}
             </span>
           </div>
@@ -119,34 +120,34 @@ export function PropertyCard({
             onClick={() => onOpenDetails(property)}
             className="block w-full text-left"
           >
-            <h3 className="text-[19px] sm:text-[20px] font-bold leading-snug text-[#1F3229] transition-colors group-hover:text-[#245B45] break-words">
+            <h3 className="text-[18.81px] sm:text-[19.8px] font-bold leading-snug text-[#123326] transition-colors group-hover:text-[#1B7A56] break-words">
               {property.title}
             </h3>
           </button>
 
-          <p className="flex items-start gap-2 text-[16px] text-[#666666]">
-            <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#245B45]" aria-hidden="true" />
+          <p className="flex items-start gap-2 text-[15.84px] text-[#52675D]">
+            <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#1B7A56]" aria-hidden="true" />
             <span className="break-words">
               {formatLocationLine(property.location.locality, property.location.city)}
             </span>
           </p>
 
-          <p className="text-[24px] sm:text-[26px] font-bold leading-tight text-[#245B45] break-words">
+          <p className="text-[23.76px] sm:text-[25.74px] font-bold leading-tight text-[#1B7A56] break-words">
             {formatPropertyPrice(property.price, property.listingPurpose, property.rentPeriod)}
           </p>
         </div>
       </div>
 
       {/* Bottom Action Row */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#EEF1E8] pt-4">
-        <span className="inline-flex items-center rounded-full bg-[#EEF1E8] px-3.5 py-1.5 text-[14px] font-bold text-[#1F3229]">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E7F5EE] pt-4">
+        <span className="inline-flex items-center rounded-full bg-[#E7F5EE] px-3.5 py-1.5 text-[13.86px] font-bold text-[#123326]">
           {PROPERTY_TYPE_LABELS[property.propertyType]}
         </span>
 
         <div className="flex items-center gap-2.5">
           <a
             href="tel:+914522530100"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#E8EEE3] px-4 py-2 text-[14px] font-bold text-[#245B45] transition hover:bg-[#245B45] hover:text-white active:scale-[0.98]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#E6F4F1] px-4 py-2 text-[13.86px] font-bold text-[#1B7A56] transition hover:bg-[#1B7A56] hover:text-white active:scale-[0.98]"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             <span>Call Now</span>
@@ -157,9 +158,9 @@ export function PropertyCard({
             onClick={() => onOpenDetails(property)}
             aria-label={`Quick view ${property.title}`}
             title="Quick view details"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D3DDD0] bg-[#FAF9F5] text-[#1F3229] transition hover:bg-[#245B45] hover:text-white hover:border-[#245B45] active:scale-[0.96]"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C6E2D3] bg-[#F7FBF8] text-[#123326] transition hover:bg-[#1B7A56] hover:text-white hover:border-[#1B7A56] active:scale-[0.96]"
           >
-            <Plus className="h-5 w-5" aria-hidden="true" />
+            <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
       </div>

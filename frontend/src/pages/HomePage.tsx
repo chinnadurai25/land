@@ -4,7 +4,6 @@ import { apiFetch, ApiError } from '../api/client';
 import { ContactSection } from '../components/ContactSection';
 import { Hero } from '../components/Hero';
 import { MyPropertiesSection } from '../components/MyPropertiesSection';
-import { PropertyDetailsDialog } from '../components/PropertyDetailsDialog';
 import { PropertyListingsSection } from '../components/PropertyListingsSection';
 import { SearchSection } from '../components/SearchSection';
 import { TrustSection } from '../components/TrustSection';
@@ -68,9 +67,8 @@ export function HomePage({
   listingRefreshNonce = 0,
 }: HomePageProps) {
   const [searchParams] = useSearchParams();
-  const { localitySlug, slug: propertySlugParam } = useParams<{
+  const { localitySlug } = useParams<{
     localitySlug?: string;
-    slug?: string;
   }>();
   const navigate = useNavigate();
   const routerLocation = useLocation();
@@ -96,12 +94,10 @@ export function HomePage({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [selectedProperty, setSelectedProperty] = useState<PropertyItem | null>(null);
   const [searchHighlighted, setSearchHighlighted] = useState(false);
 
   const locationInputRef = useRef<HTMLInputElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
-  const returnPathRef = useRef<string>('/');
 
   const scrollToElement = useCallback((elementId: string) => {
     const el = document.getElementById(elementId);
@@ -113,13 +109,6 @@ export function HomePage({
 
   // SEO title, description & canonical path
   const seoInfo = useMemo(() => {
-    if (selectedProperty) {
-      return {
-        title: `${selectedProperty.title} in ${selectedProperty.location.locality}, Madurai | landnest.`,
-        description: selectedProperty.description.slice(0, 155),
-        canonical: `/property/${selectedProperty.slug}`,
-      };
-    }
     if (filters.location) {
       const purposeWord = filters.purpose === 'RENT' ? 'Rent' : 'Buy';
       return {
@@ -150,44 +139,52 @@ export function HomePage({
         'Discover handpicked lands, plots, and properties in and around Madurai. Transparent details, local roots, and personal guidance.',
       canonical: routerLocation.pathname === '/contact' ? '/contact' : '/',
     };
-  }, [selectedProperty, filters.location, filters.purpose, routePurpose, routerLocation.pathname]);
+  }, [filters.location, filters.purpose, routePurpose, routerLocation.pathname]);
 
   useSeoMeta(seoInfo.title, seoInfo.description, seoInfo.canonical);
 
-  // Scroll when route changes to /buy-properties, /rent-properties, /properties/:locality, or /contact
+  // Restore the listing position on browser back before applying route-specific scroll targets.
   useEffect(() => {
+    const currentPath = `${routerLocation.pathname}${routerLocation.search}`;
+    try {
+      const saved = window.sessionStorage.getItem('landnest:listing-scroll');
+      if (saved) {
+        const parsed = JSON.parse(saved) as { path?: string; scrollY?: number };
+        if (parsed.path === currentPath && typeof parsed.scrollY === 'number') return;
+      }
+    } catch {
+      // Route navigation remains available if browser storage is disabled.
+    }
+
     if (scrollToContact) {
       window.setTimeout(() => scrollToElement('contact'), 80);
     } else if (scrollToResults) {
       window.setTimeout(() => scrollToElement('listings-section'), 80);
     }
-  }, [scrollToResults, scrollToContact, routerLocation.pathname, scrollToElement]);
+  }, [
+    scrollToResults,
+    scrollToContact,
+    routerLocation.pathname,
+    routerLocation.search,
+    scrollToElement,
+  ]);
 
-  // Load property from /property/:slug when visited directly
   useEffect(() => {
-    if (!propertySlugParam) {
-      setSelectedProperty(null);
-      return;
-    }
-
-    const existing = items.find((item) => item.slug === propertySlugParam);
-    if (existing) {
-      setSelectedProperty(existing);
-      return;
-    }
-
-    let cancelled = false;
-    apiFetch<{ property: PropertyItem }>(`/properties/${encodeURIComponent(propertySlugParam)}`)
-      .then((res) => {
-        if (!cancelled) setSelectedProperty(res.property);
-      })
-      .catch(() => {
-        if (!cancelled) setSelectedProperty(null);
+    if (loading) return;
+    const currentPath = `${routerLocation.pathname}${routerLocation.search}`;
+    try {
+      const saved = window.sessionStorage.getItem('landnest:listing-scroll');
+      if (!saved) return;
+      const parsed = JSON.parse(saved) as { path?: string; scrollY?: number };
+      if (parsed.path !== currentPath || typeof parsed.scrollY !== 'number') return;
+      window.sessionStorage.removeItem('landnest:listing-scroll');
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: parsed.scrollY, behavior: 'auto' });
       });
-    return () => {
-      cancelled = true;
-    };
-  }, [propertySlugParam, items]);
+    } catch {
+      // Route navigation remains available if browser storage is disabled.
+    }
+  }, [loading, routerLocation.pathname, routerLocation.search]);
 
   // Navigate cleanly with SEO paths + optional secondary query parameters
   const applyFilters = useCallback(
@@ -288,18 +285,18 @@ export function HomePage({
   };
 
   const handleOpenDetails = (property: PropertyItem) => {
-    if (!propertySlugParam) {
-      returnPathRef.current = `${routerLocation.pathname}${routerLocation.search}`;
+    const returnTo = `${routerLocation.pathname}${routerLocation.search}`;
+    try {
+      window.sessionStorage.setItem(
+        'landnest:listing-scroll',
+        JSON.stringify({ path: returnTo, scrollY: window.scrollY })
+      );
+    } catch {
+      // Scroll restoration is an enhancement; property navigation still works without storage.
     }
-    setSelectedProperty(property);
-    navigate(`/property/${property.slug}`);
-  };
-
-  const handleCloseDetails = () => {
-    setSelectedProperty(null);
-    if (propertySlugParam) {
-      navigate(returnPathRef.current || '/');
-    }
+    navigate(`/properties/${encodeURIComponent(property.slug)}`, {
+      state: { returnTo, scrollY: window.scrollY },
+    });
   };
 
   const handleToggleFavorite = async (property: PropertyItem) => {
@@ -316,10 +313,6 @@ export function HomePage({
         item.id === property.id ? { ...item, isFavorited: nextFavorited } : item
       )
     );
-    if (selectedProperty?.id === property.id) {
-      setSelectedProperty((prev) => (prev ? { ...prev, isFavorited: nextFavorited } : null));
-    }
-
     try {
       await apiFetch(`/me/favorites/${property.id}`, {
         method: nextFavorited ? 'POST' : 'DELETE',
@@ -330,9 +323,6 @@ export function HomePage({
           item.id === property.id ? { ...item, isFavorited: !nextFavorited } : item
         )
       );
-      if (selectedProperty?.id === property.id) {
-        setSelectedProperty((prev) => (prev ? { ...prev, isFavorited: !nextFavorited } : null));
-      }
     }
   };
 
@@ -398,11 +388,6 @@ export function HomePage({
 
       <ContactSection />
 
-      <PropertyDetailsDialog
-        property={selectedProperty}
-        onClose={handleCloseDetails}
-        onToggleFavorite={(prop) => void handleToggleFavorite(prop)}
-      />
     </main>
   );
 }

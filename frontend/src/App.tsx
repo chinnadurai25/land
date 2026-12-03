@@ -1,19 +1,20 @@
 import { useState } from 'react';
-import { Route, Routes, useNavigate } from 'react-router-dom';
+import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { AuthModal } from './components/AuthModal';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ListingFormModal } from './components/ListingFormModal';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import { AccountPage } from './pages/AccountPage';
+import { AddPropertyPage } from './pages/AddPropertyPage';
 import { AdminPage } from './pages/AdminPage';
 import { HomePage } from './pages/HomePage';
+import { PropertyDetailsPage } from './pages/PropertyDetailsPage';
 import type { PropertyItem } from './types';
 import { toLocalitySlug } from './utils/seo';
 
 function AppShell() {
-  const { user, openAuthModal } = useAuth();
   const navigate = useNavigate();
 
   const [listingModalOpen, setListingModalOpen] = useState(false);
@@ -21,18 +22,7 @@ function AppShell() {
   const [listingRefreshNonce, setListingRefreshNonce] = useState(0);
 
   const handleOpenAddListing = () => {
-    if (!user) {
-      openAuthModal({
-        notice: 'Please sign in or create an account to save and submit your property listing.',
-        onAuthenticated: () => {
-          setEditingProperty(null);
-          setListingModalOpen(true);
-        },
-      });
-      return;
-    }
-    setEditingProperty(null);
-    setListingModalOpen(true);
+    navigate('/add-property');
   };
 
   const handleEditListing = (property: PropertyItem) => {
@@ -54,7 +44,7 @@ function AppShell() {
   };
 
   const handleSelectLocation = (locality: string) => {
-    navigate(`/properties/${toLocalitySlug(locality)}`);
+    navigate(`/buy-properties/${toLocalitySlug(locality)}`);
   };
 
   const homeProps = {
@@ -65,7 +55,7 @@ function AppShell() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF9F5] text-[#1F3229]">
+    <div className="flex min-h-screen flex-col bg-[#F7FBF8] text-[#123326]">
       <Header
         onNavigateSection={handleNavigateSection}
         onAddFreeListing={handleOpenAddListing}
@@ -74,6 +64,19 @@ function AppShell() {
       <div className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage {...homeProps} />} />
+          <Route
+            path="/properties/:propertyId"
+            element={<PropertyDetailsPage />}
+          />
+          <Route path="/property/:slug" element={<LegacyPropertyRedirect />} />
+          <Route
+            path="/add-property"
+            element={
+              <AddPropertyPage
+                onSaved={() => setListingRefreshNonce((n) => n + 1)}
+              />
+            }
+          />
           <Route
             path="/buy-properties"
             element={<HomePage {...homeProps} routePurpose="SALE" scrollToResults />}
@@ -90,11 +93,6 @@ function AppShell() {
             path="/rent-properties/:localitySlug"
             element={<HomePage {...homeProps} routePurpose="RENT" scrollToResults />}
           />
-          <Route
-            path="/properties/:localitySlug"
-            element={<HomePage {...homeProps} scrollToResults />}
-          />
-          <Route path="/property/:slug" element={<HomePage {...homeProps} />} />
           <Route path="/contact" element={<HomePage {...homeProps} scrollToContact />} />
           <Route
             path="/account"
@@ -132,6 +130,11 @@ function AppShell() {
       />
     </div>
   );
+}
+
+function LegacyPropertyRedirect() {
+  const { slug = '' } = useParams<{ slug: string }>();
+  return <Navigate to={`/properties/${encodeURIComponent(slug || '')}`} replace />;
 }
 
 export default function App() {

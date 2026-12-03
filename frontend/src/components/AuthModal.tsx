@@ -64,21 +64,21 @@ export function AuthModal() {
     >
       <div className="space-y-5">
         {authModalNotice && (
-          <div className="rounded-2xl border border-[#D3DDD0] bg-[#EEF1E8] px-4 py-3 text-[14px] font-medium text-[#1F3229]">
+          <div className="rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE] px-4 py-3 text-[13.86px] font-medium text-[#123326]">
             {authModalNotice}
           </div>
         )}
 
         {/* Mode Switch */}
-        <div className="grid grid-cols-2 rounded-full bg-[#EEF1E8] p-1 border border-[#D3DDD0]">
+        <div className="grid grid-cols-2 rounded-full bg-[#E7F5EE] p-1 border border-[#C6E2D3]">
           <button
             type="button"
             onClick={() => {
               setMode('login');
               setError(null);
             }}
-            className={`min-h-[44px] rounded-full text-[16px] font-bold transition ${
-              mode === 'login' ? 'bg-[#245B45] text-white' : 'text-[#1F3229]'
+            className={`min-h-[44px] rounded-full text-[15.84px] font-bold transition ${
+              mode === 'login' ? 'bg-[#1B7A56] text-white' : 'text-[#123326]'
             }`}
           >
             Sign In
@@ -89,8 +89,8 @@ export function AuthModal() {
               setMode('register');
               setError(null);
             }}
-            className={`min-h-[44px] rounded-full text-[16px] font-bold transition ${
-              mode === 'register' ? 'bg-[#245B45] text-white' : 'text-[#1F3229]'
+            className={`min-h-[44px] rounded-full text-[15.84px] font-bold transition ${
+              mode === 'register' ? 'bg-[#1B7A56] text-white' : 'text-[#123326]'
             }`}
           >
             Register
@@ -103,13 +103,13 @@ export function AuthModal() {
               <div>
                 <label
                   htmlFor="auth-fullname"
-                  className="block mb-1.5 text-[14px] font-bold text-[#1F3229]"
+                  className="block mb-1.5 text-[13.86px] font-bold text-[#123326]"
                 >
                   Full Name*
                 </label>
                 <div className="relative">
                   <User
-                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#245B45]"
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#1B7A56]"
                     aria-hidden="true"
                   />
                   <input
@@ -119,7 +119,7 @@ export function AuthModal() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Karthik Sundaram"
-                    className="min-h-[52px] w-full rounded-2xl border border-[#D3DDD0] bg-white pl-12 pr-4 text-[16px]"
+                    className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white pl-12 pr-4 text-[15.84px]"
                   />
                 </div>
               </div>
@@ -127,13 +127,13 @@ export function AuthModal() {
               <div>
                 <label
                   htmlFor="auth-phone"
-                  className="block mb-1.5 text-[14px] font-bold text-[#1F3229]"
+                  className="block mb-1.5 text-[13.86px] font-bold text-[#123326]"
                 >
                   Phone Number*
                 </label>
                 <div className="relative">
                   <Phone
-                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#245B45]"
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#1B7A56]"
                     aria-hidden="true"
                   />
                   <input
@@ -143,7 +143,7 @@ export function AuthModal() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98421 00000"
-                    className="min-h-[52px] w-full rounded-2xl border border-[#D3DDD0] bg-white pl-12 pr-4 text-[16px]"
+                    className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white pl-12 pr-4 text-[15.84px]"
                   />
                 </div>
               </div>
@@ -153,13 +153,13 @@ export function AuthModal() {
           <div>
             <label
               htmlFor="auth-email"
-              className="block mb-1.5 text-[14px] font-bold text-[#1F3229]"
+              className="block mb-1.5 text-[13.86px] font-bold text-[#123326]"
             >
               Email Address*
             </label>
             <div className="relative">
               <Mail
-                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#245B45]"
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#1B7A56]"
                 aria-hidden="true"
               />
               <input
@@ -170,7 +170,7 @@ export function AuthModal() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="min-h-[52px] w-full rounded-2xl border border-[#D3DDD0] bg-white pl-12 pr-4 text-[16px]"
+                className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white pl-12 pr-4 text-[15.84px]"
               />
             </div>
           </div>
@@ -178,13 +178,13 @@ export function AuthModal() {
           <div>
             <label
               htmlFor="auth-password"
-              className="block mb-1.5 text-[14px] font-bold text-[#1F3229]"
+              className="block mb-1.5 text-[13.86px] font-bold text-[#123326]"
             >
               Password*
             </label>
             <div className="relative">
               <Lock
-                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#245B45]"
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#1B7A56]"
                 aria-hidden="true"
               />
               <input
@@ -196,7 +196,7 @@ export function AuthModal() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={mode === 'register' ? 'Min 8 chars, letter + number' : 'Your password'}
-                className="min-h-[52px] w-full rounded-2xl border border-[#D3DDD0] bg-white pl-12 pr-4 text-[16px]"
+                className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white pl-12 pr-4 text-[15.84px]"
               />
             </div>
           </div>
@@ -204,7 +204,7 @@ export function AuthModal() {
           {error && (
             <p
               role="alert"
-              className="rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[14px] font-bold text-[#8A4A18]"
+              className="rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[13.86px] font-bold text-[#8A4A18]"
             >
               {error}
             </p>
@@ -213,7 +213,7 @@ export function AuthModal() {
           {successMsg && (
             <p
               role="status"
-              className="rounded-xl border border-[#245B45] bg-[#EEF1E8] px-4 py-3 text-[14px] font-bold text-[#1F3229]"
+              className="rounded-xl border border-[#1B7A56] bg-[#E7F5EE] px-4 py-3 text-[13.86px] font-bold text-[#123326]"
             >
               {successMsg}
             </p>
@@ -222,7 +222,7 @@ export function AuthModal() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex min-h-[54px] w-full items-center justify-center rounded-full bg-[#245B45] px-6 py-3 text-[16px] sm:text-[17px] font-bold text-white transition hover:bg-[#173E2F] disabled:opacity-60"
+            className="flex min-h-[54px] w-full items-center justify-center rounded-full bg-[#1B7A56] px-6 py-3 text-[15.84px] sm:text-[16.83px] font-bold text-white transition hover:bg-[#0F766E] disabled:opacity-60"
           >
             {submitting
               ? 'Please wait...'

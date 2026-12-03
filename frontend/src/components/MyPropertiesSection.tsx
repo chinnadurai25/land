@@ -118,23 +118,23 @@ export function MyPropertiesSection({
         className={
           compactHeader
             ? 'space-y-5'
-            : 'rounded-[28px] border border-[#D3DDD0] bg-[#EEF1E8]/85 p-5 sm:p-8 space-y-6'
+            : 'rounded-[28px] border border-[#C6E2D3] bg-[#E7F5EE]/85 p-5 sm:p-8 space-y-6'
         }
       >
         {/* Header + Easy Add Button */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-[14px] font-bold uppercase tracking-wide text-[#245B45] flex items-center gap-2">
+            <p className="text-[13.86px] font-bold uppercase tracking-wide text-[#1B7A56] flex items-center gap-2">
               <Home className="h-4 w-4" aria-hidden="true" />
               <span>MY ADDED PROPERTIES</span>
             </p>
             <h2
               id="my-properties-heading"
-              className="text-[24px] sm:text-[30px] font-bold text-[#1F3229]"
+              className="text-[23.76px] sm:text-[29.7px] font-bold text-[#123326]"
             >
               Properties Added by {user.fullName.split(' ')[0]} ({myListings.length})
             </h2>
-            <p className="text-[15px] text-[#666666]">
+            <p className="text-[14.85px] text-[#52675D]">
               Add a new property or edit, submit, and delete any of your existing listings.
             </p>
           </div>
@@ -142,7 +142,7 @@ export function MyPropertiesSection({
           <button
             type="button"
             onClick={onOpenNewListing}
-            className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#245B45] px-6 py-3 text-[16px] font-bold text-white shadow-sm transition hover:bg-[#173E2F] active:scale-[0.98]"
+            className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-6 py-3 text-[15.84px] font-bold text-white shadow-sm transition hover:bg-[#0F766E] active:scale-[0.98]"
           >
             <Plus className="h-5 w-5" aria-hidden="true" />
             <span>Add New Property</span>
@@ -157,10 +157,10 @@ export function MyPropertiesSection({
                 key={status}
                 type="button"
                 onClick={() => setStatusFilter(status)}
-                className={`min-h-[40px] rounded-full border px-4 py-1.5 text-[14px] font-bold transition ${
+                className={`min-h-[40px] rounded-full border px-4 py-1.5 text-[13.86px] font-bold transition ${
                   statusFilter === status
-                    ? 'border-[#245B45] bg-[#245B45] text-white'
-                    : 'border-[#D3DDD0] bg-white text-[#1F3229] hover:bg-[#FAF9F5]'
+                    ? 'border-[#1B7A56] bg-[#1B7A56] text-white'
+                    : 'border-[#C6E2D3] bg-white text-[#123326] hover:bg-[#F7FBF8]'
                 }`}
               >
                 {status === 'ALL'
@@ -176,9 +176,9 @@ export function MyPropertiesSection({
         {feedback && (
           <p
             role="status"
-            className={`rounded-2xl border px-4 py-3 text-[14px] sm:text-[15px] font-bold ${
+            className={`rounded-2xl border px-4 py-3 text-[13.86px] sm:text-[14.85px] font-bold ${
               feedback.type === 'success'
-                ? 'border-[#245B45] bg-white text-[#1F3229]'
+                ? 'border-[#1B7A56] bg-white text-[#123326]'
                 : 'border-[#D8B490] bg-[#FDF3E7] text-[#8A4A18]'
             }`}
           >
@@ -187,27 +187,27 @@ export function MyPropertiesSection({
         )}
 
         {loading ? (
-          <p className="text-[16px] text-[#666666]">Loading your added properties...</p>
+          <p className="text-[15.84px] text-[#52675D]">Loading your added properties...</p>
         ) : myListings.length === 0 ? (
-          <div className="rounded-[24px] border border-[#D3DDD0] bg-white p-7 sm:p-10 text-center space-y-4">
-            <h3 className="text-[20px] font-bold text-[#1F3229]">
+          <div className="rounded-[24px] border border-[#C6E2D3] bg-white p-7 sm:p-10 text-center space-y-4">
+            <h3 className="text-[19.8px] font-bold text-[#123326]">
               You have not added any properties yet
             </h3>
-            <p className="text-[16px] text-[#666666] max-w-lg mx-auto">
+            <p className="text-[15.84px] text-[#52675D] max-w-lg mx-auto">
               Click Add New Property to list your land, plot, home, or commercial space in a few
               easy steps.
             </p>
             <button
               type="button"
               onClick={onOpenNewListing}
-              className="inline-flex min-h-[50px] items-center gap-2 rounded-full bg-[#245B45] px-7 py-3 text-[16px] font-bold text-white hover:bg-[#173E2F]"
+              className="inline-flex min-h-[50px] items-center gap-2 rounded-full bg-[#1B7A56] px-7 py-3 text-[15.84px] font-bold text-white hover:bg-[#0F766E]"
             >
               <Plus className="h-5 w-5" aria-hidden="true" />
               <span>Add Your First Property</span>
             </button>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-2xl border border-[#D3DDD0] bg-white p-6 text-center text-[15px] text-[#666666]">
+          <div className="rounded-2xl border border-[#C6E2D3] bg-white p-6 text-center text-[14.85px] text-[#52675D]">
             No properties with this status. Switch filters above to view your other listings.
           </div>
         ) : (
@@ -218,10 +218,10 @@ export function MyPropertiesSection({
               return (
                 <article
                   key={item.id}
-                  className="rounded-[24px] border border-[#D3DDD0] bg-white p-5 space-y-4 shadow-sm"
+                  className="rounded-[24px] border border-[#C6E2D3] bg-white p-5 space-y-4 shadow-sm"
                 >
                   <div className="flex flex-col sm:flex-row gap-4">
-                    <div className="h-36 sm:h-28 sm:w-36 shrink-0 overflow-hidden rounded-2xl bg-[#EEF1E8]">
+                    <div className="h-36 sm:h-28 sm:w-36 shrink-0 overflow-hidden rounded-2xl bg-[#E7F5EE]">
                       <SafeImage
                         src={cover || '/images/plot-bama.svg'}
                         alt={item.title}
@@ -230,39 +230,39 @@ export function MyPropertiesSection({
                     </div>
                     <div className="min-w-0 flex-1 space-y-1.5">
                       <span
-                        className={`inline-flex rounded-full border px-3 py-0.5 text-[13px] font-bold ${statusMeta.badgeClass}`}
+                        className={`inline-flex rounded-full border px-3 py-0.5 text-[12.87px] font-bold ${statusMeta.badgeClass}`}
                       >
                         {statusMeta.label}
                       </span>
-                      <h3 className="text-[19px] font-bold text-[#1F3229] break-words">
+                      <h3 className="text-[18.81px] font-bold text-[#123326] break-words">
                         {item.title}
                       </h3>
-                      <p className="text-[14px] text-[#666666] flex items-center gap-1.5">
-                        <MapPin className="h-4 w-4 text-[#245B45] shrink-0" aria-hidden="true" />
+                      <p className="text-[13.86px] text-[#52675D] flex items-center gap-1.5">
+                        <MapPin className="h-4 w-4 text-[#1B7A56] shrink-0" aria-hidden="true" />
                         <span>{formatLocationLine(item.location.locality, item.location.city)}</span>
                       </p>
-                      <p className="text-[19px] font-bold text-[#245B45]">
+                      <p className="text-[18.81px] font-bold text-[#1B7A56]">
                         {formatPropertyPrice(item.price, item.listingPurpose, item.rentPeriod)}
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-[14px] text-[#666666]">
+                  <p className="text-[13.86px] text-[#52675D]">
                     {PROPERTY_TYPE_LABELS[item.propertyType]} • {formatSqFt(item.totalAreaSqFt)} •{' '}
                     {item.images.length} photos
                   </p>
 
                   {item.adminReviewNote && (
-                    <div className="rounded-2xl border border-[#D8B490] bg-[#FDF3E7] px-3.5 py-2.5 text-[14px] text-[#8A4A18]">
+                    <div className="rounded-2xl border border-[#D8B490] bg-[#FDF3E7] px-3.5 py-2.5 text-[13.86px] text-[#8A4A18]">
                       <strong>Review note:</strong> {item.adminReviewNote}
                     </div>
                   )}
 
-                  <div className="flex flex-wrap gap-2.5 pt-2 border-t border-[#EEF1E8]">
+                  <div className="flex flex-wrap gap-2.5 pt-2 border-t border-[#E7F5EE]">
                     <button
                       type="button"
                       onClick={() => onEditListing(item)}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D3DDD0] bg-[#FAF9F5] px-4 py-2 text-[14px] font-bold text-[#1F3229] hover:bg-[#EEF1E8]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#C6E2D3] bg-[#F7FBF8] px-4 py-2 text-[13.86px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
                     >
                       <Edit3 className="h-4 w-4" aria-hidden="true" />
                       <span>Edit</span>
@@ -274,7 +274,7 @@ export function MyPropertiesSection({
                         type="button"
                         disabled={submittingId === item.id}
                         onClick={() => void handleSubmitForReview(item.id)}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#245B45] px-4 py-2 text-[14px] font-bold text-white hover:bg-[#173E2F] disabled:opacity-60"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#1B7A56] px-4 py-2 text-[13.86px] font-bold text-white hover:bg-[#0F766E] disabled:opacity-60"
                       >
                         <Send className="h-4 w-4" aria-hidden="true" />
                         <span>
@@ -289,14 +289,14 @@ export function MyPropertiesSection({
                           type="button"
                           disabled={deletingId === item.id}
                           onClick={() => void handleDeleteListing(item.id)}
-                          className="min-h-[44px] rounded-full bg-[#8A4A18] px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60"
+                          className="min-h-[44px] rounded-full bg-[#8A4A18] px-4 py-2 text-[13.86px] font-bold text-white disabled:opacity-60"
                         >
                           {deletingId === item.id ? 'Deleting...' : 'Confirm Delete'}
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="min-h-[44px] rounded-full border border-[#D3DDD0] px-4 py-2 text-[14px] font-bold"
+                          className="min-h-[44px] rounded-full border border-[#C6E2D3] px-4 py-2 text-[13.86px] font-bold"
                         >
                           Cancel
                         </button>
@@ -305,7 +305,7 @@ export function MyPropertiesSection({
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(item.id)}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-2 text-[14px] font-bold text-[#8A4A18] hover:bg-[#F7E5CF]"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-2 text-[13.86px] font-bold text-[#8A4A18] hover:bg-[#F7E5CF]"
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                         <span>Delete</span>

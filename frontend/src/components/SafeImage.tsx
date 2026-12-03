@@ -14,12 +14,12 @@ export function SafeImage({ src, alt, className = '', eager = false }: SafeImage
   if (failed || !src) {
     return (
       <div
-        className={`flex flex-col items-center justify-center gap-2 bg-[#EEF1E8] text-[#245B45] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-[#E7F5EE] text-[#1B7A56] p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
         <ImageOff className="h-10 w-10 opacity-80" aria-hidden="true" />
-        <span className="text-[14px] font-medium text-[#1F3229]">
+        <span className="text-[13.86px] font-medium text-[#123326]">
           Property photograph unavailable
         </span>
       </div>

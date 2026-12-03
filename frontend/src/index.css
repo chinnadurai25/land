@@ -3,37 +3,96 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --landnest-forest: #1B7A56;
+    --landnest-leaf: #3B9E6D;
+    --landnest-teal: #0F766E;
+    --landnest-heading: #123326;
+    --landnest-ivory: #F7FBF8;
+    --landnest-sage: #E7F5EE;
+    --landnest-aqua: #E6F4F1;
+    --landnest-sand: #FDF3E7;
+    --landnest-footer: #123326;
+    --landnest-border: #C6E2D3;
+  }
+
   html {
-    font-family: 'Verdana', 'Geneva', sans-serif;
-    background-color: #FAF9F5;
-    color: #1F3229;
+    font-family: 'Verdana', sans-serif;
+    background-color: #F7FBF8;
+    color: #123326;
     scroll-behavior: smooth;
     overflow-x: clip;
+    min-width: 320px;
   }
 
   body {
-    font-family: 'Verdana', 'Geneva', sans-serif;
-    background-color: #FAF9F5;
-    color: #1F3229;
+    font-family: 'Verdana', sans-serif;
+    background-color: #F7FBF8;
+    color: #123326;
     overflow-x: clip;
     margin: 0;
+    min-width: 320px;
+    font-size: 17.82px;
+    line-height: 1.55;
   }
 
   button,
   input,
   select,
   textarea {
-    font-family: 'Verdana', 'Geneva', sans-serif;
+    font-family: 'Verdana', sans-serif;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+    accent-color: #1B7A56;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    border-color: #1B7A56;
+    box-shadow: 0 0 0 3px rgb(27 122 86 / 15%);
+  }
+
+  button:not(:disabled),
+  a {
+    transition-duration: 180ms;
   }
 
   *:focus-visible {
-    outline: 3px solid #245B45;
+    outline: 3px solid #1B7A56;
     outline-offset: 2px;
+  }
+
+  ::selection {
+    color: #123326;
+    background: #BFE8CF;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
