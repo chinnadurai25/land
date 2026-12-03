@@ -19,7 +19,7 @@ export function SafeImage({ src, alt, className = '', eager = false }: SafeImage
         aria-label={alt}
       >
         <ImageOff className="h-10 w-10 opacity-80" aria-hidden="true" />
-        <span className="text-[13.86px] font-medium text-[#123326]">
+        <span className="text-[14px] font-medium text-[#123326]">
           Property photograph unavailable
         </span>
       </div>

@@ -108,7 +108,7 @@ export function ContactSection() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left Column */}
         <div className="lg:col-span-5 space-y-6">
-          <p className="text-[13.86px] font-bold tracking-wide text-[#1B7A56] uppercase">
+          <p className="text-[14px] font-bold tracking-wide text-[#1B7A56] uppercase">
             LET’S TALK POSSIBILITIES
           </p>
           <h2
@@ -117,13 +117,13 @@ export function ContactSection() {
           >
             Your next big step starts with a hello.
           </h2>
-          <p className="text-[15.84px] sm:text-[16.83px] leading-relaxed text-[#52675D]">
+          <p className="text-[14px] sm:text-[14px] leading-relaxed text-[#52675D]">
             Whether you are exploring a residential plot near Othakadai, farmland in Melur, or a
             space for your family or team in Madurai, we are ready to listen and guide you.
           </p>
 
           <div className="rounded-[24px] border border-[#C6E2D3] bg-[#E7F5EE] p-6 space-y-3">
-            <p className="text-[13.86px] font-bold uppercase tracking-wide text-[#1B7A56]">
+            <p className="text-[14px] font-bold uppercase tracking-wide text-[#1B7A56]">
               Direct Phone Guidance
             </p>
             <a
@@ -135,7 +135,7 @@ export function ContactSection() {
               </span>
               <span>+91 452 253 0100</span>
             </a>
-            <p className="flex items-center gap-2 text-[13.86px] sm:text-[15.84px] font-bold text-[#1B7A56] pt-1">
+            <p className="flex items-center gap-2 text-[14px] sm:text-[14px] font-bold text-[#1B7A56] pt-1">
               <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span>Friendly guidance. Zero pressure.</span>
             </p>
@@ -154,7 +154,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block mb-2 text-[15.84px] font-bold text-[#123326]"
+                  className="block mb-2 text-[14px] font-bold text-[#123326]"
                 >
                   Enter Your Name*
                 </label>
@@ -170,7 +170,7 @@ export function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter Your Name*"
-                    className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[15.84px] sm:text-[16.83px] text-[#123326] placeholder:text-[#52675D]/70"
+                    className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[14px] sm:text-[14px] text-[#123326] placeholder:text-[#52675D]/70"
                   />
                 </div>
               </div>
@@ -179,7 +179,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block mb-2 text-[15.84px] font-bold text-[#123326]"
+                  className="block mb-2 text-[14px] font-bold text-[#123326]"
                 >
                   Enter Email Address*
                 </label>
@@ -195,7 +195,7 @@ export function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter Email Address*"
-                    className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[15.84px] sm:text-[16.83px] text-[#123326] placeholder:text-[#52675D]/70"
+                    className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[14px] sm:text-[14px] text-[#123326] placeholder:text-[#52675D]/70"
                   />
                 </div>
               </div>
@@ -206,7 +206,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-property-type"
-                  className="block mb-2 text-[15.84px] font-bold text-[#123326]"
+                  className="block mb-2 text-[14px] font-bold text-[#123326]"
                 >
                   Property Type
                 </label>
@@ -219,7 +219,7 @@ export function ContactSection() {
                     id="contact-property-type"
                     value={propertyType}
                     onChange={(e) => setPropertyType(e.target.value)}
-                    className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[15.84px] sm:text-[16.83px] text-[#123326]"
+                    className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[14px] sm:text-[14px] text-[#123326]"
                   >
                     {(Object.keys(PROPERTY_TYPE_LABELS) as PropertyType[]).map((key) => (
                       <option key={key} value={PROPERTY_TYPE_LABELS[key]}>
@@ -234,7 +234,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-phone"
-                  className="block mb-2 text-[15.84px] font-bold text-[#123326]"
+                  className="block mb-2 text-[14px] font-bold text-[#123326]"
                 >
                   Enter Phone Number
                 </label>
@@ -249,7 +249,7 @@ export function ContactSection() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Enter Phone Number"
-                    className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[15.84px] sm:text-[16.83px] text-[#123326] placeholder:text-[#52675D]/70"
+                    className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[14px] sm:text-[14px] text-[#123326] placeholder:text-[#52675D]/70"
                   />
                 </div>
               </div>
@@ -259,7 +259,7 @@ export function ContactSection() {
             <div>
               <label
                 htmlFor="contact-message"
-                className="block mb-2 text-[15.84px] font-bold text-[#123326]"
+                className="block mb-2 text-[14px] font-bold text-[#123326]"
               >
                 Enter Your Message here*
               </label>
@@ -275,7 +275,7 @@ export function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Enter Your Message here"
-                  className="min-h-[140px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 py-3.5 text-[15.84px] sm:text-[16.83px] text-[#123326] placeholder:text-[#52675D]/70"
+                  className="min-h-[140px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 py-3.5 text-[14px] sm:text-[14px] text-[#123326] placeholder:text-[#52675D]/70"
                 />
               </div>
             </div>
@@ -284,12 +284,12 @@ export function ContactSection() {
             <div className="rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE]/75 p-4">
               <label
                 htmlFor="contact-captcha"
-                className="block mb-2 text-[15.84px] font-bold text-[#123326]"
+                className="block mb-2 text-[14px] font-bold text-[#123326]"
               >
                 Security Check
               </label>
               <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex min-h-[48px] items-center rounded-xl bg-white border border-[#C6E2D3] px-4 py-2 text-[15.84px] sm:text-[16.83px] font-bold text-[#123326]">
+                <span className="inline-flex min-h-[48px] items-center rounded-xl bg-white border border-[#C6E2D3] px-4 py-2 text-[14px] sm:text-[14px] font-bold text-[#123326]">
                   {captchaQuestion}
                 </span>
 
@@ -301,7 +301,7 @@ export function ContactSection() {
                   value={captchaAnswer}
                   onChange={(e) => setCaptchaAnswer(e.target.value)}
                   placeholder="Answer"
-                  className="min-h-[48px] w-32 rounded-xl border border-[#C6E2D3] bg-white px-4 text-[15.84px] sm:text-[16.83px] text-[#123326]"
+                  className="min-h-[48px] w-32 rounded-xl border border-[#C6E2D3] bg-white px-4 text-[14px] sm:text-[14px] text-[#123326]"
                 />
 
                 <button
@@ -323,7 +323,7 @@ export function ContactSection() {
               <div
                 role="status"
                 aria-live="polite"
-                className={`rounded-2xl border px-4 py-3.5 text-[13.86px] sm:text-[15.84px] font-bold ${
+                className={`rounded-2xl border px-4 py-3.5 text-[14px] sm:text-[14px] font-bold ${
                   feedback.type === 'success'
                     ? 'border-[#1B7A56] bg-[#E7F5EE] text-[#123326]'
                     : 'border-[#D8B490] bg-[#FDF3E7] text-[#8A4A18]'
@@ -336,7 +336,7 @@ export function ContactSection() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex min-h-[58px] w-full items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-8 py-4 text-[15.84px] sm:text-[16.83px] font-bold text-white shadow-sm transition hover:bg-[#0F766E] active:scale-[0.99] disabled:opacity-60"
+              className="flex min-h-[58px] w-full items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-8 py-4 text-[14px] sm:text-[14px] font-bold text-white shadow-sm transition hover:bg-[#0F766E] active:scale-[0.99] disabled:opacity-60"
             >
               <span>{submitting ? 'Sending Message...' : 'Send Message'}</span>
               <ArrowUpRight className="h-6 w-6" aria-hidden="true" />

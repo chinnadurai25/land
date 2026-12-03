@@ -325,7 +325,7 @@ export function AdminPage() {
 
   if (authLoading) {
     return (
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 py-16 text-center text-[16.83px]">
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 py-16 text-center text-[14px]">
         Verifying administrator session...
       </main>
     );
@@ -339,20 +339,20 @@ export function AdminPage() {
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E7F5EE] text-[#1B7A56]">
               <ShieldCheck className="h-7 w-7" aria-hidden="true" />
             </span>
-            <p className="text-[13.86px] font-bold uppercase tracking-wide text-[#1B7A56]">
+            <p className="text-[14px] font-bold uppercase tracking-wide text-[#1B7A56]">
               LANDNEST ADMIN PORTAL
             </p>
             <h1 className="text-[23.76px] sm:text-[27.72px] font-bold text-[#123326]">
               Administrator Sign In
             </h1>
-            <p className="text-[14.85px] text-[#52675D]">
+            <p className="text-[14px] text-[#52675D]">
               Manage user registrations, approve properties, and monitor platform activity.
             </p>
           </div>
 
           <form onSubmit={handleAdminSignIn} className="space-y-4">
             <div>
-              <label htmlFor="admin-login-email" className="block mb-1.5 text-[13.86px] font-bold">
+              <label htmlFor="admin-login-email" className="block mb-1.5 text-[14px] font-bold">
                 Admin Email
               </label>
               <div className="relative">
@@ -367,13 +367,13 @@ export function AdminPage() {
                   value={adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
                   placeholder="Enter administrator email"
-                  className="min-h-[50px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[15.84px]"
+                  className="min-h-[50px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[14px]"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="admin-login-password" className="block mb-1.5 text-[13.86px] font-bold">
+              <label htmlFor="admin-login-password" className="block mb-1.5 text-[14px] font-bold">
                 Password
               </label>
               <div className="relative">
@@ -388,7 +388,7 @@ export function AdminPage() {
                   value={adminPassword}
                   onChange={(e) => setAdminPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="min-h-[50px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[15.84px]"
+                  className="min-h-[50px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-12 pr-4 text-[14px]"
                 />
               </div>
             </div>
@@ -396,7 +396,7 @@ export function AdminPage() {
             {loginError && (
               <p
                 role="alert"
-                className="rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[13.86px] font-bold text-[#8A4A18]"
+                className="rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[14px] font-bold text-[#8A4A18]"
               >
                 {loginError}
               </p>
@@ -405,7 +405,7 @@ export function AdminPage() {
             <button
               type="submit"
               disabled={signingIn}
-              className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#1B7A56] px-6 py-3 text-[15.84px] font-bold text-white transition hover:bg-[#0F766E] disabled:opacity-60"
+              className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#1B7A56] px-6 py-3 text-[14px] font-bold text-white transition hover:bg-[#0F766E] disabled:opacity-60"
             >
               {signingIn ? 'Signing In...' : 'Open Admin Dashboard'}
             </button>
@@ -420,14 +420,14 @@ export function AdminPage() {
       <main className="mx-auto max-w-2xl px-4 sm:px-6 py-16">
         <div className="rounded-[28px] border border-[#D8B490] bg-[#FDF3E7] p-8 sm:p-10 text-center space-y-4">
           <h1 className="text-[23.76px] font-bold text-[#8A4A18]">Access Restricted</h1>
-          <p className="text-[15.84px] text-[#123326]">
+          <p className="text-[14px] text-[#123326]">
             Signed in as <strong>{user.email}</strong>, which does not have administrator
             privileges.
           </p>
           <button
             type="button"
             onClick={() => void logout()}
-            className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#1B7A56] px-6 py-2.5 text-[14.85px] font-bold text-white hover:bg-[#0F766E]"
+            className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#1B7A56] px-6 py-2.5 text-[14px] font-bold text-white hover:bg-[#0F766E]"
           >
             Sign Out &amp; Switch Account
           </button>
@@ -447,13 +447,13 @@ export function AdminPage() {
     <main className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-[13.86px] font-bold uppercase tracking-wide text-[#1B7A56]">
+          <p className="text-[14px] font-bold uppercase tracking-wide text-[#1B7A56]">
             LANDNEST ADMIN CONTROL
           </p>
           <h1 className="text-[25.74px] sm:text-[33.66px] font-bold text-[#123326]">
             Administrator Dashboard
           </h1>
-          <p className="text-[14.85px] text-[#52675D]">
+          <p className="text-[14px] text-[#52675D]">
             Signed in as <strong className="text-[#123326]">{user.email}</strong>
           </p>
         </div>
@@ -466,27 +466,27 @@ export function AdminPage() {
           className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"
         >
           <div className="rounded-[24px] border border-[#C6E2D3] bg-[#FDF3E7] p-5">
-            <p className="text-[13.86px] text-[#8A4A18] font-bold">Pending Users</p>
+            <p className="text-[14px] text-[#8A4A18] font-bold">Pending Users</p>
             <p className="mt-1 text-[25.74px] font-bold text-[#8A4A18]">{stats.pendingUsers}</p>
           </div>
           <div className="rounded-[24px] border border-[#C6E2D3] bg-white p-5">
-            <p className="text-[13.86px] text-[#52675D]">Total Users</p>
+            <p className="text-[14px] text-[#52675D]">Total Users</p>
             <p className="mt-1 text-[25.74px] font-bold text-[#1B7A56]">{stats.totalUsers}</p>
           </div>
           <div className="rounded-[24px] border border-[#C6E2D3] bg-[#FDF3E7] p-5">
-            <p className="text-[13.86px] text-[#8A4A18] font-bold">Pending Properties</p>
+            <p className="text-[14px] text-[#8A4A18] font-bold">Pending Properties</p>
             <p className="mt-1 text-[25.74px] font-bold text-[#8A4A18]">
               {stats.pendingReviewListings}
             </p>
           </div>
           <div className="rounded-[24px] border border-[#C6E2D3] bg-white p-5">
-            <p className="text-[13.86px] text-[#52675D]">Published Listings</p>
+            <p className="text-[14px] text-[#52675D]">Published Listings</p>
             <p className="mt-1 text-[25.74px] font-bold text-[#1B7A56]">
               {stats.publishedListings}
             </p>
           </div>
           <div className="col-span-2 md:col-span-1 rounded-[24px] border border-[#C6E2D3] bg-[#E7F5EE] p-5">
-            <p className="text-[13.86px] text-[#123326] font-bold">New Inquiries</p>
+            <p className="text-[14px] text-[#123326] font-bold">New Inquiries</p>
             <p className="mt-1 text-[25.74px] font-bold text-[#1B7A56]">{stats.newInquiries}</p>
           </div>
         </section>
@@ -497,7 +497,7 @@ export function AdminPage() {
         <button
           type="button"
           onClick={() => setTab('users')}
-          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[15.84px] font-bold ${
+          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold ${
             tab === 'users'
               ? 'bg-[#1B7A56] text-white'
               : 'border border-[#C6E2D3] bg-white text-[#123326]'
@@ -510,7 +510,7 @@ export function AdminPage() {
         <button
           type="button"
           onClick={() => setTab('moderation')}
-          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[15.84px] font-bold ${
+          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold ${
             tab === 'moderation'
               ? 'bg-[#1B7A56] text-white'
               : 'border border-[#C6E2D3] bg-white text-[#123326]'
@@ -523,7 +523,7 @@ export function AdminPage() {
         <button
           type="button"
           onClick={() => setTab('inquiries')}
-          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[15.84px] font-bold ${
+          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold ${
             tab === 'inquiries'
               ? 'bg-[#1B7A56] text-white'
               : 'border border-[#C6E2D3] bg-white text-[#123326]'
@@ -536,7 +536,7 @@ export function AdminPage() {
         <button
           type="button"
           onClick={() => setTab('audit')}
-          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[15.84px] font-bold ${
+          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold ${
             tab === 'audit'
               ? 'bg-[#1B7A56] text-white'
               : 'border border-[#C6E2D3] bg-white text-[#123326]'
@@ -550,7 +550,7 @@ export function AdminPage() {
       {feedback && (
         <p
           role="status"
-          className={`rounded-2xl border px-5 py-3.5 text-[13.86px] sm:text-[15.84px] font-bold ${
+          className={`rounded-2xl border px-5 py-3.5 text-[14px] sm:text-[14px] font-bold ${
             feedback.type === 'success'
               ? 'border-[#1B7A56] bg-[#E7F5EE] text-[#123326]'
               : 'border-[#D8B490] bg-[#FDF3E7] text-[#8A4A18]'
@@ -561,7 +561,7 @@ export function AdminPage() {
       )}
 
       {loadingData ? (
-        <p className="text-[15.84px] text-[#52675D]">Loading management records...</p>
+        <p className="text-[14px] text-[#52675D]">Loading management records...</p>
       ) : tab === 'users' ? (
         <div className="space-y-5">
           {/* User Status Filters */}
@@ -571,7 +571,7 @@ export function AdminPage() {
                 key={status}
                 type="button"
                 onClick={() => setUserFilter(status)}
-                className={`min-h-[40px] rounded-full border px-4 py-1.5 text-[13.86px] font-bold ${
+                className={`min-h-[40px] rounded-full border px-4 py-1.5 text-[14px] font-bold ${
                   userFilter === status
                     ? 'border-[#1B7A56] bg-[#1B7A56] text-white'
                     : 'border-[#C6E2D3] bg-white text-[#123326] hover:bg-[#E7F5EE]'
@@ -611,14 +611,14 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={() => void handleInspectUser(u.id)}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#C6E2D3] bg-[#F7FBF8] px-3.5 py-1.5 text-[13.86px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#C6E2D3] bg-[#F7FBF8] px-3.5 py-1.5 text-[14px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
                     >
                       <Eye className="h-4 w-4 text-[#1B7A56]" aria-hidden="true" />
                       <span>Monitor</span>
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13.86px] text-[#52675D] bg-[#F7FBF8] rounded-2xl p-3.5 border border-[#E7F5EE]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[14px] text-[#52675D] bg-[#F7FBF8] rounded-2xl p-3.5 border border-[#E7F5EE]">
                     <p className="break-all">
                       <strong className="text-[#123326]">Email:</strong> {u.email}
                     </p>
@@ -642,7 +642,7 @@ export function AdminPage() {
                   </div>
 
                   {u.accountReviewNote && (
-                    <p className="rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-3.5 py-2 text-[13.86px] text-[#8A4A18]">
+                    <p className="rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-3.5 py-2 text-[14px] text-[#8A4A18]">
                       <strong>Note:</strong> {u.accountReviewNote}
                     </p>
                   )}
@@ -653,7 +653,7 @@ export function AdminPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenUserStatus(u, 'APPROVED')}
-                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#1B7A56] px-4 py-1.5 text-[13.86px] font-bold text-white hover:bg-[#0F766E]"
+                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#1B7A56] px-4 py-1.5 text-[14px] font-bold text-white hover:bg-[#0F766E]"
                         >
                           <UserCheck className="h-4 w-4" aria-hidden="true" />
                           <span>Approve User</span>
@@ -663,7 +663,7 @@ export function AdminPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenUserStatus(u, 'REJECTED')}
-                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-1.5 text-[13.86px] font-bold text-[#8A4A18]"
+                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-1.5 text-[14px] font-bold text-[#8A4A18]"
                         >
                           <UserX className="h-4 w-4" aria-hidden="true" />
                           <span>Reject User</span>
@@ -686,7 +686,7 @@ export function AdminPage() {
                   key={status}
                   type="button"
                   onClick={() => setPropertyFilter(status)}
-                  className={`min-h-[40px] rounded-full border px-4 py-1.5 text-[13.86px] font-bold ${
+                  className={`min-h-[40px] rounded-full border px-4 py-1.5 text-[14px] font-bold ${
                     propertyFilter === status
                       ? 'border-[#1B7A56] bg-[#1B7A56] text-white'
                       : 'border-[#C6E2D3] bg-white text-[#123326] hover:bg-[#E7F5EE]'
@@ -713,12 +713,12 @@ export function AdminPage() {
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <span
-                        className={`inline-flex rounded-full border px-3 py-1 text-[13.86px] font-bold ${statusMeta.badgeClass}`}
+                        className={`inline-flex rounded-full border px-3 py-1 text-[14px] font-bold ${statusMeta.badgeClass}`}
                       >
                         {statusMeta.label}
                       </span>
                       <h2 className="mt-2 text-[19.8px] font-bold text-[#123326]">{prop.title}</h2>
-                      <p className="text-[13.86px] text-[#52675D]">
+                      <p className="text-[14px] text-[#52675D]">
                         {formatLocationLine(prop.location.locality, prop.location.city)} •{' '}
                         {PROPERTY_TYPE_LABELS[prop.propertyType]}
                       </p>
@@ -730,7 +730,7 @@ export function AdminPage() {
                   </div>
 
                   {/* Property Validation Specs */}
-                  <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#E7F5EE] bg-[#F7FBF8] p-3.5 text-[13.86px]">
+                  <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#E7F5EE] bg-[#F7FBF8] p-3.5 text-[14px]">
                     <p>
                       <strong className="text-[#123326]">Area:</strong>{' '}
                       {formatSqFt(prop.totalAreaSqFt)} ({prop.areaInCents} cents)
@@ -759,10 +759,10 @@ export function AdminPage() {
                     </p>
                   </div>
 
-                  <p className="text-[13.86px] text-[#52675D] line-clamp-2">{prop.description}</p>
+                  <p className="text-[14px] text-[#52675D] line-clamp-2">{prop.description}</p>
 
                   {prop.owner && (
-                    <p className="text-[13.86px] text-[#52675D]">
+                    <p className="text-[14px] text-[#52675D]">
                       Owner: <strong className="text-[#123326]">{prop.owner.fullName}</strong> (
                       {prop.owner.phone})
                     </p>
@@ -772,7 +772,7 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={() => handleOpenReview(prop, 'PUBLISHED')}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#1B7A56] px-4 py-2 text-[13.86px] font-bold text-white hover:bg-[#0F766E]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#1B7A56] px-4 py-2 text-[14px] font-bold text-white hover:bg-[#0F766E]"
                     >
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                       <span>Validate &amp; Approve</span>
@@ -781,7 +781,7 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={() => handleOpenReview(prop, 'REJECTED')}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-2 text-[13.86px] font-bold text-[#8A4A18]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-2 text-[14px] font-bold text-[#8A4A18]"
                     >
                       <XCircle className="h-4 w-4" aria-hidden="true" />
                       <span>Reject / Request Changes</span>
@@ -790,7 +790,7 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={() => void handleToggleFeatured(prop)}
-                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 text-[13.86px] font-bold ${
+                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 text-[14px] font-bold ${
                         prop.isFeatured
                           ? 'border-[#1B7A56] bg-[#BFE8CF] text-[#123326]'
                           : 'border-[#C6E2D3] bg-[#F7FBF8] text-[#123326]'
@@ -803,7 +803,7 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={() => setDeleteTarget(prop)}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-2 text-[13.86px] font-bold text-[#8A4A18] hover:bg-[#F7E5CF]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-4 py-2 text-[14px] font-bold text-[#8A4A18] hover:bg-[#F7E5CF]"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                       <span>Delete</span>
@@ -823,12 +823,12 @@ export function AdminPage() {
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-[17.82px] font-bold text-[#123326]">{inq.name}</h2>
-                  <p className="text-[13.86px] text-[#52675D] break-all">
+                  <h2 className="text-[14px] font-bold text-[#123326]">{inq.name}</h2>
+                  <p className="text-[14px] text-[#52675D] break-all">
                     {inq.email} {inq.phone ? `• ${inq.phone}` : ''} • {inq.propertyType}
                   </p>
                   {inq.property && (
-                    <p className="text-[13.86px] font-bold text-[#1B7A56]">
+                    <p className="text-[14px] font-bold text-[#1B7A56]">
                       Property: {inq.property.title}
                     </p>
                   )}
@@ -840,14 +840,14 @@ export function AdminPage() {
                   onChange={(e) =>
                     void handleInquiryStatusChange(inq.id, e.target.value as InquiryStatus)
                   }
-                  className="min-h-[44px] rounded-full border border-[#C6E2D3] bg-[#F7FBF8] px-4 text-[13.86px] font-bold text-[#123326]"
+                  className="min-h-[44px] rounded-full border border-[#C6E2D3] bg-[#F7FBF8] px-4 text-[14px] font-bold text-[#123326]"
                 >
                   <option value="NEW">NEW</option>
                   <option value="CONTACTED">CONTACTED</option>
                   <option value="CLOSED">CLOSED</option>
                 </select>
               </div>
-              <p className="text-[15.84px] text-[#123326]">{inq.message}</p>
+              <p className="text-[14px] text-[#123326]">{inq.message}</p>
             </article>
           ))}
         </div>
@@ -859,12 +859,12 @@ export function AdminPage() {
               className="rounded-2xl border border-[#C6E2D3] bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
             >
               <div>
-                <p className="text-[15.84px] font-bold text-[#123326]">
+                <p className="text-[14px] font-bold text-[#123326]">
                   {log.action} ({log.targetType})
                 </p>
-                <p className="text-[13.86px] text-[#52675D]">{log.details}</p>
+                <p className="text-[14px] text-[#52675D]">{log.details}</p>
               </div>
-              <div className="text-[13.86px] text-[#52675D]">
+              <div className="text-[14px] text-[#52675D]">
                 {log.admin.fullName} • {new Date(log.createdAt).toLocaleString('en-IN')}
               </div>
             </div>
@@ -886,14 +886,14 @@ export function AdminPage() {
         fullScreenMobile={false}
       >
         <div className="space-y-4">
-          <p className="text-[15.84px] text-[#123326]">
+          <p className="text-[14px] text-[#123326]">
             {reviewTarget?.decision === 'PUBLISHED'
               ? 'This will validate and publish the listing publicly across Landnest.'
               : 'Provide a clear review note explaining why the listing is rejected or needs updates.'}
           </p>
 
           {reviewTarget?.decision === 'PUBLISHED' && (
-            <label className="flex min-h-[44px] items-center gap-3 rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE] px-4 py-3 text-[13.86px] font-bold text-[#123326]">
+            <label className="flex min-h-[44px] items-center gap-3 rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE] px-4 py-3 text-[14px] font-bold text-[#123326]">
               <input
                 type="checkbox"
                 checked={verifyApproval}
@@ -905,7 +905,7 @@ export function AdminPage() {
           )}
 
           <div>
-            <label htmlFor="admin-review-note" className="block mb-1.5 text-[13.86px] font-bold">
+            <label htmlFor="admin-review-note" className="block mb-1.5 text-[14px] font-bold">
               Review Note {reviewTarget?.decision === 'REJECTED' ? '*' : '(Optional)'}
             </label>
             <textarea
@@ -915,7 +915,7 @@ export function AdminPage() {
               value={reviewNote}
               onChange={(e) => setReviewNote(e.target.value)}
               placeholder="Enter validation notes..."
-              className="w-full rounded-2xl border border-[#C6E2D3] bg-white p-3.5 text-[15.84px]"
+              className="w-full rounded-2xl border border-[#C6E2D3] bg-white p-3.5 text-[14px]"
             />
           </div>
 
@@ -923,7 +923,7 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => setReviewTarget(null)}
-              className="min-h-[48px] flex-1 rounded-full border border-[#C6E2D3] bg-white px-5 py-2.5 text-[15.84px] font-bold text-[#123326]"
+              className="min-h-[48px] flex-1 rounded-full border border-[#C6E2D3] bg-white px-5 py-2.5 text-[14px] font-bold text-[#123326]"
             >
               Cancel
             </button>
@@ -931,7 +931,7 @@ export function AdminPage() {
               type="button"
               disabled={submittingReview}
               onClick={() => void handleConfirmReview()}
-              className={`min-h-[48px] flex-1 rounded-full px-5 py-2.5 text-[15.84px] font-bold text-white disabled:opacity-60 ${
+              className={`min-h-[48px] flex-1 rounded-full px-5 py-2.5 text-[14px] font-bold text-white disabled:opacity-60 ${
                 reviewTarget?.decision === 'PUBLISHED'
                   ? 'bg-[#1B7A56] hover:bg-[#0F766E]'
                   : 'bg-[#8A4A18]'
@@ -961,14 +961,14 @@ export function AdminPage() {
         fullScreenMobile={false}
       >
         <div className="space-y-4">
-          <p className="text-[15.84px] text-[#123326]">
+          <p className="text-[14px] text-[#123326]">
             {userReviewTarget?.accountStatus === 'APPROVED'
               ? 'Approving this account allows the user to sign in, submit properties, and save favorites.'
               : 'Rejecting this account blocks sign-in and revokes any active sessions.'}
           </p>
 
           <div>
-            <label htmlFor="user-review-note" className="block mb-1.5 text-[13.86px] font-bold">
+            <label htmlFor="user-review-note" className="block mb-1.5 text-[14px] font-bold">
               Admin Note {userReviewTarget?.accountStatus === 'REJECTED' ? '*' : '(Optional)'}
             </label>
             <textarea
@@ -978,7 +978,7 @@ export function AdminPage() {
               value={userReviewNote}
               onChange={(e) => setUserReviewNote(e.target.value)}
               placeholder="Reason or verification note..."
-              className="w-full rounded-2xl border border-[#C6E2D3] bg-white p-3.5 text-[15.84px]"
+              className="w-full rounded-2xl border border-[#C6E2D3] bg-white p-3.5 text-[14px]"
             />
           </div>
 
@@ -986,7 +986,7 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => setUserReviewTarget(null)}
-              className="min-h-[48px] flex-1 rounded-full border border-[#C6E2D3] bg-white px-5 py-2.5 text-[15.84px] font-bold text-[#123326]"
+              className="min-h-[48px] flex-1 rounded-full border border-[#C6E2D3] bg-white px-5 py-2.5 text-[14px] font-bold text-[#123326]"
             >
               Cancel
             </button>
@@ -994,7 +994,7 @@ export function AdminPage() {
               type="button"
               disabled={submittingUserStatus}
               onClick={() => void handleConfirmUserStatus()}
-              className={`min-h-[48px] flex-1 rounded-full px-5 py-2.5 text-[15.84px] font-bold text-white disabled:opacity-60 ${
+              className={`min-h-[48px] flex-1 rounded-full px-5 py-2.5 text-[14px] font-bold text-white disabled:opacity-60 ${
                 userReviewTarget?.accountStatus === 'APPROVED'
                   ? 'bg-[#1B7A56] hover:bg-[#0F766E]'
                   : 'bg-[#8A4A18]'
@@ -1020,10 +1020,10 @@ export function AdminPage() {
         fullScreenMobile
       >
         {activityLoading || !activityData ? (
-          <p className="text-[15.84px] text-[#52675D]">Loading user activity...</p>
+          <p className="text-[14px] text-[#52675D]">Loading user activity...</p>
         ) : (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE] p-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13.86px]">
+            <div className="rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE] p-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[14px]">
               <p>
                 <strong>Name:</strong> {activityData.user.fullName}
               </p>
@@ -1049,11 +1049,11 @@ export function AdminPage() {
             </div>
 
             <div>
-              <h3 className="text-[17.82px] font-bold text-[#123326] mb-2">
+              <h3 className="text-[14px] font-bold text-[#123326] mb-2">
                 Submitted Properties ({activityData.properties.length})
               </h3>
               {activityData.properties.length === 0 ? (
-                <p className="text-[13.86px] text-[#52675D]">No properties submitted by this user.</p>
+                <p className="text-[14px] text-[#52675D]">No properties submitted by this user.</p>
               ) : (
                 <div className="space-y-2.5">
                   {activityData.properties.map((p) => (
@@ -1062,8 +1062,8 @@ export function AdminPage() {
                       className="rounded-2xl border border-[#C6E2D3] bg-white p-4 flex flex-wrap items-center justify-between gap-2"
                     >
                       <div>
-                        <p className="text-[15.84px] font-bold text-[#123326]">{p.title}</p>
-                        <p className="text-[13.86px] text-[#52675D]">
+                        <p className="text-[14px] font-bold text-[#123326]">{p.title}</p>
+                        <p className="text-[14px] text-[#52675D]">
                           {formatLocationLine(p.location.locality, p.location.city)} •{' '}
                           {formatPropertyPrice(p.price, p.listingPurpose, p.rentPeriod)}
                         </p>
@@ -1082,17 +1082,17 @@ export function AdminPage() {
             </div>
 
             <div>
-              <h3 className="text-[17.82px] font-bold text-[#123326] mb-2">
+              <h3 className="text-[14px] font-bold text-[#123326] mb-2">
                 Inquiries Sent ({activityData.inquiries.length})
               </h3>
               {activityData.inquiries.length === 0 ? (
-                <p className="text-[13.86px] text-[#52675D]">No inquiries sent while signed in.</p>
+                <p className="text-[14px] text-[#52675D]">No inquiries sent while signed in.</p>
               ) : (
                 <div className="space-y-2.5">
                   {activityData.inquiries.map((inq) => (
                     <div
                       key={inq.id}
-                      className="rounded-2xl border border-[#C6E2D3] bg-white p-4 text-[13.86px]"
+                      className="rounded-2xl border border-[#C6E2D3] bg-white p-4 text-[14px]"
                     >
                       <p className="font-bold text-[#123326]">
                         {inq.propertyType} • Status: {inq.status}
@@ -1124,7 +1124,7 @@ export function AdminPage() {
         fullScreenMobile={false}
       >
         <div className="space-y-4">
-          <p className="text-[15.84px] text-[#123326]">
+          <p className="text-[14px] text-[#123326]">
             This will permanently delete this property listing and its uploaded photos from the
             database. This action cannot be undone.
           </p>
@@ -1133,7 +1133,7 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => setDeleteTarget(null)}
-              className="min-h-[48px] flex-1 rounded-full border border-[#C6E2D3] bg-white px-5 py-2.5 text-[15.84px] font-bold text-[#123326]"
+              className="min-h-[48px] flex-1 rounded-full border border-[#C6E2D3] bg-white px-5 py-2.5 text-[14px] font-bold text-[#123326]"
             >
               Cancel
             </button>
@@ -1141,7 +1141,7 @@ export function AdminPage() {
               type="button"
               disabled={deletingProperty}
               onClick={() => void handleConfirmDeleteProperty()}
-              className="min-h-[48px] flex-1 rounded-full bg-[#8A4A18] px-5 py-2.5 text-[15.84px] font-bold text-white hover:bg-[#723B12] disabled:opacity-60"
+              className="min-h-[48px] flex-1 rounded-full bg-[#8A4A18] px-5 py-2.5 text-[14px] font-bold text-white hover:bg-[#723B12] disabled:opacity-60"
             >
               {deletingProperty ? 'Deleting...' : 'Confirm Delete'}
             </button>

@@ -77,7 +77,7 @@ export function SearchSection({
               <h2 className="mt-1 text-[23.76px] font-bold leading-tight text-[#123326] sm:text-[29.7px]">
                 Your next chapter starts here.
               </h2>
-              <p className="mt-1 text-[14.85px] text-[#52675D] sm:text-[15.84px]">
+              <p className="mt-1 text-[14px] text-[#52675D] sm:text-[14px]">
                 A few details. A world of possibilities.
               </p>
             </div>
@@ -96,7 +96,7 @@ export function SearchSection({
                     role="tab"
                     aria-selected={active}
                     onClick={() => handlePurposeChange(purpose)}
-                    className={`min-h-[44px] min-w-[88px] rounded-full px-5 py-2 text-[14.85px] font-bold transition-colors sm:min-w-[104px] ${
+                    className={`min-h-[44px] min-w-[88px] rounded-full px-5 py-2 text-[14px] font-bold transition-colors sm:min-w-[104px] ${
                       active
                         ? 'bg-[#1B7A56] text-white shadow-sm'
                         : 'text-[#123326] hover:bg-white/80'
@@ -114,7 +114,7 @@ export function SearchSection({
             <div className="lg:col-span-3">
               <label
                 htmlFor="search-property-type"
-                className="block mb-2 text-[15.84px] font-bold text-[#123326]"
+                className="block mb-2 text-[14px] font-bold text-[#123326]"
               >
                 Type of Property
               </label>
@@ -127,7 +127,7 @@ export function SearchSection({
                     type: e.target.value as PropertyType | '',
                   }))
                 }
-                className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] px-4 text-[15.84px] sm:text-[16.83px] text-[#123326]"
+                className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] px-4 text-[14px] sm:text-[14px] text-[#123326]"
               >
                 <option value="">All property types</option>
                 {(Object.keys(PROPERTY_TYPE_LABELS) as PropertyType[]).map((key) => (
@@ -142,7 +142,7 @@ export function SearchSection({
             <div className="relative lg:col-span-3">
               <label
                 htmlFor="search-location"
-                className="block mb-2 text-[15.84px] font-bold text-[#123326]"
+                className="block mb-2 text-[14px] font-bold text-[#123326]"
               >
                 Choose Area / Location
               </label>
@@ -160,7 +160,7 @@ export function SearchSection({
                   }}
                   placeholder="e.g. Othakadai"
                   autoComplete="off"
-                  className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-4 pr-11 text-[15.84px] sm:text-[16.83px] text-[#123326] placeholder:text-[#52675D]/70"
+                  className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] pl-4 pr-11 text-[14px] sm:text-[14px] text-[#123326] placeholder:text-[#52675D]/70"
                 />
                 {draft.location && (
                   <button
@@ -189,14 +189,14 @@ export function SearchSection({
                           setDraft((prev) => ({ ...prev, location: loc.locality }));
                           setShowSuggestions(false);
                         }}
-                        className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-3.5 py-2 text-left text-[15.84px] text-[#123326] hover:bg-[#E7F5EE]"
+                        className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-3.5 py-2 text-left text-[14px] text-[#123326] hover:bg-[#E7F5EE]"
                       >
                         <span className="inline-flex items-center gap-2">
                           <MapPin className="h-4 w-4 text-[#1B7A56]" aria-hidden="true" />
                           <span>{loc.locality}</span>
                         </span>
                         {typeof loc.publishedCount === 'number' && (
-                          <span className="text-[13.86px] text-[#52675D]">{loc.publishedCount}</span>
+                          <span className="text-[14px] text-[#52675D]">{loc.publishedCount}</span>
                         )}
                       </button>
                     </li>
@@ -209,7 +209,7 @@ export function SearchSection({
             <div className="lg:col-span-2">
               <label
                 htmlFor="search-min-price"
-                className="block mb-2 text-[15.84px] font-bold text-[#123326]"
+                className="block mb-2 text-[14px] font-bold text-[#123326]"
               >
                 Price From (₹)
               </label>
@@ -224,7 +224,7 @@ export function SearchSection({
                   setDraft((prev) => ({ ...prev, minPrice: e.target.value }));
                 }}
                 placeholder="Min ₹"
-                className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] px-4 text-[15.84px] sm:text-[16.83px] text-[#123326] placeholder:text-[#52675D]/70"
+                className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] px-4 text-[14px] sm:text-[14px] text-[#123326] placeholder:text-[#52675D]/70"
               />
             </div>
 
@@ -232,7 +232,7 @@ export function SearchSection({
             <div className="lg:col-span-2">
               <label
                 htmlFor="search-max-price"
-                className="block mb-2 text-[15.84px] font-bold text-[#123326]"
+                className="block mb-2 text-[14px] font-bold text-[#123326]"
               >
                 Price To (₹)
               </label>
@@ -247,7 +247,7 @@ export function SearchSection({
                   setDraft((prev) => ({ ...prev, maxPrice: e.target.value }));
                 }}
                 placeholder="Max ₹"
-                className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] px-4 text-[15.84px] sm:text-[16.83px] text-[#123326] placeholder:text-[#52675D]/70"
+                className="min-h-[56px] w-full rounded-2xl border border-[#C6E2D3] bg-[#F7FBF8] px-4 text-[14px] sm:text-[14px] text-[#123326] placeholder:text-[#52675D]/70"
               />
             </div>
 
@@ -255,7 +255,7 @@ export function SearchSection({
             <div className="lg:col-span-2">
               <button
                 type="submit"
-                className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-6 py-3.5 text-[15.84px] sm:text-[16.83px] font-bold text-white shadow-sm transition hover:bg-[#0F766E] active:scale-[0.98]"
+                className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-6 py-3.5 text-[14px] sm:text-[14px] font-bold text-white shadow-sm transition hover:bg-[#0F766E] active:scale-[0.98]"
               >
                 <Search className="h-5 w-5" aria-hidden="true" />
                 <span>Search</span>
@@ -266,7 +266,7 @@ export function SearchSection({
           {priceError && (
             <p
               role="alert"
-              className="mt-4 rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[13.86px] font-bold text-[#8A4A18]"
+              className="mt-4 rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[14px] font-bold text-[#8A4A18]"
             >
               {priceError}
             </p>
@@ -275,7 +275,7 @@ export function SearchSection({
 
         {/* Popular Locations Row */}
         <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <span className="text-[13.86px] font-bold text-[#52675D] mr-1">Popular in Madurai:</span>
+          <span className="text-[14px] font-bold text-[#52675D] mr-1">Popular in Madurai:</span>
           {POPULAR_LOCATIONS.map((loc) => {
             const isSelected = filters.location.toLowerCase() === loc.toLowerCase();
             return (
@@ -283,7 +283,7 @@ export function SearchSection({
                 key={loc}
                 type="button"
                 onClick={() => onPopularLocationClick(loc)}
-                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 text-[13.86px] font-bold transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 text-[14px] font-bold transition-colors ${
                   isSelected
                     ? 'border-[#1B7A56] bg-[#1B7A56] text-white'
                     : 'border-[#C6E2D3] bg-[#E7F5EE] text-[#123326] hover:bg-[#E6F4F1]'

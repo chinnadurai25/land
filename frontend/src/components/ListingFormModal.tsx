@@ -437,10 +437,10 @@ export function ListingFormModal({
           <h1 className="mt-4 text-[29.7px] font-bold text-[#123326]">
             {isPublished ? 'Your property is ready to view' : 'Your property was submitted'}
           </h1>
-          <p role="status" className="mx-auto mt-3 max-w-xl text-[16.83px] leading-relaxed text-[#52675D]">
+          <p role="status" className="mx-auto mt-3 max-w-xl text-[14px] leading-relaxed text-[#52675D]">
             {feedback?.text}
           </p>
-          <p className="mx-auto mt-3 max-w-xl text-[14.85px] leading-relaxed text-[#52675D]">
+          <p className="mx-auto mt-3 max-w-xl text-[14px] leading-relaxed text-[#52675D]">
             This submission uses the existing Landnest account workflow. It is not publicly
             available unless its listing status is published.
           </p>
@@ -448,20 +448,20 @@ export function ListingFormModal({
             {isPublished && (
               <Link
                 to={`/properties/${encodeURIComponent(submittedProperty.slug)}`}
-                className="inline-flex min-h-[50px] items-center justify-center rounded-full bg-[#1B7A56] px-6 py-3 text-[14.85px] font-bold text-white hover:bg-[#123326]"
+                className="inline-flex min-h-[50px] items-center justify-center rounded-full bg-[#1B7A56] px-6 py-3 text-[14px] font-bold text-white hover:bg-[#123326]"
               >
                 View property
               </Link>
             )}
             <Link
               to="/account"
-              className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-[#1B7A56] bg-white px-6 py-3 text-[14.85px] font-bold text-[#1B7A56] hover:bg-[#E7F5EE]"
+              className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-[#1B7A56] bg-white px-6 py-3 text-[14px] font-bold text-[#1B7A56] hover:bg-[#E7F5EE]"
             >
               Manage submission
             </Link>
             <Link
               to={submittedProperty.listingPurpose === 'RENT' ? '/rent-properties' : '/buy-properties'}
-              className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-[#C6E2D3] bg-[#F7FBF8] px-6 py-3 text-[14.85px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
+              className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-[#C6E2D3] bg-[#F7FBF8] px-6 py-3 text-[14px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
             >
               Return to listings
             </Link>
@@ -488,16 +488,16 @@ export function ListingFormModal({
       >
         {statusMeta && (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE] px-4 py-3">
-            <span className="text-[13.86px] font-bold text-[#123326]">
+            <span className="text-[14px] font-bold text-[#123326]">
               Current Status:{' '}
               <span
-                className={`ml-1 inline-flex rounded-full border px-3 py-0.5 text-[13.86px] ${statusMeta.badgeClass}`}
+                className={`ml-1 inline-flex rounded-full border px-3 py-0.5 text-[14px] ${statusMeta.badgeClass}`}
               >
                 {statusMeta.label}
               </span>
             </span>
             {editingProperty?.publicationStatus === 'PUBLISHED' && (
-              <span className="text-[13.86px] text-[#8A4A18] font-bold">
+              <span className="text-[14px] text-[#8A4A18] font-bold">
                 Editing a published listing returns it to review before updates appear publicly.
               </span>
             )}
@@ -505,7 +505,7 @@ export function ListingFormModal({
         )}
 
         {editingProperty?.adminReviewNote && (
-          <div className="rounded-2xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[13.86px] text-[#8A4A18]">
+          <div className="rounded-2xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[14px] text-[#8A4A18]">
             <strong>Reviewer note:</strong> {editingProperty.adminReviewNote}
           </div>
         )}
@@ -513,12 +513,12 @@ export function ListingFormModal({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2 border-b border-[#C6E2D3] pb-2">
             <h2 className="text-[21.78px] font-bold text-[#123326]">Property basics</h2>
-            <p className="mt-1 text-[14.85px] leading-relaxed text-[#52675D]">
+            <p className="mt-1 text-[14px] leading-relaxed text-[#52675D]">
               Start with the property name and whether it is for sale or rent.
             </p>
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="listing-title" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-title" className="block mb-1.5 text-[14px] font-bold">
               Property Title*
             </label>
             <input
@@ -529,19 +529,19 @@ export function ListingFormModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Green Meadow Corner Plot"
-              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             />
           </div>
 
           <div>
-            <label htmlFor="listing-purpose" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-purpose" className="block mb-1.5 text-[14px] font-bold">
               Listing Purpose*
             </label>
             <select
               id="listing-purpose"
               value={listingPurpose}
               onChange={(e) => setListingPurpose(e.target.value as ListingPurpose)}
-              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             >
               <option value="SALE">For Sale</option>
               <option value="RENT">For Rent</option>
@@ -549,14 +549,14 @@ export function ListingFormModal({
           </div>
 
           <div>
-            <label htmlFor="listing-type" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-type" className="block mb-1.5 text-[14px] font-bold">
               Property Type*
             </label>
             <select
               id="listing-type"
               value={propertyType}
               onChange={(e) => setPropertyType(e.target.value as PropertyType)}
-              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             >
               {(Object.keys(PROPERTY_TYPE_LABELS) as PropertyType[]).map((key) => (
                 <option key={key} value={key}>
@@ -571,7 +571,7 @@ export function ListingFormModal({
           </div>
 
           <div>
-            <label htmlFor="listing-locality" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-locality" className="block mb-1.5 text-[14px] font-bold">
               Area / Locality*
             </label>
             <input
@@ -581,12 +581,12 @@ export function ListingFormModal({
               value={locality}
               onChange={(e) => setLocality(e.target.value)}
               placeholder="e.g. Othakadai"
-              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             />
           </div>
 
           <div>
-            <label htmlFor="listing-city" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-city" className="block mb-1.5 text-[14px] font-bold">
               City*
             </label>
             <input
@@ -595,7 +595,7 @@ export function ListingFormModal({
               required
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             />
           </div>
 
@@ -606,7 +606,7 @@ export function ListingFormModal({
           </div>
 
           <div>
-            <label htmlFor="listing-price" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-price" className="block mb-1.5 text-[14px] font-bold">
               Asking Price (₹)*
             </label>
             <input
@@ -618,20 +618,20 @@ export function ListingFormModal({
               value={price}
               onChange={(e) => setPrice(e.target.value)}
               placeholder="e.g. 1250000"
-              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             />
           </div>
 
           {listingPurpose === 'RENT' ? (
             <div>
-              <label htmlFor="listing-rent-period" className="block mb-1.5 text-[15.84px] font-bold">
+              <label htmlFor="listing-rent-period" className="block mb-1.5 text-[14px] font-bold">
                 Rent Period*
               </label>
               <select
                 id="listing-rent-period"
                 value={rentPeriod}
                 onChange={(e) => setRentPeriod(e.target.value as RentPeriod)}
-                className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+                className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
               >
                 <option value="MONTHLY">Per Month</option>
                 <option value="YEARLY">Per Year</option>
@@ -639,7 +639,7 @@ export function ListingFormModal({
             </div>
           ) : (
             <div>
-              <label htmlFor="listing-postal" className="block mb-1.5 text-[15.84px] font-bold">
+              <label htmlFor="listing-postal" className="block mb-1.5 text-[14px] font-bold">
                 Postal Code (Optional)
               </label>
               <input
@@ -648,13 +648,13 @@ export function ListingFormModal({
                 value={postalCode}
                 onChange={(e) => setPostalCode(e.target.value)}
                 placeholder="e.g. 625107"
-                className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+                className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
               />
             </div>
           )}
 
           <div>
-            <label htmlFor="listing-area" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-area" className="block mb-1.5 text-[14px] font-bold">
               Total Area (sq.ft)*
             </label>
             <input
@@ -666,19 +666,19 @@ export function ListingFormModal({
               value={totalAreaSqFt}
               onChange={(e) => setTotalAreaSqFt(e.target.value)}
               placeholder="e.g. 1200"
-              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             />
           </div>
 
           <div>
-            <label htmlFor="listing-facing" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-facing" className="block mb-1.5 text-[14px] font-bold">
               Facing Direction*
             </label>
             <select
               id="listing-facing"
               value={facingDirection}
               onChange={(e) => setFacingDirection(e.target.value as FacingDirection)}
-              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             >
               {(Object.keys(FACING_LABELS) as FacingDirection[]).map((dir) => (
                 <option key={dir} value={dir}>
@@ -689,7 +689,7 @@ export function ListingFormModal({
           </div>
 
           <div>
-            <label htmlFor="listing-road" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-road" className="block mb-1.5 text-[14px] font-bold">
               Road Width*
             </label>
             <input
@@ -699,12 +699,12 @@ export function ListingFormModal({
               value={roadWidth}
               onChange={(e) => setRoadWidth(e.target.value)}
               placeholder="e.g. 30 ft blacktop road"
-              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             />
           </div>
 
           <div>
-            <label htmlFor="listing-landmark" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-landmark" className="block mb-1.5 text-[14px] font-bold">
               Nearby Landmark*
             </label>
             <input
@@ -714,12 +714,12 @@ export function ListingFormModal({
               value={landmark}
               onChange={(e) => setLandmark(e.target.value)}
               placeholder="e.g. Near Ring Road Junction"
-              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             />
           </div>
 
           <div>
-            <label htmlFor="listing-approval" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-approval" className="block mb-1.5 text-[14px] font-bold">
               Approval Status
             </label>
             <select
@@ -728,7 +728,7 @@ export function ListingFormModal({
               onChange={(e) =>
                 setApprovalStatus(e.target.value as 'NOT_PROVIDED' | 'PENDING_VERIFICATION')
               }
-              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             >
               <option value="NOT_PROVIDED">Not provided</option>
               <option value="PENDING_VERIFICATION">Submit reference for verification</option>
@@ -736,7 +736,7 @@ export function ListingFormModal({
           </div>
 
           <div>
-            <label htmlFor="listing-approval-ref" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-approval-ref" className="block mb-1.5 text-[14px] font-bold">
               Approval / Document Reference (Optional)
             </label>
             <input
@@ -745,7 +745,7 @@ export function ListingFormModal({
               value={approvalReference}
               onChange={(e) => setApprovalReference(e.target.value)}
               placeholder="e.g. DTCP / Patta reference note"
-              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[15.84px]"
+              className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             />
           </div>
 
@@ -755,7 +755,7 @@ export function ListingFormModal({
                 Description &amp; amenities
               </h2>
             </div>
-            <label htmlFor="listing-description" className="block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-description" className="block mb-1.5 text-[14px] font-bold">
               Property Description*
             </label>
             <textarea
@@ -766,9 +766,9 @@ export function ListingFormModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe the property, surroundings, access, and key highlights..."
-              className="w-full rounded-2xl border border-[#C6E2D3] bg-white p-4 text-[15.84px]"
+              className="w-full rounded-2xl border border-[#C6E2D3] bg-white p-4 text-[14px]"
             />
-            <label htmlFor="listing-amenities" className="mt-4 block mb-1.5 text-[15.84px] font-bold">
+            <label htmlFor="listing-amenities" className="mt-4 block mb-1.5 text-[14px] font-bold">
               Amenities / features (optional)
             </label>
             <textarea
@@ -777,7 +777,7 @@ export function ListingFormModal({
               value={amenities}
               onChange={(e) => setAmenities(e.target.value)}
               placeholder="Add features separated by commas, such as gated access, water connection, or corner plot."
-              className="w-full rounded-2xl border border-[#C6E2D3] bg-white p-4 text-[15.84px]"
+              className="w-full rounded-2xl border border-[#C6E2D3] bg-white p-4 text-[14px]"
             />
           </div>
         </div>
@@ -786,11 +786,11 @@ export function ListingFormModal({
         <div className="rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE]/60 p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-[16.83px] font-bold text-[#123326] flex items-center gap-2">
+              <h3 className="text-[14px] font-bold text-[#123326] flex items-center gap-2">
                 <ImagePlus className="h-5 w-5 text-[#1B7A56]" aria-hidden="true" />
                 <span>Property Photographs &amp; Layout</span>
               </h3>
-              <p className="text-[13.86px] text-[#52675D]">
+              <p className="text-[14px] text-[#52675D]">
                 Upload JPEG, PNG, or WebP images (up to 5 MB each). Save required fields first or
                 upload directly after filling them above.
               </p>
@@ -801,13 +801,13 @@ export function ListingFormModal({
                 aria-label="Image category"
                 value={uploadCategory}
                 onChange={(e) => setUploadCategory(e.target.value as 'SITE_PHOTO' | 'LAYOUT')}
-                className="min-h-[44px] rounded-full border border-[#C6E2D3] bg-white px-4 text-[13.86px] font-bold"
+                className="min-h-[44px] rounded-full border border-[#C6E2D3] bg-white px-4 text-[14px] font-bold"
               >
                 <option value="SITE_PHOTO">Site Photo</option>
                 <option value="LAYOUT">Layout Diagram</option>
               </select>
 
-              <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#1B7A56] px-5 py-2 text-[13.86px] font-bold text-white hover:bg-[#0F766E]">
+              <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#1B7A56] px-5 py-2 text-[14px] font-bold text-white hover:bg-[#0F766E]">
                 <Upload className="h-4 w-4" aria-hidden="true" />
                 <span>{uploading ? 'Uploading...' : 'Upload Image'}</span>
                 <input
@@ -867,25 +867,25 @@ export function ListingFormModal({
         {pageMode && user && (
           <section className="w-full min-w-0 rounded-2xl border border-[#C6E2D3] bg-white p-5 sm:p-6">
             <h2 className="text-[21.78px] font-bold text-[#123326]">Owner &amp; contact details</h2>
-            <p className="mt-1 text-[14.85px] text-[#52675D]">
+            <p className="mt-1 text-[14px] text-[#52675D]">
               These account details identify the listing owner.
             </p>
             <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="min-w-0">
-                <dt className="text-[13.86px] font-semibold text-[#52675D]">Name</dt>
-                <dd className="mt-1 break-words text-[15.84px] font-bold text-[#123326]">
+                <dt className="text-[14px] font-semibold text-[#52675D]">Name</dt>
+                <dd className="mt-1 break-words text-[14px] font-bold text-[#123326]">
                   {user.fullName}
                 </dd>
               </div>
               <div className="min-w-0">
-                <dt className="text-[13.86px] font-semibold text-[#52675D]">Email</dt>
-                <dd className="mt-1 break-all text-[15.84px] font-bold text-[#123326]">
+                <dt className="text-[14px] font-semibold text-[#52675D]">Email</dt>
+                <dd className="mt-1 break-all text-[14px] font-bold text-[#123326]">
                   {user.email}
                 </dd>
               </div>
               <div className="min-w-0">
-                <dt className="text-[13.86px] font-semibold text-[#52675D]">Phone</dt>
-                <dd className="mt-1 break-words text-[15.84px] font-bold text-[#123326]">
+                <dt className="text-[14px] font-semibold text-[#52675D]">Phone</dt>
+                <dd className="mt-1 break-words text-[14px] font-bold text-[#123326]">
                   {user.phone}
                 </dd>
               </div>
@@ -896,7 +896,7 @@ export function ListingFormModal({
         {pageMode && (
           <section className="w-full min-w-0 rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE] p-5">
             <h2 className="text-[21.78px] font-bold text-[#123326]">Review &amp; submit</h2>
-            <p className="mt-2 text-[14.85px] leading-relaxed text-[#3E584A]">
+            <p className="mt-2 text-[14px] leading-relaxed text-[#3E584A]">
               You can save a draft in your account and return to it later. Submitting uses the
               existing account review flow; it does not make the property public automatically.
               Unfinished form details are also saved in this browser.
@@ -907,7 +907,7 @@ export function ListingFormModal({
         {feedback && (
           <p
             role="status"
-            className={`rounded-2xl border px-4 py-3 text-[13.86px] sm:text-[15.84px] font-bold ${
+            className={`rounded-2xl border px-4 py-3 text-[14px] sm:text-[14px] font-bold ${
               feedback.type === 'success'
                 ? 'border-[#1B7A56] bg-[#E7F5EE] text-[#123326]'
                 : 'border-[#D8B490] bg-[#FDF3E7] text-[#8A4A18]'
@@ -921,7 +921,7 @@ export function ListingFormModal({
           <button
             type="submit"
             disabled={saving || deleting}
-            className="flex min-h-[52px] flex-1 items-center justify-center rounded-full border border-[#1B7A56] bg-white px-6 py-3 text-[15.84px] font-bold text-[#1B7A56] hover:bg-[#E7F5EE] disabled:opacity-60"
+            className="flex min-h-[52px] flex-1 items-center justify-center rounded-full border border-[#1B7A56] bg-white px-6 py-3 text-[14px] font-bold text-[#1B7A56] hover:bg-[#E7F5EE] disabled:opacity-60"
           >
             {saving ? 'Saving...' : 'Save Draft'}
           </button>
@@ -930,7 +930,7 @@ export function ListingFormModal({
             type="button"
             disabled={saving || deleting}
             onClick={() => void handleSubmitForReview()}
-            className="flex min-h-[52px] flex-1 items-center justify-center rounded-full bg-[#1B7A56] px-6 py-3 text-[15.84px] font-bold text-white hover:bg-[#0F766E] disabled:opacity-60"
+            className="flex min-h-[52px] flex-1 items-center justify-center rounded-full bg-[#1B7A56] px-6 py-3 text-[14px] font-bold text-white hover:bg-[#0F766E] disabled:opacity-60"
           >
             {saving ? 'Submitting...' : 'Submit for Review'}
           </button>
@@ -938,7 +938,7 @@ export function ListingFormModal({
 
         {propertyId && (
           <div className="border-t border-[#E7F5EE] pt-4 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-[13.86px] text-[#52675D]">
+            <span className="text-[14px] text-[#52675D]">
               Want to remove this property permanently?
             </span>
             {confirmDelete ? (
@@ -947,14 +947,14 @@ export function ListingFormModal({
                   type="button"
                   disabled={deleting}
                   onClick={() => void handleDeleteListing()}
-                  className="min-h-[44px] rounded-full bg-[#8A4A18] px-5 py-2 text-[13.86px] font-bold text-white disabled:opacity-60"
+                  className="min-h-[44px] rounded-full bg-[#8A4A18] px-5 py-2 text-[14px] font-bold text-white disabled:opacity-60"
                 >
                   {deleting ? 'Deleting...' : 'Confirm Delete'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
-                  className="min-h-[44px] rounded-full border border-[#C6E2D3] px-4 py-2 text-[13.86px] font-bold text-[#123326]"
+                  className="min-h-[44px] rounded-full border border-[#C6E2D3] px-4 py-2 text-[14px] font-bold text-[#123326]"
                 >
                   Cancel
                 </button>
@@ -963,7 +963,7 @@ export function ListingFormModal({
               <button
                 type="button"
                 onClick={() => setConfirmDelete(true)}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-5 py-2 text-[13.86px] font-bold text-[#8A4A18]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8B490] bg-[#FDF3E7] px-5 py-2 text-[14px] font-bold text-[#8A4A18]"
               >
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
                 <span>Delete Property</span>
@@ -979,19 +979,19 @@ export function ListingFormModal({
       <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-7 sm:px-6 sm:pt-10">
         <Link
           to={editingProperty ? '/account' : '/'}
-          className="inline-flex min-h-[44px] items-center gap-2 text-[14.85px] font-bold text-[#1B7A56] hover:text-[#123326]"
+          className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold text-[#1B7A56] hover:text-[#123326]"
         >
           <span aria-hidden="true">←</span>
           Back to properties
         </Link>
         <header className="my-7 rounded-[30px] border border-[#C6E2D3] bg-gradient-to-br from-[#E7F5EE] via-[#E6F4F1] to-[#FDF3E7] p-6 shadow-sm sm:p-8">
-          <p className="text-[13.86px] font-bold uppercase tracking-[0.12em] text-[#1B7A56]">
+          <p className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#1B7A56]">
             LANDNEST PROPERTY LISTING
           </p>
           <h1 className="mt-2 text-[clamp(27.72px,3.96vw,41.58px)] font-bold leading-tight text-[#123326]">
             Add a property
           </h1>
-          <p className="mt-3 max-w-3xl text-[15.84px] leading-relaxed text-[#3E584A]">
+          <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-[#3E584A]">
             Share the details buyers and renters need. Save your progress in this browser, then
             save a draft or submit through your Landnest account.
           </p>

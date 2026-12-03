@@ -57,7 +57,7 @@ export function AccountPage({
 
   if (authLoading) {
     return (
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 py-16 text-center text-[16.83px]">
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 py-16 text-center text-[14px]">
         Loading your account...
       </main>
     );
@@ -71,14 +71,14 @@ export function AccountPage({
           <h1 className="text-[23.76px] sm:text-[29.7px] font-bold text-[#123326]">
             Sign in to manage your properties
           </h1>
-          <p className="text-[15.84px] sm:text-[16.83px] text-[#52675D]">
+          <p className="text-[14px] sm:text-[14px] text-[#52675D]">
             Add new listings, edit or delete your existing properties, track review status, and
             view saved favorites.
           </p>
           <button
             type="button"
             onClick={() => openAuthModal()}
-            className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#1B7A56] px-8 py-3 text-[15.84px] font-bold text-white hover:bg-[#0F766E]"
+            className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#1B7A56] px-8 py-3 text-[14px] font-bold text-white hover:bg-[#0F766E]"
           >
             Sign In / Register
           </button>
@@ -92,11 +92,11 @@ export function AccountPage({
       {/* Profile Header Card */}
       <section className="rounded-[28px] border border-[#C6E2D3] bg-[#E7F5EE] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
-          <p className="text-[13.86px] font-bold uppercase tracking-wide text-[#1B7A56]">
+          <p className="text-[14px] font-bold uppercase tracking-wide text-[#1B7A56]">
             MY ACCOUNT &amp; PROPERTIES
           </p>
           <h1 className="text-[23.76px] sm:text-[31.68px] font-bold text-[#123326]">{user.fullName}</h1>
-          <p className="text-[15.84px] text-[#52675D] break-all">
+          <p className="text-[14px] text-[#52675D] break-all">
             {user.email} • {user.phone}
           </p>
         </div>
@@ -104,7 +104,7 @@ export function AccountPage({
         <button
           type="button"
           onClick={onOpenNewListing}
-          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-7 py-3 text-[15.84px] font-bold text-white shadow-sm hover:bg-[#0F766E]"
+          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-7 py-3 text-[14px] font-bold text-white shadow-sm hover:bg-[#0F766E]"
         >
           <Plus className="h-5 w-5" aria-hidden="true" />
           <span>Add New Property</span>
@@ -116,7 +116,7 @@ export function AccountPage({
         <button
           type="button"
           onClick={() => setTab('listings')}
-          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-2.5 text-[15.84px] font-bold transition ${
+          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-2.5 text-[14px] font-bold transition ${
             tab === 'listings'
               ? 'bg-[#1B7A56] text-white'
               : 'border border-[#C6E2D3] bg-white text-[#123326] hover:bg-[#E7F5EE]'
@@ -129,7 +129,7 @@ export function AccountPage({
         <button
           type="button"
           onClick={() => setTab('favorites')}
-          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-2.5 text-[15.84px] font-bold transition ${
+          className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-2.5 text-[14px] font-bold transition ${
             tab === 'favorites'
               ? 'bg-[#1B7A56] text-white'
               : 'border border-[#C6E2D3] bg-white text-[#123326] hover:bg-[#E7F5EE]'
@@ -149,15 +149,15 @@ export function AccountPage({
           onListingsChanged={setMyCount}
         />
       ) : loadingFavs ? (
-        <p className="text-[15.84px] text-[#52675D]">Loading saved properties...</p>
+        <p className="text-[14px] text-[#52675D]">Loading saved properties...</p>
       ) : favError ? (
-        <p className="rounded-2xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[13.86px] font-bold text-[#8A4A18]">
+        <p className="rounded-2xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[14px] font-bold text-[#8A4A18]">
           {favError}
         </p>
       ) : favorites.length === 0 ? (
         <div className="rounded-[28px] border border-[#C6E2D3] bg-white p-8 sm:p-12 text-center space-y-3">
           <h2 className="text-[19.8px] font-bold text-[#123326]">No saved properties yet</h2>
-          <p className="text-[15.84px] text-[#52675D]">
+          <p className="text-[14px] text-[#52675D]">
             Tap the heart button on any listing to save it here for easy comparison.
           </p>
         </div>
@@ -193,7 +193,7 @@ export function AccountPage({
                 >
                   {prop.title}
                 </button>
-                <p className="text-[13.86px] text-[#52675D]">
+                <p className="text-[14px] text-[#52675D]">
                   {formatLocationLine(prop.location.locality, prop.location.city)}
                 </p>
                 <p className="text-[21.78px] font-bold text-[#1B7A56]">
@@ -207,14 +207,14 @@ export function AccountPage({
                         state: { returnTo: '/account' },
                       })
                     }
-                    className="min-h-[44px] flex-1 rounded-full bg-[#1B7A56] px-4 py-2 text-[13.86px] font-bold text-white hover:bg-[#0F766E]"
+                    className="min-h-[44px] flex-1 rounded-full bg-[#1B7A56] px-4 py-2 text-[14px] font-bold text-white hover:bg-[#0F766E]"
                   >
                     View Details
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleRemoveFavorite(prop.id)}
-                    className="min-h-[44px] rounded-full border border-[#C6E2D3] px-4 py-2 text-[13.86px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
+                    className="min-h-[44px] rounded-full border border-[#C6E2D3] px-4 py-2 text-[14px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
                   >
                     Remove
                   </button>

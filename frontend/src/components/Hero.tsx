@@ -17,17 +17,17 @@ export function Hero({ propertyCount, destinationCount, onFindNewLand }: HeroPro
         <p className="text-[23.76px] font-bold leading-tight text-[#1B7A56] sm:text-[25.74px]">
           {propertyCount}+
         </p>
-        <p className="mt-1 text-[12.87px] text-[#52675D] sm:text-[13.86px]">Curated properties</p>
+        <p className="mt-1 text-[12.87px] text-[#52675D] sm:text-[14px]">Curated properties</p>
       </div>
       <div className="p-1">
         <p className="text-[23.76px] font-bold leading-tight text-[#0F766E] sm:text-[25.74px]">
           {destinationCount}
         </p>
-        <p className="mt-1 text-[12.87px] text-[#52675D] sm:text-[13.86px]">Local destinations</p>
+        <p className="mt-1 text-[12.87px] text-[#52675D] sm:text-[14px]">Local destinations</p>
       </div>
       <div className="col-span-2 p-1 sm:col-span-1">
         <p className="text-[23.76px] font-bold leading-tight text-[#1B7A56] sm:text-[25.74px]">1:1</p>
-        <p className="mt-1 text-[12.87px] text-[#52675D] sm:text-[13.86px]">Personal guidance</p>
+        <p className="mt-1 text-[12.87px] text-[#52675D] sm:text-[14px]">Personal guidance</p>
       </div>
     </div>
   );
@@ -74,7 +74,7 @@ export function Hero({ propertyCount, destinationCount, onFindNewLand }: HeroPro
             Rooted in Madurai
           </span>
           <div>
-            <p className="text-[15.84px] font-bold leading-tight text-[#123326] sm:text-[22.77px]">
+            <p className="text-[14px] font-bold leading-tight text-[#123326] sm:text-[22.77px]">
               Room to grow.
             </p>
             <p className="mt-1 text-[9.9px] leading-snug text-[#52675D] sm:text-[12.87px]">
@@ -109,7 +109,7 @@ export function Hero({ propertyCount, destinationCount, onFindNewLand }: HeroPro
             className="lg:col-span-6 space-y-6"
           >
             <div>
-              <span className="inline-block rounded-full bg-[#E7F5EE] border border-[#C6E2D3] px-4 py-2 text-[13.86px] font-bold tracking-wide text-[#1B7A56]">
+              <span className="inline-block rounded-full bg-[#E7F5EE] border border-[#C6E2D3] px-4 py-2 text-[14px] font-bold tracking-wide text-[#1B7A56]">
                 ROOTED IN NATURE. BUILT FOR YOU.
               </span>
             </div>
@@ -145,7 +145,7 @@ export function Hero({ propertyCount, destinationCount, onFindNewLand }: HeroPro
               </span>
             </h1>
 
-            <p className="max-w-xl text-[16.83px] sm:text-[17.82px] leading-relaxed text-[#52675D]">
+            <p className="max-w-xl text-[14px] sm:text-[14px] leading-relaxed text-[#52675D]">
               Discover handpicked lands, plots, and properties in and around Madurai. The right
               place. The right price. A fresh start.
             </p>
@@ -154,13 +154,13 @@ export function Hero({ propertyCount, destinationCount, onFindNewLand }: HeroPro
               <button
                 type="button"
                 onClick={onFindNewLand}
-                className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-8 py-4 text-[15.84px] sm:text-[16.83px] font-bold text-white shadow-md transition hover:bg-[#0F766E] active:scale-[0.98]"
+                className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-8 py-4 text-[14px] sm:text-[14px] font-bold text-white shadow-md transition hover:bg-[#0F766E] active:scale-[0.98]"
               >
                 <span>Find New Land</span>
                 <ArrowUpRight className="h-6 w-6" aria-hidden="true" />
               </button>
 
-              <p className="inline-flex items-center justify-center sm:justify-start gap-2 text-[13.86px] sm:text-[15.84px] font-bold text-[#123326]">
+              <p className="inline-flex items-center justify-center sm:justify-start gap-2 text-[14px] sm:text-[14px] font-bold text-[#123326]">
                 <ShieldCheck className="h-5 w-5 text-[#1B7A56] shrink-0" aria-hidden="true" />
                 <span>Your trust. Our foundation.</span>
               </p>

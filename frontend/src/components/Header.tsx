@@ -41,7 +41,7 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 w-full">
       <div className="bg-gradient-to-r from-[#1B7A56] to-[#3B9E6D] text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-2 text-[11.88px] sm:px-6 sm:text-[13.86px]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-2 text-[11.88px] sm:px-6 sm:text-[14px]">
           <p className="font-medium">Your next chapter begins in Madurai.</p>
           <div className="flex items-center gap-6">
             <a
@@ -85,28 +85,28 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
             <button
               type="button"
               onClick={() => handleNavClick('home')}
-              className="min-h-[44px] px-1 text-[16.83px] font-medium text-[#123326] hover:text-[#1B7A56] transition-colors whitespace-nowrap"
+              className="min-h-[44px] px-1 text-[14px] font-medium text-[#123326] hover:text-[#1B7A56] transition-colors whitespace-nowrap"
             >
               Home
             </button>
             <button
               type="button"
               onClick={() => handleNavClick('buy')}
-              className="min-h-[44px] px-1 text-[16.83px] font-medium text-[#123326] hover:text-[#1B7A56] transition-colors whitespace-nowrap"
+              className="min-h-[44px] px-1 text-[14px] font-medium text-[#123326] hover:text-[#1B7A56] transition-colors whitespace-nowrap"
             >
               Buy Properties
             </button>
             <button
               type="button"
               onClick={() => handleNavClick('rent')}
-              className="min-h-[44px] px-1 text-[16.83px] font-medium text-[#123326] hover:text-[#1B7A56] transition-colors whitespace-nowrap"
+              className="min-h-[44px] px-1 text-[14px] font-medium text-[#123326] hover:text-[#1B7A56] transition-colors whitespace-nowrap"
             >
               Rent Properties
             </button>
             <button
               type="button"
               onClick={() => handleNavClick('contact')}
-              className="min-h-[44px] px-1 text-[16.83px] font-medium text-[#123326] hover:text-[#1B7A56] transition-colors whitespace-nowrap"
+              className="min-h-[44px] px-1 text-[14px] font-medium text-[#123326] hover:text-[#1B7A56] transition-colors whitespace-nowrap"
             >
               Contact Us
             </button>
@@ -118,7 +118,7 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
               <div className="flex items-center gap-2">
                 <Link
                   to="/account"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C6E2D3] bg-white px-4 py-2 text-[13.86px] font-bold text-[#123326] hover:bg-[#E7F5EE] transition-colors"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C6E2D3] bg-white px-4 py-2 text-[14px] font-bold text-[#123326] hover:bg-[#E7F5EE] transition-colors"
                 >
                   <LayoutDashboard className="h-4 w-4 text-[#1B7A56]" aria-hidden="true" />
                   <span>My Properties</span>
@@ -126,7 +126,7 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
                 {user.role === 'ADMIN' && (
                   <Link
                     to="/admin"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#1B7A56]/30 bg-[#E7F5EE] px-4 py-2 text-[13.86px] font-bold text-[#1B7A56] hover:bg-[#E6F4F1] transition-colors"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#1B7A56]/30 bg-[#E7F5EE] px-4 py-2 text-[14px] font-bold text-[#1B7A56] hover:bg-[#E6F4F1] transition-colors"
                   >
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                     <span>Admin</span>
@@ -157,14 +157,14 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
                 className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-full border border-[#C6E2D3] bg-white px-3.5 text-[#123326] hover:bg-[#E7F5EE] transition-colors"
               >
                 <UserIcon className="h-5 w-5 text-[#1B7A56]" aria-hidden="true" />
-                <span className="text-[13.86px] font-bold">Sign In</span>
+                <span className="text-[14px] font-bold">Sign In</span>
               </button>
             )}
 
             <button
               type="button"
               onClick={onAddFreeListing}
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#1B7A56] px-5 py-2.5 text-[15.84px] xl:text-[16.83px] font-bold text-white shadow-sm transition hover:bg-[#0F766E] active:scale-[0.98] whitespace-nowrap"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#1B7A56] px-5 py-2.5 text-[14px] xl:text-[14px] font-bold text-white shadow-sm transition hover:bg-[#0F766E] active:scale-[0.98] whitespace-nowrap"
             >
               <span>Add Free Listing</span>
               <Plus className="h-5 w-5" aria-hidden="true" />
@@ -209,28 +209,28 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
             <button
               type="button"
               onClick={() => handleNavClick('home')}
-              className="flex min-h-[48px] w-full items-center rounded-2xl px-4 py-3 text-left text-[15.84px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
+              className="flex min-h-[48px] w-full items-center rounded-2xl px-4 py-3 text-left text-[14px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
             >
               Home
             </button>
             <button
               type="button"
               onClick={() => handleNavClick('buy')}
-              className="flex min-h-[48px] w-full items-center rounded-2xl px-4 py-3 text-left text-[15.84px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
+              className="flex min-h-[48px] w-full items-center rounded-2xl px-4 py-3 text-left text-[14px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
             >
               Buy Properties
             </button>
             <button
               type="button"
               onClick={() => handleNavClick('rent')}
-              className="flex min-h-[48px] w-full items-center rounded-2xl px-4 py-3 text-left text-[15.84px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
+              className="flex min-h-[48px] w-full items-center rounded-2xl px-4 py-3 text-left text-[14px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
             >
               Rent Properties
             </button>
             <button
               type="button"
               onClick={() => handleNavClick('contact')}
-              className="flex min-h-[48px] w-full items-center rounded-2xl px-4 py-3 text-left text-[15.84px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
+              className="flex min-h-[48px] w-full items-center rounded-2xl px-4 py-3 text-left text-[14px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
             >
               Contact Us
             </button>
@@ -240,7 +240,7 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
                 <Link
                   to="/account"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-[48px] w-full items-center gap-2 rounded-2xl px-4 py-3 text-[15.84px] font-bold text-[#1B7A56] hover:bg-[#E7F5EE]"
+                  className="flex min-h-[48px] w-full items-center gap-2 rounded-2xl px-4 py-3 text-[14px] font-bold text-[#1B7A56] hover:bg-[#E7F5EE]"
                 >
                   <LayoutDashboard className="h-5 w-5" aria-hidden="true" />
                   <span>My Properties</span>
@@ -249,7 +249,7 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
                   <Link
                     to="/admin"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex min-h-[48px] w-full items-center gap-2 rounded-2xl px-4 py-3 text-[15.84px] font-bold text-[#1B7A56] hover:bg-[#E7F5EE]"
+                    className="flex min-h-[48px] w-full items-center gap-2 rounded-2xl px-4 py-3 text-[14px] font-bold text-[#1B7A56] hover:bg-[#E7F5EE]"
                   >
                     <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                     <span>Admin Dashboard</span>
@@ -265,7 +265,7 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
                   setMobileMenuOpen(false);
                   onAddFreeListing();
                 }}
-                className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-5 py-3 text-[15.84px] font-bold text-white hover:bg-[#0F766E]"
+                className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-5 py-3 text-[14px] font-bold text-white hover:bg-[#0F766E]"
               >
                 <span>Add Free Listing</span>
                 <Plus className="h-5 w-5" aria-hidden="true" />
@@ -278,7 +278,7 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
                     setMobileMenuOpen(false);
                     void logout();
                   }}
-                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#C6E2D3] bg-white px-5 py-3 text-[15.84px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#C6E2D3] bg-white px-5 py-3 text-[14px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
                 >
                   <LogOut className="h-5 w-5" aria-hidden="true" />
                   <span>Sign Out</span>
@@ -290,7 +290,7 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
                     setMobileMenuOpen(false);
                     openAuthModal();
                   }}
-                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#C6E2D3] bg-white px-5 py-3 text-[15.84px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#C6E2D3] bg-white px-5 py-3 text-[14px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
                 >
                   <UserIcon className="h-5 w-5 text-[#1B7A56]" aria-hidden="true" />
                   <span>Login / Register</span>

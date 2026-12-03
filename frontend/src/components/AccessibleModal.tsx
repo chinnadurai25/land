@@ -128,7 +128,7 @@ export function AccessibleModal({
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className="mt-1 text-[13.86px] text-[#52675D] break-words">{subtitle}</p>
+                  <p className="mt-1 text-[14px] text-[#52675D] break-words">{subtitle}</p>
                 )}
               </div>
               <button

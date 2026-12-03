@@ -258,7 +258,7 @@ export function PropertyDetailsPage() {
   if (loading) {
     return (
       <main className="mx-auto min-h-[60vh] max-w-7xl px-4 py-16 sm:px-6">
-        <p role="status" className="text-center text-[17.82px] text-[#52675D]">
+        <p role="status" className="text-center text-[14px] text-[#52675D]">
           Loading property details…
         </p>
       </main>
@@ -271,7 +271,7 @@ export function PropertyDetailsPage() {
         <h1 className="text-[29.7px] font-bold text-[#123326]">
           {notFound ? 'Property not found' : 'Unable to load this property'}
         </h1>
-        <p className="mt-3 text-[16.83px] leading-relaxed text-[#52675D]">
+        <p className="mt-3 text-[14px] leading-relaxed text-[#52675D]">
           {notFound
             ? 'This listing may have been removed or is no longer available.'
             : 'Please check your connection and try again, or return to the property listings.'}
@@ -279,7 +279,7 @@ export function PropertyDetailsPage() {
         <button
           type="button"
           onClick={goBack}
-          className="mt-7 inline-flex min-h-[50px] items-center gap-2 rounded-full bg-[#1B7A56] px-6 py-3 text-[15.84px] font-bold text-white transition hover:bg-[#123326]"
+          className="mt-7 inline-flex min-h-[50px] items-center gap-2 rounded-full bg-[#1B7A56] px-6 py-3 text-[14px] font-bold text-white transition hover:bg-[#123326]"
         >
           <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           Back to properties
@@ -327,7 +327,7 @@ export function PropertyDetailsPage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pb-16 pt-7 sm:px-6 sm:pt-10">
-      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-[13.86px] text-[#52675D]">
+      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-[14px] text-[#52675D]">
         <Link to="/" className="rounded-sm hover:text-[#1B7A56]">Home</Link>
         <span aria-hidden="true">/</span>
         <button type="button" onClick={goBack} className="hover:text-[#1B7A56]">
@@ -342,7 +342,7 @@ export function PropertyDetailsPage() {
       <button
         type="button"
         onClick={goBack}
-        className="mb-7 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C6E2D3] bg-white px-4 py-2 text-[14.85px] font-bold text-[#1B7A56] transition hover:bg-[#E7F5EE]"
+        className="mb-7 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C6E2D3] bg-white px-4 py-2 text-[14px] font-bold text-[#1B7A56] transition hover:bg-[#E7F5EE]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back to properties
@@ -356,14 +356,14 @@ export function PropertyDetailsPage() {
       >
         <div className="min-w-0">
           <div className="mb-3 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-[#1B7A56] px-3.5 py-1.5 text-[13.86px] font-bold text-white">
+            <span className="rounded-full bg-[#1B7A56] px-3.5 py-1.5 text-[14px] font-bold text-white">
               {property.listingPurpose === 'SALE' ? 'BUY' : 'RENT'}
             </span>
-            <span className="rounded-full bg-[#E7F5EE] px-3.5 py-1.5 text-[13.86px] font-bold text-[#123326]">
+            <span className="rounded-full bg-[#E7F5EE] px-3.5 py-1.5 text-[14px] font-bold text-[#123326]">
               {PROPERTY_TYPE_LABELS[property.propertyType]}
             </span>
             {property.isDemo && (
-              <span className="rounded-full border border-[#C6E2D3] bg-white px-3.5 py-1.5 text-[13.86px] font-bold text-[#52675D]">
+              <span className="rounded-full border border-[#C6E2D3] bg-white px-3.5 py-1.5 text-[14px] font-bold text-[#52675D]">
                 Sample listing
               </span>
             )}
@@ -371,7 +371,7 @@ export function PropertyDetailsPage() {
           <h1 className="break-words text-[clamp(27.72px,3.96vw,45.54px)] font-bold leading-tight tracking-tight text-[#123326]">
             {property.title}
           </h1>
-          <p className="mt-3 flex items-start gap-2 text-[16.83px] text-[#52675D]">
+          <p className="mt-3 flex items-start gap-2 text-[14px] text-[#52675D]">
             <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#1B7A56]" aria-hidden="true" />
             <span>
               {locationLabel}
@@ -386,7 +386,7 @@ export function PropertyDetailsPage() {
       </motion.header>
 
       {property.isDemo && (
-        <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE] p-4 text-[14.85px] leading-relaxed text-[#123326]">
+        <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#C6E2D3] bg-[#E7F5EE] p-4 text-[14px] leading-relaxed text-[#123326]">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#1B7A56]" aria-hidden="true" />
           <p>
             Sample property details are illustrative. Verify original land records and official
@@ -420,7 +420,7 @@ export function PropertyDetailsPage() {
                   />
                 </motion.div>
               </AnimatePresence>
-              <span className="absolute left-4 top-4 rounded-full bg-[#123326]/90 px-4 py-2 text-[13.86px] font-bold text-white">
+              <span className="absolute left-4 top-4 rounded-full bg-[#123326]/90 px-4 py-2 text-[14px] font-bold text-white">
                 Image {activeIndex + 1} of {images.length}
               </span>
               <button
@@ -456,7 +456,7 @@ export function PropertyDetailsPage() {
               )}
             </div>
             {isLayout && (
-              <p className="flex items-start gap-2 rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[13.86px] text-[#754018]">
+              <p className="flex items-start gap-2 rounded-xl border border-[#D8B490] bg-[#FDF3E7] px-4 py-3 text-[14px] text-[#754018]">
                 <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
                 Illustrative layout diagram only — not a legal survey plan or government sketch.
               </p>
@@ -487,7 +487,7 @@ export function PropertyDetailsPage() {
 
           <section className="rounded-[24px] border border-[#C6E2D3] bg-white p-5 sm:p-7">
             <h2 className="text-[27.72px] font-bold text-[#123326]">About this property</h2>
-            <p className="mt-4 whitespace-pre-line text-[16.83px] leading-[1.8] text-[#3E584A]">
+            <p className="mt-4 whitespace-pre-line text-[14px] leading-[1.8] text-[#3E584A]">
               {descriptionText}
             </p>
           </section>
@@ -501,7 +501,7 @@ export function PropertyDetailsPage() {
                   .map((feature) => feature.trim())
                   .filter(Boolean)
                   .map((feature) => (
-                  <li key={feature} className="flex items-start gap-2 text-[15.84px] text-[#3E584A]">
+                  <li key={feature} className="flex items-start gap-2 text-[14px] text-[#3E584A]">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1B7A56]" aria-hidden="true" />
                     <span>{feature}</span>
                   </li>
@@ -533,8 +533,8 @@ export function PropertyDetailsPage() {
                 ],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-2xl border border-[#C6E2D3] bg-white p-4">
-                  <dt className="text-[13.86px] font-medium text-[#52675D]">{label}</dt>
-                  <dd className="mt-1 break-words text-[15.84px] font-bold text-[#123326]">{value}</dd>
+                  <dt className="text-[14px] font-medium text-[#52675D]">{label}</dt>
+                  <dd className="mt-1 break-words text-[14px] font-bold text-[#123326]">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -548,7 +548,7 @@ export function PropertyDetailsPage() {
                 </span>
                 <div>
                   <h2 className="text-[21.78px] font-bold text-[#123326]">Location</h2>
-                  <p className="mt-1 text-[15.84px] text-[#3E584A]">
+                  <p className="mt-1 text-[14px] text-[#3E584A]">
                     {locationLabel}, {property.location.state}
                   </p>
                 </div>
@@ -557,7 +557,7 @@ export function PropertyDetailsPage() {
                 href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#1B7A56] bg-white px-5 py-3 text-[14.85px] font-bold text-[#1B7A56] hover:bg-[#1B7A56] hover:text-white"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#1B7A56] bg-white px-5 py-3 text-[14px] font-bold text-[#1B7A56] hover:bg-[#1B7A56] hover:text-white"
               >
                 Open in Google Maps
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -591,7 +591,7 @@ export function PropertyDetailsPage() {
 
         <aside className="lg:sticky lg:top-28">
           <section className="rounded-[24px] border border-[#C6E2D3] bg-white p-5 shadow-[0_12px_36px_rgba(18,51,38,0.08)] sm:p-6">
-            <p className="text-[13.86px] font-bold uppercase tracking-wide text-[#52675D]">
+            <p className="text-[14px] font-bold uppercase tracking-wide text-[#52675D]">
               {property.listingPurpose === 'SALE' ? 'Asking price' : 'Rental rate'}
             </p>
             <p className="mt-1 break-words text-[29.7px] font-bold text-[#1B7A56]">
@@ -600,7 +600,7 @@ export function PropertyDetailsPage() {
             <div className="mt-5 space-y-3">
               <a
                 href={`tel:${contactPhone}`}
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-5 py-3 text-[15.84px] font-bold text-white transition hover:bg-[#123326]"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#1B7A56] px-5 py-3 text-[14px] font-bold text-white transition hover:bg-[#123326]"
               >
                 <Phone className="h-5 w-5" aria-hidden="true" />
                 Call to inquire
@@ -609,7 +609,7 @@ export function PropertyDetailsPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full border border-[#1B7A56] bg-[#E7F5EE] px-5 py-3 text-[15.84px] font-bold text-[#1B7A56] transition hover:bg-[#D8EEE2]"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full border border-[#1B7A56] bg-[#E7F5EE] px-5 py-3 text-[14px] font-bold text-[#1B7A56] transition hover:bg-[#D8EEE2]"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 WhatsApp inquiry
@@ -618,7 +618,7 @@ export function PropertyDetailsPage() {
                 type="button"
                 onClick={() => setShowInquiryForm((visible) => !visible)}
                 aria-expanded={showInquiryForm}
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full border border-[#C6E2D3] bg-white px-5 py-3 text-[15.84px] font-bold text-[#123326] transition hover:bg-[#E7F5EE]"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full border border-[#C6E2D3] bg-white px-5 py-3 text-[14px] font-bold text-[#123326] transition hover:bg-[#E7F5EE]"
               >
                 <Send className="h-5 w-5 text-[#1B7A56]" aria-hidden="true" />
                 {showInquiryForm ? 'Hide inquiry form' : 'Send an inquiry'}
@@ -627,47 +627,47 @@ export function PropertyDetailsPage() {
             {showInquiryForm && (
               <form onSubmit={handleInquirySubmit} className="mt-5 space-y-4 border-t border-[#E7F5EE] pt-5">
                 <h2 className="text-[18.81px] font-bold text-[#123326]">Ask about this property</h2>
-                <label className="block text-[15.84px] font-bold text-[#123326]">
+                <label className="block text-[14px] font-bold text-[#123326]">
                   Your name
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(event) => setName(event.target.value)}
-                    className="mt-1.5 min-h-[48px] w-full rounded-xl border border-[#C6E2D3] bg-[#F7FBF8] px-3 text-[15.84px]"
+                    className="mt-1.5 min-h-[48px] w-full rounded-xl border border-[#C6E2D3] bg-[#F7FBF8] px-3 text-[14px]"
                   />
                 </label>
-                <label className="block text-[15.84px] font-bold text-[#123326]">
+                <label className="block text-[14px] font-bold text-[#123326]">
                   Email address
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    className="mt-1.5 min-h-[48px] w-full rounded-xl border border-[#C6E2D3] bg-[#F7FBF8] px-3 text-[15.84px]"
+                    className="mt-1.5 min-h-[48px] w-full rounded-xl border border-[#C6E2D3] bg-[#F7FBF8] px-3 text-[14px]"
                   />
                 </label>
-                <label className="block text-[15.84px] font-bold text-[#123326]">
+                <label className="block text-[14px] font-bold text-[#123326]">
                   Phone number
                   <input
                     type="tel"
                     value={phone}
                     onChange={(event) => setPhone(event.target.value)}
-                    className="mt-1.5 min-h-[48px] w-full rounded-xl border border-[#C6E2D3] bg-[#F7FBF8] px-3 text-[15.84px]"
+                    className="mt-1.5 min-h-[48px] w-full rounded-xl border border-[#C6E2D3] bg-[#F7FBF8] px-3 text-[14px]"
                   />
                 </label>
-                <label className="block text-[15.84px] font-bold text-[#123326]">
+                <label className="block text-[14px] font-bold text-[#123326]">
                   Message
                   <textarea
                     required
                     rows={3}
                     value={message}
                     onChange={(event) => setMessage(event.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#C6E2D3] bg-[#F7FBF8] p-3 text-[14.85px]"
+                    className="mt-1.5 w-full rounded-xl border border-[#C6E2D3] bg-[#F7FBF8] p-3 text-[14px]"
                   />
                 </label>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-xl bg-[#E7F5EE] px-3 py-2 text-[13.86px] font-bold text-[#123326]">
+                  <span className="rounded-xl bg-[#E7F5EE] px-3 py-2 text-[14px] font-bold text-[#123326]">
                     {captchaQuestion || 'Loading check…'}
                   </span>
                   <label className="sr-only" htmlFor="property-captcha-answer">Math security answer</label>
@@ -679,7 +679,7 @@ export function PropertyDetailsPage() {
                     value={captchaAnswer}
                     onChange={(event) => setCaptchaAnswer(event.target.value)}
                     placeholder="Answer"
-                    className="min-h-[46px] w-24 rounded-xl border border-[#C6E2D3] bg-[#F7FBF8] px-3 text-[15.84px]"
+                    className="min-h-[46px] w-24 rounded-xl border border-[#C6E2D3] bg-[#F7FBF8] px-3 text-[14px]"
                   />
                   <button
                     type="button"
@@ -693,7 +693,7 @@ export function PropertyDetailsPage() {
                 {feedback && (
                   <p
                     role="status"
-                    className={`rounded-xl border px-3 py-2.5 text-[13.86px] font-bold ${
+                    className={`rounded-xl border px-3 py-2.5 text-[14px] font-bold ${
                       feedback.type === 'success'
                         ? 'border-[#1B7A56] bg-[#E7F5EE] text-[#123326]'
                         : 'border-[#D8B490] bg-[#FDF3E7] text-[#754018]'
@@ -708,13 +708,13 @@ export function PropertyDetailsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="min-h-[50px] w-full rounded-full bg-[#1B7A56] px-5 py-3 text-[14.85px] font-bold text-white hover:bg-[#123326] disabled:opacity-60"
+                  className="min-h-[50px] w-full rounded-full bg-[#1B7A56] px-5 py-3 text-[14px] font-bold text-white hover:bg-[#123326] disabled:opacity-60"
                 >
                   {submitting ? 'Sending inquiry…' : 'Submit inquiry'}
                 </button>
               </form>
             )}
-            <div className="mt-5 border-t border-[#E7F5EE] pt-4 text-[13.86px] text-[#52675D]">
+            <div className="mt-5 border-t border-[#E7F5EE] pt-4 text-[14px] text-[#52675D]">
               <p className="flex items-start gap-2">
                 <Compass className="mt-0.5 h-4 w-4 shrink-0 text-[#1B7A56]" aria-hidden="true" />
                 {FACING_LABELS[property.facingDirection]}

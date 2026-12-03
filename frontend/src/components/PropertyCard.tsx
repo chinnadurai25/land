@@ -67,7 +67,7 @@ export function PropertyCard({
           <div className="pointer-events-none absolute top-3 left-3 right-3 flex flex-wrap items-start justify-between gap-2">
             <div className="flex flex-wrap gap-2">
               <span
-                className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[13.86px] font-bold shadow-sm ${
+                className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[14px] font-bold shadow-sm ${
                   property.isFeatured
                     ? 'bg-[#BFE8CF] text-[#123326]'
                     : 'bg-[#F7FBF8]/95 text-[#123326]'
@@ -75,7 +75,7 @@ export function PropertyCard({
               >
                 {property.isFeatured ? 'Featured' : 'New listing'}
               </span>
-              <span className="inline-flex items-center rounded-full bg-[#1B7A56]/95 px-3.5 py-1.5 text-[13.86px] font-bold text-white shadow-sm">
+              <span className="inline-flex items-center rounded-full bg-[#1B7A56]/95 px-3.5 py-1.5 text-[14px] font-bold text-white shadow-sm">
                 {property.listingPurpose === 'SALE' ? 'For Sale' : 'For Rent'}
               </span>
             </div>
@@ -104,10 +104,10 @@ export function PropertyCard({
 
           {/* Bottom Area Overlay */}
           <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center rounded-full bg-[#123326]/85 px-3.5 py-1.5 text-[13.86px] font-bold text-white backdrop-blur-sm">
+            <span className="inline-flex items-center rounded-full bg-[#123326]/85 px-3.5 py-1.5 text-[14px] font-bold text-white backdrop-blur-sm">
               {formatSqFt(property.totalAreaSqFt)}
             </span>
-            <span className="inline-flex items-center rounded-full bg-[#F7FBF8]/90 px-3 py-1 text-[13.86px] font-medium text-[#123326]">
+            <span className="inline-flex items-center rounded-full bg-[#F7FBF8]/90 px-3 py-1 text-[14px] font-medium text-[#123326]">
               {FACING_LABELS[property.facingDirection]}
             </span>
           </div>
@@ -125,7 +125,7 @@ export function PropertyCard({
             </h3>
           </button>
 
-          <p className="flex items-start gap-2 text-[15.84px] text-[#52675D]">
+          <p className="flex items-start gap-2 text-[14px] text-[#52675D]">
             <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#1B7A56]" aria-hidden="true" />
             <span className="break-words">
               {formatLocationLine(property.location.locality, property.location.city)}
@@ -140,14 +140,14 @@ export function PropertyCard({
 
       {/* Bottom Action Row */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E7F5EE] pt-4">
-        <span className="inline-flex items-center rounded-full bg-[#E7F5EE] px-3.5 py-1.5 text-[13.86px] font-bold text-[#123326]">
+        <span className="inline-flex items-center rounded-full bg-[#E7F5EE] px-3.5 py-1.5 text-[14px] font-bold text-[#123326]">
           {PROPERTY_TYPE_LABELS[property.propertyType]}
         </span>
 
         <div className="flex items-center gap-2.5">
           <a
             href="tel:+914522530100"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#E6F4F1] px-4 py-2 text-[13.86px] font-bold text-[#1B7A56] transition hover:bg-[#1B7A56] hover:text-white active:scale-[0.98]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#E6F4F1] px-4 py-2 text-[14px] font-bold text-[#1B7A56] transition hover:bg-[#1B7A56] hover:text-white active:scale-[0.98]"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             <span>Call Now</span>

@@ -36,7 +36,7 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
               </span>
               <span className="text-[21.78px] font-bold tracking-tight text-white">landnest.</span>
             </div>
-            <p className="text-[15.84px] leading-relaxed text-[#E6F4F1]/90">
+            <p className="text-[14px] leading-relaxed text-[#E6F4F1]/90">
               A calm, nature-first real estate and land marketplace rooted in Madurai—helping
               families and builders find honest ground to grow.
             </p>
@@ -44,7 +44,7 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
 
           {/* Quick Links */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-[15.84px] font-bold uppercase tracking-wide text-[#BFE8CF]">
+            <h3 className="text-[14px] font-bold uppercase tracking-wide text-[#BFE8CF]">
               Quick Links
             </h3>
             <ul className="space-y-2">
@@ -52,7 +52,7 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => handleNav('home')}
-                  className="min-h-[44px] py-1 text-left text-[15.84px] text-[#F7FBF8]/90 hover:text-[#BFE8CF] transition-colors"
+                  className="min-h-[44px] py-1 text-left text-[14px] text-[#F7FBF8]/90 hover:text-[#BFE8CF] transition-colors"
                 >
                   Home
                 </button>
@@ -61,7 +61,7 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => handleNav('buy')}
-                  className="min-h-[44px] py-1 text-left text-[15.84px] text-[#F7FBF8]/90 hover:text-[#BFE8CF] transition-colors"
+                  className="min-h-[44px] py-1 text-left text-[14px] text-[#F7FBF8]/90 hover:text-[#BFE8CF] transition-colors"
                 >
                   Buy Properties
                 </button>
@@ -70,7 +70,7 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => handleNav('rent')}
-                  className="min-h-[44px] py-1 text-left text-[15.84px] text-[#F7FBF8]/90 hover:text-[#BFE8CF] transition-colors"
+                  className="min-h-[44px] py-1 text-left text-[14px] text-[#F7FBF8]/90 hover:text-[#BFE8CF] transition-colors"
                 >
                   Rent Properties
                 </button>
@@ -79,7 +79,7 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => handleNav('contact')}
-                  className="min-h-[44px] py-1 text-left text-[15.84px] text-[#F7FBF8]/90 hover:text-[#BFE8CF] transition-colors"
+                  className="min-h-[44px] py-1 text-left text-[14px] text-[#F7FBF8]/90 hover:text-[#BFE8CF] transition-colors"
                 >
                   Contact Us
                 </button>
@@ -89,7 +89,7 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
 
           {/* Popular Locations */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-[15.84px] font-bold uppercase tracking-wide text-[#BFE8CF]">
+            <h3 className="text-[14px] font-bold uppercase tracking-wide text-[#BFE8CF]">
               Popular Locations
             </h3>
             <ul className="space-y-2">
@@ -98,7 +98,7 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => handleLoc(loc)}
-                    className="inline-flex min-h-[44px] items-center gap-2 py-1 text-left text-[15.84px] text-[#F7FBF8]/90 hover:text-[#BFE8CF] transition-colors"
+                    className="inline-flex min-h-[44px] items-center gap-2 py-1 text-left text-[14px] text-[#F7FBF8]/90 hover:text-[#BFE8CF] transition-colors"
                   >
                     <MapPin className="h-4 w-4 text-[#BFE8CF] shrink-0" aria-hidden="true" />
                     <span>{loc}</span>
@@ -110,10 +110,10 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
 
           {/* Contact Details */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-[15.84px] font-bold uppercase tracking-wide text-[#BFE8CF]">
+            <h3 className="text-[14px] font-bold uppercase tracking-wide text-[#BFE8CF]">
               Contact Details
             </h3>
-            <div className="space-y-3 text-[15.84px] text-[#F7FBF8]/90">
+            <div className="space-y-3 text-[14px] text-[#F7FBF8]/90">
               <p className="flex items-start gap-2.5">
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#BFE8CF]" aria-hidden="true" />
                 <span>Anna Nagar, Madurai, Tamil Nadu – 625020</span>
@@ -136,7 +136,7 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-[#1B7A56] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13.86px] text-[#E6F4F1]/80">
+        <div className="mt-10 border-t border-[#1B7A56] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] text-[#E6F4F1]/80">
           <p>© {currentYear} landnest. Madurai Real Estate &amp; Land Marketplace.</p>
           <p>Sample demo properties are illustrative until independently verified.</p>
         </div>
