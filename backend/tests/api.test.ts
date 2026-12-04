@@ -966,5 +966,23 @@ describe('propers.in API security, ownership, workflow, and validation', () => {
     });
     expect(validUpload.status).toBe(201);
     expect(validUpload.body.image.isCover).toBe(true);
+
+    db.images[0].imageUrl = 'https://broken.example.test/old-path.webp';
+    db.images[0].thumbnailUrl = 'https://broken.example.test/old-thumb.webp';
+    const ownProperties = await invokeApp({
+      method: 'GET',
+      url: '/api/v1/me/properties',
+      cookies,
+    });
+    const image = ownProperties.body.items[0].images[0];
+    expect(image.imageUrl).toBe(validUpload.body.image.imageUrl);
+    expect(image.thumbnailUrl).toBe(validUpload.body.image.thumbnailUrl);
+
+    const imageResponse = await invokeApp({
+      method: 'GET',
+      url: image.imageUrl,
+    });
+    expect(imageResponse.status).toBe(200);
+    expect(imageResponse.headers['content-type']).toContain('image/webp');
   });
 });

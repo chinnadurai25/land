@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { getPropertyMediaUrl } from './mediaUrls.js';
 export function createSlug(title) {
     const base = title
         .toLowerCase()
@@ -61,15 +62,21 @@ export function formatPropertyDto(property, options = {}) {
             latitude: property.location.latitude ? Number(property.location.latitude) : null,
             longitude: property.location.longitude ? Number(property.location.longitude) : null,
         },
-        images: sortedImages.map((img) => ({
-            id: img.id,
-            imageUrl: img.imageUrl,
-            thumbnailUrl: img.thumbnailUrl,
-            altText: img.altText,
-            category: img.category,
-            displayOrder: img.displayOrder,
-            isCover: img.isCover,
-        })),
+        images: sortedImages.map((img) => {
+            const hasManagedStorageKey = img.storageKey && !img.storageKey.startsWith('demo/');
+            const thumbnailKey = img.storageKey.replace(/\.webp$/, '-thumb.webp');
+            return {
+                id: img.id,
+                imageUrl: hasManagedStorageKey ? getPropertyMediaUrl(img.storageKey) : img.imageUrl,
+                thumbnailUrl: hasManagedStorageKey
+                    ? getPropertyMediaUrl(thumbnailKey)
+                    : img.thumbnailUrl,
+                altText: img.altText,
+                category: img.category,
+                displayOrder: img.displayOrder,
+                isCover: img.isCover,
+            };
+        }),
         isFavorited: Array.isArray(property.favorites) ? property.favorites.length > 0 : false,
         ...(options.includeOwnerContact && property.owner
             ? {

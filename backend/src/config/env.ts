@@ -21,6 +21,7 @@ const envSchema = z.object({
     .optional()
     .transform((val) => val === 'true'),
   S3_PUBLIC_BASE_URL: z.string().optional(),
+  S3_PUBLIC_URL: z.string().optional(),
   MAX_UPLOAD_FILE_SIZE_MB: z.coerce.number().positive().max(25).default(5),
   MAX_IMAGES_PER_PROPERTY: z.coerce.number().int().positive().max(20).default(10),
 });
@@ -32,7 +33,11 @@ function loadEnv() {
     throw new Error('Invalid environment configuration');
   }
 
-  const data = parsed.data;
+  const { S3_PUBLIC_URL, ...parsedData } = parsed.data;
+  const data = {
+    ...parsedData,
+    S3_PUBLIC_BASE_URL: parsedData.S3_PUBLIC_BASE_URL ?? S3_PUBLIC_URL,
+  };
   if (data.NODE_ENV === 'production') {
     if (data.STORAGE_DRIVER === 's3') {
       if (!data.S3_BUCKET || !data.S3_ACCESS_KEY_ID || !data.S3_SECRET_ACCESS_KEY) {

@@ -43,7 +43,7 @@ export function createApp() {
         legacyHeaders: false,
         skip: () => process.env.NODE_ENV === 'test',
     }));
-    if (env.STORAGE_DRIVER === 'local' && env.NODE_ENV !== 'production') {
+    if (env.STORAGE_DRIVER === 'local') {
         app.use('/api/v1/media', express.static(getLocalUploadRoot()));
     }
     app.get('/api/v1/health', (_req, res) => {

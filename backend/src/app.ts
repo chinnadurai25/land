@@ -57,7 +57,7 @@ export function createApp() {
     })
   );
 
-  if (env.STORAGE_DRIVER === 'local' && env.NODE_ENV !== 'production') {
+  if (env.STORAGE_DRIVER === 'local') {
     app.use('/api/v1/media', express.static(getLocalUploadRoot()));
   }
 

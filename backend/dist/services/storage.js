@@ -5,6 +5,7 @@ import sharp from 'sharp';
 import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { env } from '../config/env.js';
 import { AppError } from '../lib/errors.js';
+import { getPropertyMediaUrl } from '../utils/mediaUrls.js';
 const ALLOWED_FORMATS = new Set(['jpeg', 'png', 'webp']);
 const LOCAL_UPLOAD_ROOT = path.resolve(process.cwd(), 'uploads');
 function createS3Client() {
@@ -89,13 +90,10 @@ export async function processAndStorePropertyImage(buffer, propertyId, category)
                 CacheControl: 'public, max-age=31536000, immutable',
             })),
         ]);
-        const baseUrl = env.S3_PUBLIC_BASE_URL
-            ? env.S3_PUBLIC_BASE_URL.replace(/\/$/, '')
-            : `https://${env.S3_BUCKET}.s3.${env.S3_REGION}.amazonaws.com`;
         return {
             storageKey: mainKey,
-            imageUrl: `${baseUrl}/${mainKey}`,
-            thumbnailUrl: `${baseUrl}/${thumbKey}`,
+            imageUrl: getPropertyMediaUrl(mainKey),
+            thumbnailUrl: getPropertyMediaUrl(thumbKey),
         };
     }
     // Local development fallback only (disallowed in production by env.ts)
@@ -105,8 +103,8 @@ export async function processAndStorePropertyImage(buffer, propertyId, category)
     await Promise.all([fs.writeFile(mainPath, mainBuffer), fs.writeFile(thumbPath, thumbBuffer)]);
     return {
         storageKey: mainKey,
-        imageUrl: `/api/v1/media/${mainKey}`,
-        thumbnailUrl: `/api/v1/media/${thumbKey}`,
+        imageUrl: getPropertyMediaUrl(mainKey),
+        thumbnailUrl: getPropertyMediaUrl(thumbKey),
     };
 }
 export async function deleteStoredPropertyImage(storageKey) {

@@ -5,6 +5,7 @@ import sharp from 'sharp';
 import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { env } from '../config/env.js';
 import { AppError } from '../lib/errors.js';
+import { getPropertyMediaUrl } from '../utils/mediaUrls.js';
 
 export interface UploadedImageResult {
   storageKey: string;
@@ -117,14 +118,10 @@ export async function processAndStorePropertyImage(
       ),
     ]);
 
-    const baseUrl = env.S3_PUBLIC_BASE_URL
-      ? env.S3_PUBLIC_BASE_URL.replace(/\/$/, '')
-      : `https://${env.S3_BUCKET}.s3.${env.S3_REGION}.amazonaws.com`;
-
     return {
       storageKey: mainKey,
-      imageUrl: `${baseUrl}/${mainKey}`,
-      thumbnailUrl: `${baseUrl}/${thumbKey}`,
+      imageUrl: getPropertyMediaUrl(mainKey),
+      thumbnailUrl: getPropertyMediaUrl(thumbKey),
     };
   }
 
@@ -136,8 +133,8 @@ export async function processAndStorePropertyImage(
 
   return {
     storageKey: mainKey,
-    imageUrl: `/api/v1/media/${mainKey}`,
-    thumbnailUrl: `/api/v1/media/${thumbKey}`,
+    imageUrl: getPropertyMediaUrl(mainKey),
+    thumbnailUrl: getPropertyMediaUrl(thumbKey),
   };
 }
 
