@@ -343,8 +343,8 @@ export function ListingFormModal({
   };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
     e.target.value = '';
 
     setUploading(true);
@@ -357,26 +357,53 @@ export function ListingFormModal({
         targetId = created.property.id;
       }
 
-      const formData = new FormData();
-      formData.append('image', file);
-      formData.append('category', uploadCategory);
-      formData.append('isCover', images.length === 0 ? 'true' : 'false');
+      let imageCount = images.length;
+      let uploadedCount = 0;
+      const failures: string[] = [];
 
-      const res = await apiFetch<{ image: PropertyImageItem }>(
-        `/properties/${targetId}/images`,
-        {
-          method: 'POST',
-          body: formData,
+      for (const file of files) {
+        try {
+          const formData = new FormData();
+          formData.append('image', file);
+          formData.append('category', uploadCategory);
+          formData.append('isCover', imageCount === 0 ? 'true' : 'false');
+
+          const res = await apiFetch<{ image: PropertyImageItem }>(
+            `/properties/${targetId}/images`,
+            {
+              method: 'POST',
+              body: formData,
+            }
+          );
+
+          setImages((prev) => [...prev, res.image]);
+          imageCount += 1;
+          uploadedCount += 1;
+        } catch (err) {
+          const reason =
+            err instanceof ApiError
+              ? err.message
+              : 'Ensure the image is JPEG, PNG, or WebP under 5 MB.';
+          failures.push(`${file.name}: ${reason}`);
         }
-      );
+      }
 
-      setImages((prev) => [...prev, res.image]);
-      setFeedback({ type: 'success', text: 'Photo uploaded and optimized.' });
+      if (failures.length > 0) {
+        setFeedback({
+          type: 'error',
+          text: `Uploaded ${uploadedCount} of ${files.length} photos. ${failures.join(' ')}`,
+        });
+      } else {
+        setFeedback({
+          type: 'success',
+          text: `${uploadedCount} ${uploadedCount === 1 ? 'photo' : 'photos'} uploaded and optimized.`,
+        });
+      }
     } catch (err) {
       const msg =
         err instanceof ApiError
           ? err.message
-          : 'Image upload failed. Ensure your listing details are filled in and file is JPEG/PNG/WebP under 5MB.';
+          : 'Image upload failed. Ensure your listing details are filled in and files are JPEG/PNG/WebP under 5 MB.';
       setFeedback({ type: 'error', text: msg });
     } finally {
       setUploading(false);
@@ -792,8 +819,8 @@ export function ListingFormModal({
                 <span>Property Photographs &amp; Layout</span>
               </h3>
               <p className="text-[14px] text-[#52675D]">
-                Upload JPEG, PNG, or WebP images (up to 5 MB each). Save required fields first or
-                upload directly after filling them above.
+                Upload multiple JPEG, PNG, or WebP images (up to 5 MB each). Save required fields
+                first or upload directly after filling them above.
               </p>
             </div>
 
@@ -814,6 +841,7 @@ export function ListingFormModal({
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
+                  multiple
                   disabled={uploading}
                   onChange={handleFileChange}
                   className="sr-only"

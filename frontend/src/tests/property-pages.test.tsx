@@ -2,6 +2,14 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { AddPropertyPage } from '../pages/AddPropertyPage';
+import { ListingFormModal } from '../components/ListingFormModal';
+import { apiFetch } from '../api/client';
+import type { PropertyImageItem, PropertyItem } from '../types';
+
+vi.mock('../api/client', () => ({
+  apiFetch: vi.fn(),
+  ApiError: class ApiError extends Error {},
+}));
 
 vi.mock('../context/AuthContext', () => ({
   useAuth: () => ({
@@ -22,6 +30,7 @@ describe('AddPropertyPage', () => {
   beforeEach(() => {
     window.localStorage.clear();
     vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    vi.mocked(apiFetch).mockReset();
   });
 
   afterEach(() => {
@@ -70,5 +79,76 @@ describe('AddPropertyPage', () => {
       expect(saved).not.toBeNull();
       expect(JSON.parse(saved || '{}').title).toBe('Willow corner property');
     });
+  });
+
+  it('uploads all selected images one at a time and reports partial failures', async () => {
+    const property: PropertyItem = {
+      id: 'property-test',
+      ownerId: 'owner-test',
+      title: 'Test property',
+      slug: 'test-property',
+      description: 'A property description that is long enough.',
+      propertyType: 'LAND_PLOT',
+      listingPurpose: 'SALE',
+      price: 1000000,
+      rentPeriod: null,
+      totalAreaSqFt: 1200,
+      areaInCents: 2.75,
+      pricePerSqFt: 833,
+      facingDirection: 'EAST',
+      roadWidth: '30 ft road',
+      approvalStatus: 'NOT_PROVIDED',
+      approvalReference: null,
+      landmark: 'Near the main road',
+      publicationStatus: 'DRAFT',
+      isFeatured: false,
+      isDemo: false,
+      createdAt: '2026-01-01T00:00:00.000Z',
+      updatedAt: '2026-01-01T00:00:00.000Z',
+      publishedAt: null,
+      location: { id: 'location-test', locality: 'Madurai', city: 'Madurai', state: 'Tamil Nadu' },
+      images: [],
+      isFavorited: false,
+    };
+    const uploadedImage: PropertyImageItem = {
+      id: 'image-1',
+      imageUrl: '/image-1.webp',
+      thumbnailUrl: '/image-1-thumb.webp',
+      altText: 'Site photo',
+      category: 'SITE_PHOTO',
+      displayOrder: 0,
+      isCover: true,
+    };
+    vi.mocked(apiFetch)
+      .mockResolvedValueOnce({ image: uploadedImage } as never)
+      .mockRejectedValueOnce(new Error('Storage unavailable'));
+
+    render(
+      <MemoryRouter>
+        <ListingFormModal
+          open
+          editingProperty={property}
+          onClose={vi.fn()}
+          onSaved={vi.fn()}
+        />
+      </MemoryRouter>
+    );
+
+    const firstFile = new File(['first'], 'first.jpg', { type: 'image/jpeg' });
+    const secondFile = new File(['second'], 'second.png', { type: 'image/png' });
+    const input = document.querySelector<HTMLInputElement>('input[type="file"]');
+    expect(input).not.toBeNull();
+    expect(input).toHaveAttribute('multiple');
+    fireEvent.change(input!, { target: { files: [firstFile, secondFile] } });
+
+    await waitFor(() => expect(apiFetch).toHaveBeenCalledTimes(2));
+    const firstRequest = vi.mocked(apiFetch).mock.calls[0][1];
+    const secondRequest = vi.mocked(apiFetch).mock.calls[1][1];
+    expect((firstRequest?.body as FormData).get('image')).toBe(firstFile);
+    expect((firstRequest?.body as FormData).get('isCover')).toBe('true');
+    expect((secondRequest?.body as FormData).get('image')).toBe(secondFile);
+    expect((secondRequest?.body as FormData).get('isCover')).toBe('false');
+    expect(screen.getByText(/Uploaded 1 of 2 photos/)).toBeInTheDocument();
+    expect(screen.getByText(/second\.png/)).toBeInTheDocument();
   });
 });
