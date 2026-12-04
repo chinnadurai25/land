@@ -36,6 +36,24 @@ export const loginSchema = z.object({
     email: z.string().trim().toLowerCase().email('Please enter a valid email address'),
     password: z.string().min(1, 'Password is required'),
 });
+const newPasswordSchema = z
+    .string()
+    .min(8, 'Password must be at least 8 characters')
+    .max(128, 'Password is too long')
+    .regex(/[A-Za-z]/, 'Password must contain at least one letter')
+    .regex(/[0-9]/, 'Password must contain at least one number');
+export const changePasswordSchema = z
+    .object({
+    currentPassword: z.string().min(1, 'Current password is required'),
+    newPassword: newPasswordSchema,
+})
+    .refine((data) => data.currentPassword !== data.newPassword, {
+    message: 'New password must be different from the current password.',
+    path: ['newPassword'],
+});
+export const adminPasswordResetSchema = z.object({
+    newPassword: newPasswordSchema,
+});
 export const publicPropertyQuerySchema = z
     .object({
     purpose: ListingPurposeEnum.optional(),
@@ -72,7 +90,7 @@ export const createPropertySchema = z
     approvalReference: z.string().trim().max(120).optional().nullable(),
     landmark: z.string().trim().min(2, 'Nearby landmark is required').max(140),
     locality: z.string().trim().min(2, 'Locality / area is required').max(80),
-    city: z.string().trim().min(2).max(80).default('Madurai'),
+    city: z.string().trim().min(2).max(80),
     postalCode: z.string().trim().max(20).optional().nullable(),
 })
     .refine((data) => data.listingPurpose !== 'RENT' || Boolean(data.rentPeriod), {

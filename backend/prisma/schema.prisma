@@ -109,7 +109,7 @@ model Session {
 model Location {
   id         String     @id @default(cuid())
   locality   String
-  city       String     @default("Madurai")
+  city       String
   state      String     @default("Tamil Nadu")
   postalCode String?
   latitude   Decimal?   @db.Decimal(10, 7)

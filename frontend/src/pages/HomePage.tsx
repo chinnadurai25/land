@@ -112,31 +112,31 @@ export function HomePage({
     if (filters.location) {
       const purposeWord = filters.purpose === 'RENT' ? 'Rent' : 'Buy';
       return {
-        title: `${purposeWord} Properties in ${filters.location}, Madurai | landnest.`,
-        description: `Browse verified lands, plots, and properties in ${filters.location}, Madurai on Landnest.`,
+        title: `${purposeWord} Properties in ${filters.location}, Tamil Nadu | landnest.`,
+        description: `Browse verified lands, plots, and properties in ${filters.location}, Tamil Nadu on Landnest.`,
         canonical: routerLocation.pathname,
       };
     }
     if (routePurpose === 'RENT') {
       return {
-        title: 'Rent Homes & Commercial Spaces in Madurai | landnest.',
+        title: 'Rent Homes & Commercial Spaces Across Tamil Nadu | landnest.',
         description:
-          'Find residential homes and commercial spaces for rent across Madurai on Landnest.',
+          'Find residential homes and commercial spaces for rent across Tamil Nadu on Landnest.',
         canonical: '/rent-properties',
       };
     }
     if (routePurpose === 'SALE') {
       return {
-        title: 'Buy Lands, Plots & Properties in Madurai | landnest.',
+        title: 'Buy Lands, Plots & Properties Across Tamil Nadu | landnest.',
         description:
-          'Explore residential plots, agricultural land, and properties for sale in and around Madurai.',
+          'Explore residential plots, agricultural land, and properties for sale across Tamil Nadu.',
         canonical: '/buy-properties',
       };
     }
     return {
-      title: 'landnest. — Handpicked Lands, Plots & Properties in Madurai',
+      title: 'landnest. — Lands, Plots & Properties Across Tamil Nadu',
       description:
-        'Discover handpicked lands, plots, and properties in and around Madurai. Transparent details, local roots, and personal guidance.',
+        'Discover lands, plots, and properties across Tamil Nadu. Transparent details and personal guidance for your next move.',
       canonical: routerLocation.pathname === '/contact' ? '/contact' : '/',
     };
   }, [filters.location, filters.purpose, routePurpose, routerLocation.pathname]);

@@ -8,7 +8,6 @@ import {
   Phone,
   Plus,
   ShieldCheck,
-  Trees,
   User as UserIcon,
   X,
 } from 'lucide-react';
@@ -42,7 +41,7 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
     <header className="sticky top-0 z-40 w-full">
       <div className="bg-gradient-to-r from-[#1B7A56] to-[#3B9E6D] text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-2 text-[11.88px] sm:px-6 sm:text-[14px]">
-          <p className="font-medium">Your next chapter begins in Madurai.</p>
+          <p className="font-medium">Your next chapter begins anywhere in Tamil Nadu.</p>
           <div className="flex items-center gap-6">
             <a
               href="mailto:hello@landnest.in"
@@ -69,15 +68,14 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
           <Link
             to="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="inline-flex items-center gap-3 shrink-0 rounded-full py-1 pr-2"
-            aria-label="Landnest home"
+            className="inline-flex shrink-0 rounded-full py-1 pr-2"
+            aria-label="Propers.in home"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1B7A56] text-white shadow-sm">
-              <Trees className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <span className="text-[19.8px] sm:text-[21.78px] font-bold tracking-tight text-[#123326]">
-              landnest.
-            </span>
+            <img
+              src="/images/proper.png"
+              alt="Propers.in"
+              className="h-14 w-14 object-contain"
+            />
           </Link>
 
           {/* Desktop Navigation Links (>= 1024px) */}

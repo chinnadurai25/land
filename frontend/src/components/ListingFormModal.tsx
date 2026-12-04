@@ -52,7 +52,7 @@ export function ListingFormModal({
   const [roadWidth, setRoadWidth] = useState('30 ft blacktop road');
   const [landmark, setLandmark] = useState('');
   const [locality, setLocality] = useState('');
-  const [city, setCity] = useState('Madurai');
+  const [city, setCity] = useState('');
   const [postalCode, setPostalCode] = useState('');
   const [approvalStatus, setApprovalStatus] = useState<'NOT_PROVIDED' | 'PENDING_VERIFICATION'>(
     'NOT_PROVIDED'
@@ -122,7 +122,7 @@ export function ListingFormModal({
       setRoadWidth('30 ft road');
       setLandmark('');
       setLocality('');
-      setCity('Madurai');
+      setCity('');
       setPostalCode('');
       setApprovalStatus('NOT_PROVIDED');
       setApprovalReference('');
@@ -257,7 +257,7 @@ export function ListingFormModal({
     roadWidth: roadWidth.trim(),
     landmark: landmark.trim(),
     locality: locality.trim(),
-    city: city.trim() || 'Madurai',
+    city: city.trim(),
     postalCode: postalCode.trim() || null,
     approvalStatus,
     approvalReference: approvalReference.trim() || null,
@@ -580,7 +580,7 @@ export function ListingFormModal({
               required
               value={locality}
               onChange={(e) => setLocality(e.target.value)}
-              placeholder="e.g. Othakadai"
+              placeholder="e.g. Anna Nagar"
               className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             />
           </div>
@@ -595,6 +595,7 @@ export function ListingFormModal({
               required
               value={city}
               onChange={(e) => setCity(e.target.value)}
+              placeholder="e.g. Coimbatore"
               className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
             />
           </div>

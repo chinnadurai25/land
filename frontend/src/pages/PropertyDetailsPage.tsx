@@ -67,7 +67,7 @@ export function PropertyDetailsPage() {
 
   useSeoMeta(
     property
-      ? `${property.title} in ${property.location.locality}, Madurai | landnest.`
+      ? `${property.title} in ${property.location.locality}, Tamil Nadu | landnest.`
       : 'Property details | landnest.',
     property?.description.slice(0, 155) ||
       'Explore property details, specifications, location, and inquiry options on Landnest.',

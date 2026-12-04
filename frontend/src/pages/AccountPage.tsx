@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
+import type { FormEvent } from 'react';
 import { Heart, Home, Plus, User as UserIcon } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { apiFetch } from '../api/client';
+import { apiFetch, ApiError } from '../api/client';
 import { MyPropertiesSection } from '../components/MyPropertiesSection';
 import { SafeImage } from '../components/SafeImage';
 import { useAuth } from '../context/AuthContext';
@@ -22,6 +23,12 @@ export function AccountPage({
   const { user, loading: authLoading, openAuthModal } = useAuth();
   const navigate = useNavigate();
   const [tab, setTab] = useState<'listings' | 'favorites'>('listings');
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
+  const [changingPassword, setChangingPassword] = useState(false);
 
   const [myCount, setMyCount] = useState(0);
   const [favorites, setFavorites] = useState<PropertyItem[]>([]);
@@ -52,6 +59,36 @@ export function AccountPage({
       setFavorites((prev) => prev.filter((item) => item.id !== propertyId));
     } catch {
       setFavError('Could not update saved properties.');
+    }
+  };
+
+  const handleChangePassword = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (changingPassword) return;
+
+    setPasswordError(null);
+    setPasswordSuccess(null);
+    if (newPassword !== confirmPassword) {
+      setPasswordError('New password and confirmation do not match.');
+      return;
+    }
+
+    setChangingPassword(true);
+    try {
+      const result = await apiFetch<{ message: string }>('/auth/change-password', {
+        method: 'POST',
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+      setPasswordSuccess(result.message);
+    } catch (err) {
+      setPasswordError(
+        err instanceof ApiError ? err.message : 'Unable to change your password. Please try again.'
+      );
+    } finally {
+      setChangingPassword(false);
     }
   };
 
@@ -109,6 +146,77 @@ export function AccountPage({
           <Plus className="h-5 w-5" aria-hidden="true" />
           <span>Add New Property</span>
         </button>
+      </section>
+
+      <section className="rounded-[28px] border border-[#C6E2D3] bg-white p-6 sm:p-8">
+        <h2 className="text-[19.8px] font-bold text-[#123326]">Change Password</h2>
+        <p className="mt-2 text-[14px] text-[#52675D]">
+          Enter your current password to set a new one. If you have forgotten it, contact an
+          administrator for a temporary password.
+        </p>
+        <form onSubmit={handleChangePassword} className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label htmlFor="current-password" className="mb-1.5 block text-[14px] font-bold">
+              Current Password*
+            </label>
+            <input
+              id="current-password"
+              type="password"
+              autoComplete="current-password"
+              required
+              value={currentPassword}
+              onChange={(event) => setCurrentPassword(event.target.value)}
+              className="min-h-[48px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
+            />
+          </div>
+          <div>
+            <label htmlFor="new-password" className="mb-1.5 block text-[14px] font-bold">
+              New Password*
+            </label>
+            <input
+              id="new-password"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={8}
+              value={newPassword}
+              onChange={(event) => setNewPassword(event.target.value)}
+              className="min-h-[48px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
+            />
+          </div>
+          <div>
+            <label htmlFor="confirm-password" className="mb-1.5 block text-[14px] font-bold">
+              Confirm New Password*
+            </label>
+            <input
+              id="confirm-password"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={8}
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+              className="min-h-[48px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
+            />
+          </div>
+          {passwordError && (
+            <p role="alert" className="sm:col-span-3 text-[14px] font-bold text-[#8A4A18]">
+              {passwordError}
+            </p>
+          )}
+          {passwordSuccess && (
+            <p role="status" className="sm:col-span-3 text-[14px] font-bold text-[#1B7A56]">
+              {passwordSuccess}
+            </p>
+          )}
+          <button
+            type="submit"
+            disabled={changingPassword}
+            className="min-h-[48px] rounded-full bg-[#1B7A56] px-6 py-2.5 text-[14px] font-bold text-white hover:bg-[#0F766E] disabled:opacity-60 sm:col-span-3 sm:justify-self-start"
+          >
+            {changingPassword ? 'Updating...' : 'Update Password'}
+          </button>
+        </form>
       </section>
 
       {/* Tabs */}

@@ -71,7 +71,7 @@ inquiriesRouter.post('/inquiries', inquiryRateLimiter, async (req, res, next) =>
     });
 
     res.status(201).json({
-      message: 'Your inquiry has been saved. Our Madurai team will follow up with you directly.',
+      message: 'Your inquiry has been saved. Our team will follow up with you directly.',
       inquiry,
     });
   } catch (err) {

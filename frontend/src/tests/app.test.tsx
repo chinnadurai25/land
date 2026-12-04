@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { AccessibleModal } from '../components/AccessibleModal';
@@ -68,5 +69,30 @@ describe('Landnest formatting and accessible UI behavior', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps modal inputs focused while the parent rerenders', () => {
+    function ControlledModal() {
+      const [value, setValue] = useState('');
+      const [open, setOpen] = useState(true);
+
+      return (
+        <AccessibleModal open={open} onClose={() => setOpen(false)} title="Controlled Dialog">
+          <input
+            aria-label="Admin note"
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+          />
+        </AccessibleModal>
+      );
+    }
+
+    render(<ControlledModal />);
+    const input = screen.getByRole('textbox', { name: 'Admin note' });
+    input.focus();
+    fireEvent.change(input, { target: { value: 'Several characters stay entered' } });
+
+    expect(input).toHaveValue('Several characters stay entered');
+    expect(input).toHaveFocus();
   });
 });

@@ -204,7 +204,7 @@ export function PropertyListingsSection({
           </div>
 
           <p className="mt-6 text-[14px] text-[#52675D]">
-            Note: Listings marked as sample/demo data are illustrative examples for Madurai
+            Note: Listings marked as sample/demo data are illustrative examples from Tamil Nadu
             localities. Verify original documents independently before purchase or lease.
           </p>
 

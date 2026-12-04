@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Trees } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 
 interface FooterProps {
   onNavigateSection: (section: 'home' | 'buy' | 'rent' | 'contact') => void;
@@ -6,11 +6,11 @@ interface FooterProps {
 }
 
 const FOOTER_LOCATIONS = [
-  'Othakadai',
-  'Kadachanendhal',
-  'Alanganallur',
-  'Thirumangalam',
-  'Melur',
+  'Chennai',
+  'Coimbatore',
+  'Tiruchirappalli',
+  'Salem',
+  'Thanjavur',
 ];
 
 export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
@@ -30,14 +30,13 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="inline-flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#BFE8CF] text-[#123326]">
-                <Trees className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <span className="text-[21.78px] font-bold tracking-tight text-white">landnest.</span>
-            </div>
+            <img
+              src="/images/proper.png"
+              alt="Propers.in"
+              className="h-16 w-16 object-contain"
+            />
             <p className="text-[14px] leading-relaxed text-[#E6F4F1]/90">
-              A calm, nature-first real estate and land marketplace rooted in Madurai—helping
+              A calm, nature-first real estate and land marketplace serving Tamil Nadu—helping
               families and builders find honest ground to grow.
             </p>
           </div>
@@ -116,7 +115,7 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
             <div className="space-y-3 text-[14px] text-[#F7FBF8]/90">
               <p className="flex items-start gap-2.5">
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#BFE8CF]" aria-hidden="true" />
-                <span>Anna Nagar, Madurai, Tamil Nadu – 625020</span>
+                <span>Serving across Tamil Nadu</span>
               </p>
               <a
                 href="tel:+914522530100"
@@ -137,7 +136,7 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
         </div>
 
         <div className="mt-10 border-t border-[#1B7A56] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] text-[#E6F4F1]/80">
-          <p>© {currentYear} landnest. Madurai Real Estate &amp; Land Marketplace.</p>
+          <p>© {currentYear} landnest. Tamil Nadu Real Estate &amp; Land Marketplace.</p>
           <p>Sample demo properties are illustrative until independently verified.</p>
         </div>
       </div>

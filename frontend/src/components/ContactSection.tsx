@@ -118,8 +118,8 @@ export function ContactSection() {
             Your next big step starts with a hello.
           </h2>
           <p className="text-[14px] sm:text-[14px] leading-relaxed text-[#52675D]">
-            Whether you are exploring a residential plot near Othakadai, farmland in Melur, or a
-            space for your family or team in Madurai, we are ready to listen and guide you.
+            Whether you are exploring a residential plot, farmland, or a space for your family or
+            team anywhere in Tamil Nadu, we are ready to listen and guide you.
           </p>
 
           <div className="rounded-[24px] border border-[#C6E2D3] bg-[#E7F5EE] p-6 space-y-3">

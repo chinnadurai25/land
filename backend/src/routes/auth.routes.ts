@@ -3,13 +3,14 @@ import bcrypt from 'bcryptjs';
 import rateLimit from 'express-rate-limit';
 import { prisma } from '../lib/prisma.js';
 import { AppError } from '../lib/errors.js';
-import { loginSchema, registerSchema } from '../validation/schemas.js';
+import { changePasswordSchema, loginSchema, registerSchema } from '../validation/schemas.js';
 import {
   CSRF_COOKIE_NAME,
   SESSION_COOKIE_NAME,
   createUserSession,
   ensureCsrfCookie,
   hashSessionToken,
+  requireAuth,
 } from '../middleware/auth.js';
 
 export const authRouter = Router();
@@ -139,6 +140,40 @@ authRouter.post('/login', authRateLimiter, async (req, res, next) => {
         accountStatus: user.accountStatus,
         createdAt: user.createdAt,
       },
+      csrfToken,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+authRouter.post('/change-password', authRateLimiter, requireAuth, async (req, res, next) => {
+  try {
+    const data = changePasswordSchema.parse(req.body);
+    const user = await prisma.user.findUnique({
+      where: { id: req.user!.id },
+    });
+
+    if (!user) {
+      throw new AppError(404, 'USER_NOT_FOUND', 'User account not found.');
+    }
+
+    if (!(await bcrypt.compare(data.currentPassword, user.passwordHash))) {
+      throw new AppError(400, 'INVALID_CURRENT_PASSWORD', 'Current password is incorrect.');
+    }
+
+    const passwordHash = await bcrypt.hash(data.newPassword, 12);
+    await prisma.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id: user.id },
+        data: { passwordHash },
+      });
+      await tx.session.deleteMany({ where: { userId: user.id } });
+    });
+
+    const csrfToken = await createUserSession(user.id, res);
+    res.json({
+      message: 'Password changed. Other active sessions have been signed out.',
       csrfToken,
     });
   } catch (err) {

@@ -42,14 +42,14 @@ export function Hero({ propertyCount, destinationCount, onFindNewLand }: HeroPro
       <div className="relative grid h-[310px] grid-cols-[1.25fr_0.85fr] grid-rows-2 gap-2.5 sm:h-[390px] sm:gap-3 lg:h-[500px]">
         <div className="relative row-span-2 min-w-0 overflow-hidden rounded-tl-[28px] rounded-bl-[28px] rounded-tr-xl rounded-br-xl bg-[#E7F5EE] sm:rounded-tl-[34px] sm:rounded-bl-[34px]">
           <SafeImage
-            src="/images/hero-madurai.svg"
-            alt="Lush green fields, coconut palms, and distant hills in the Madurai countryside"
+            src="/images/a.jpg"
+            alt="Modern home with a landscaped garden at sunset"
             eager
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#123326]/55 via-transparent to-transparent" />
           <span className="absolute bottom-3 left-3 right-3 rounded-full bg-white/90 px-3 py-2 text-center text-[10.89px] font-bold leading-snug text-[#123326] shadow-sm backdrop-blur-sm sm:bottom-5 sm:left-5 sm:right-auto sm:px-4 sm:text-[12.87px]">
-            Madurai &amp; surrounding green corridors
+            Land and homes across Tamil Nadu
           </span>
           <div className="absolute left-3 top-3 flex items-center gap-2 rounded-2xl bg-white/95 p-2.5 shadow-lg sm:left-5 sm:top-5 sm:gap-3 sm:p-3">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E7F5EE] text-[#0F766E] sm:h-10 sm:w-10">
@@ -64,14 +64,14 @@ export function Hero({ propertyCount, destinationCount, onFindNewLand }: HeroPro
         </div>
         <div className="min-w-0 overflow-hidden rounded-tr-[28px] rounded-br-xl rounded-tl-xl bg-[#E6F4F1] sm:rounded-tr-[34px]">
           <SafeImage
-            src="/images/agri-palm-grove.svg"
-            alt="Palm grove and green agricultural land"
+            src="/images/b.jpg"
+            alt="Green farmland with a plot boundary marked"
             className="h-full w-full object-cover"
           />
         </div>
         <div className="flex min-w-0 flex-col justify-between overflow-hidden rounded-br-[28px] rounded-bl-xl rounded-tr-xl bg-[#FDF3E7] p-3 sm:rounded-br-[34px] sm:p-5">
           <span className="text-[9.9px] font-bold uppercase tracking-[0.12em] text-[#0F766E] sm:text-[11.88px]">
-            Rooted in Madurai
+            Across Tamil Nadu
           </span>
           <div>
             <p className="text-[14px] font-bold leading-tight text-[#123326] sm:text-[22.77px]">
@@ -146,8 +146,8 @@ export function Hero({ propertyCount, destinationCount, onFindNewLand }: HeroPro
             </h1>
 
             <p className="max-w-xl text-[14px] sm:text-[14px] leading-relaxed text-[#52675D]">
-              Discover handpicked lands, plots, and properties in and around Madurai. The right
-              place. The right price. A fresh start.
+              Discover lands, plots, and properties across Tamil Nadu. Find the right place, the
+              right price, and a fresh start.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-1">

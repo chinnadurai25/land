@@ -97,6 +97,11 @@ export function AdminPage() {
   } | null>(null);
   const [userReviewNote, setUserReviewNote] = useState('');
   const [submittingUserStatus, setSubmittingUserStatus] = useState(false);
+  const [passwordResetTarget, setPasswordResetTarget] = useState<AdminUserItem | null>(null);
+  const [temporaryPassword, setTemporaryPassword] = useState('');
+  const [confirmTemporaryPassword, setConfirmTemporaryPassword] = useState('');
+  const [submittingPasswordReset, setSubmittingPasswordReset] = useState(false);
+  const [passwordResetError, setPasswordResetError] = useState<string | null>(null);
 
   // User activity monitor modal state
   const [activityModalOpen, setActivityModalOpen] = useState(false);
@@ -235,6 +240,47 @@ export function AdminPage() {
       });
     } finally {
       setSubmittingUserStatus(false);
+    }
+  };
+
+  const handleOpenPasswordReset = (targetUser: AdminUserItem) => {
+    setPasswordResetTarget(targetUser);
+    setTemporaryPassword('');
+    setConfirmTemporaryPassword('');
+    setPasswordResetError(null);
+  };
+
+  const handleResetUserPassword = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!passwordResetTarget || submittingPasswordReset) return;
+
+    setPasswordResetError(null);
+    if (temporaryPassword !== confirmTemporaryPassword) {
+      setPasswordResetError('Temporary password and confirmation do not match.');
+      return;
+    }
+
+    setSubmittingPasswordReset(true);
+    setFeedback(null);
+    try {
+      const result = await apiFetch<{ message: string }>(
+        `/admin/users/${passwordResetTarget.id}/password-reset`,
+        {
+          method: 'POST',
+          body: JSON.stringify({ newPassword: temporaryPassword }),
+        }
+      );
+      setFeedback({ type: 'success', text: result.message });
+      setPasswordResetTarget(null);
+      setTemporaryPassword('');
+      setConfirmTemporaryPassword('');
+      await loadAdminData();
+    } catch (err) {
+      setPasswordResetError(
+        err instanceof ApiError ? err.message : 'Unable to reset the user password.'
+      );
+    } finally {
+      setSubmittingPasswordReset(false);
     }
   };
 
@@ -669,6 +715,14 @@ export function AdminPage() {
                           <span>Reject User</span>
                         </button>
                       )}
+                      <button
+                        type="button"
+                        onClick={() => handleOpenPasswordReset(u)}
+                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#C6E2D3] bg-white px-4 py-1.5 text-[14px] font-bold text-[#123326] hover:bg-[#E7F5EE]"
+                      >
+                        <Lock className="h-4 w-4" aria-hidden="true" />
+                        <span>Reset Password</span>
+                      </button>
                     </div>
                   )}
                 </article>
@@ -1008,6 +1062,87 @@ export function AdminPage() {
             </button>
           </div>
         </div>
+      </AccessibleModal>
+
+      {/* Administrator password reset dialog */}
+      <AccessibleModal
+        open={Boolean(passwordResetTarget)}
+        onClose={() => {
+          setPasswordResetTarget(null);
+          setTemporaryPassword('');
+          setConfirmTemporaryPassword('');
+          setPasswordResetError(null);
+        }}
+        title="Set Temporary Password"
+        subtitle={`${passwordResetTarget?.fullName} (${passwordResetTarget?.email})`}
+        maxWidthClass="max-w-lg"
+        fullScreenMobile={false}
+      >
+        <form onSubmit={handleResetUserPassword} className="space-y-4">
+          <p className="text-[14px] text-[#123326]">
+            Verify the user’s identity before setting this password. All of their active sessions
+            will be signed out. Share the temporary password through a verified channel.
+          </p>
+          <div>
+            <label htmlFor="temporary-password" className="mb-1.5 block text-[14px] font-bold">
+              Temporary Password*
+            </label>
+            <input
+              id="temporary-password"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={8}
+              maxLength={128}
+              value={temporaryPassword}
+              onChange={(event) => setTemporaryPassword(event.target.value)}
+              className="min-h-[48px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
+            />
+            <p className="mt-1 text-[12.87px] text-[#52675D]">
+              Use at least 8 characters, including a letter and a number.
+            </p>
+          </div>
+          <div>
+            <label
+              htmlFor="confirm-temporary-password"
+              className="mb-1.5 block text-[14px] font-bold"
+            >
+              Confirm Temporary Password*
+            </label>
+            <input
+              id="confirm-temporary-password"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={8}
+              maxLength={128}
+              value={confirmTemporaryPassword}
+              onChange={(event) => setConfirmTemporaryPassword(event.target.value)}
+              className="min-h-[48px] w-full rounded-2xl border border-[#C6E2D3] bg-white px-4 text-[14px]"
+            />
+          </div>
+          {passwordResetError && (
+            <p role="alert" className="text-[14px] font-bold text-[#8A4A18]">
+              {passwordResetError}
+            </p>
+          )}
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => setPasswordResetTarget(null)}
+              className="min-h-[48px] flex-1 rounded-full border border-[#C6E2D3] bg-white px-5 py-2.5 text-[14px] font-bold text-[#123326]"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={submittingPasswordReset}
+              className="min-h-[48px] flex-1 rounded-full bg-[#1B7A56] px-5 py-2.5 text-[14px] font-bold text-white hover:bg-[#0F766E] disabled:opacity-60"
+            >
+              {submittingPasswordReset ? 'Resetting...' : 'Set Temporary Password'}
+            </button>
+          </div>
+        </form>
       </AccessibleModal>
 
       {/* User Activity Monitor Modal */}

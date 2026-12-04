@@ -12,7 +12,7 @@ interface SearchSectionProps {
   onPopularLocationClick: (locality: string) => void;
 }
 
-const POPULAR_LOCATIONS = ['Othakadai', 'Kadachanendhal', 'Alanganallur', 'Thirumangalam'];
+const POPULAR_LOCATIONS = ['Chennai', 'Coimbatore', 'Tiruchirappalli', 'Salem'];
 
 export function SearchSection({
   filters,
@@ -275,7 +275,7 @@ export function SearchSection({
 
         {/* Popular Locations Row */}
         <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <span className="text-[14px] font-bold text-[#52675D] mr-1">Popular in Madurai:</span>
+          <span className="text-[14px] font-bold text-[#52675D] mr-1">Popular in Tamil Nadu:</span>
           {POPULAR_LOCATIONS.map((loc) => {
             const isSelected = filters.location.toLowerCase() === loc.toLowerCase();
             return (

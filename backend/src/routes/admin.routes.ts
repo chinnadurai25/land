@@ -1,10 +1,12 @@
 import { Router } from 'express';
+import bcrypt from 'bcryptjs';
 import { prisma } from '../lib/prisma.js';
 import { AppError } from '../lib/errors.js';
 import { requireAdmin } from '../middleware/auth.js';
 import {
   adminFeaturedSchema,
   adminInquiryUpdateSchema,
+  adminPasswordResetSchema,
   adminReviewSchema,
   adminUserStatusSchema,
 } from '../validation/schemas.js';
@@ -389,6 +391,52 @@ adminRouter.patch('/users/:id/status', async (req, res, next) => {
           ? `Rejected ${updated.fullName}'s account.`
           : `Set ${updated.fullName}'s account to pending.`,
       user: updated,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminRouter.post('/users/:id/password-reset', async (req, res, next) => {
+  try {
+    const targetUserId = String(req.params.id);
+    const data = adminPasswordResetSchema.parse(req.body);
+    const targetUser = await prisma.user.findUnique({
+      where: { id: targetUserId },
+      select: { id: true, fullName: true, email: true },
+    });
+
+    if (!targetUser) {
+      throw new AppError(404, 'USER_NOT_FOUND', 'User account not found.');
+    }
+    if (targetUser.id === req.user!.id) {
+      throw new AppError(
+        400,
+        'CANNOT_RESET_SELF',
+        'Use Change Password in your account to update your own password.'
+      );
+    }
+
+    const passwordHash = await bcrypt.hash(data.newPassword, 12);
+    await prisma.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id: targetUser.id },
+        data: { passwordHash },
+      });
+      await tx.session.deleteMany({ where: { userId: targetUser.id } });
+      await tx.adminAuditLog.create({
+        data: {
+          adminId: req.user!.id,
+          action: 'USER_PASSWORD_RESET',
+          targetType: 'USER',
+          targetId: targetUser.id,
+          details: `Password reset by administrator for ${targetUser.email}`,
+        },
+      });
+    });
+
+    res.json({
+      message: `Password reset for ${targetUser.fullName}. Share it only through a verified channel.`,
     });
   } catch (err) {
     next(err);

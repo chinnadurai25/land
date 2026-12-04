@@ -15,6 +15,7 @@ export function AuthModal() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [showForgotHelp, setShowForgotHelp] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,6 +77,7 @@ export function AuthModal() {
             onClick={() => {
               setMode('login');
               setError(null);
+              setShowForgotHelp(false);
             }}
             className={`min-h-[44px] rounded-full text-[14px] font-bold transition ${
               mode === 'login' ? 'bg-[#1B7A56] text-white' : 'text-[#123326]'
@@ -88,6 +90,7 @@ export function AuthModal() {
             onClick={() => {
               setMode('register');
               setError(null);
+              setShowForgotHelp(false);
             }}
             className={`min-h-[44px] rounded-full text-[14px] font-bold transition ${
               mode === 'register' ? 'bg-[#1B7A56] text-white' : 'text-[#123326]'
@@ -200,6 +203,24 @@ export function AuthModal() {
               />
             </div>
           </div>
+
+          {mode === 'login' && (
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={() => setShowForgotHelp((visible) => !visible)}
+                className="min-h-[40px] text-[14px] font-bold text-[#1B7A56] hover:text-[#0F766E]"
+              >
+                Forgot password?
+              </button>
+              {showForgotHelp && (
+                <p className="rounded-xl border border-[#C6E2D3] bg-[#E7F5EE] px-4 py-3 text-[14px] text-[#123326]">
+                  Contact an administrator to reset your password. After receiving a temporary
+                  password, sign in and change it from your account page.
+                </p>
+              )}
+            </div>
+          )}
 
           {error && (
             <p

@@ -593,6 +593,88 @@ describe('Landnest API security, ownership, workflow, and validation', () => {
     expect(rejectedLogin.status).toBe(403);
   });
 
+  it('changes passwords with current credentials and supports audited admin resets', async () => {
+    const member = await registerAndApproveUser({
+      fullName: 'Password Owner',
+      email: 'password-owner@example.com',
+      phone: '+91 98421 11223',
+      password: 'Password123',
+    });
+    const otherSession = await invokeApp({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      json: { email: 'password-owner@example.com', password: 'Password123' },
+    });
+    const otherCookies = otherSession.headers['set-cookie'] as string[];
+
+    const wrongCurrentPassword = await invokeApp({
+      method: 'POST',
+      url: '/api/v1/auth/change-password',
+      cookies: member.cookies,
+      headers: { 'x-csrf-token': member.csrf },
+      json: { currentPassword: 'WrongPassword123', newPassword: 'ChangedPassword123' },
+    });
+    expect(wrongCurrentPassword.status).toBe(400);
+
+    const changedPassword = await invokeApp({
+      method: 'POST',
+      url: '/api/v1/auth/change-password',
+      cookies: member.cookies,
+      headers: { 'x-csrf-token': member.csrf },
+      json: { currentPassword: 'Password123', newPassword: 'ChangedPassword123' },
+    });
+    expect(changedPassword.status).toBe(200);
+    expect(db.sessions.filter((session) => session.userId === member.user.id)).toHaveLength(1);
+
+    const revokedSession = await invokeApp({
+      method: 'GET',
+      url: '/api/v1/auth/me',
+      cookies: otherCookies,
+    });
+    expect(revokedSession.body.user).toBeNull();
+
+    const admin = await registerAndApproveUser({
+      fullName: 'Password Admin',
+      email: 'password-admin@example.com',
+      phone: '+91 98421 00001',
+      password: 'Password123',
+      role: 'ADMIN',
+    });
+    const ownPasswordReset = await invokeApp({
+      method: 'POST',
+      url: `/api/v1/admin/users/${admin.user.id}/password-reset`,
+      cookies: admin.cookies,
+      headers: { 'x-csrf-token': admin.csrf },
+      json: { newPassword: 'TemporaryPassword123' },
+    });
+    expect(ownPasswordReset.status).toBe(400);
+
+    const adminReset = await invokeApp({
+      method: 'POST',
+      url: `/api/v1/admin/users/${member.user.id}/password-reset`,
+      cookies: admin.cookies,
+      headers: { 'x-csrf-token': admin.csrf },
+      json: { newPassword: 'TemporaryPassword123' },
+    });
+    expect(adminReset.status).toBe(200);
+    expect(db.sessions.filter((session) => session.userId === member.user.id)).toHaveLength(0);
+    expect(db.auditLogs.some((log) => log.action === 'USER_PASSWORD_RESET')).toBe(true);
+
+    const oldPasswordLogin = await invokeApp({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      json: { email: 'password-owner@example.com', password: 'ChangedPassword123' },
+    });
+    expect(oldPasswordLogin.status).toBe(401);
+
+    const temporaryPasswordLogin = await invokeApp({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      json: { email: 'password-owner@example.com', password: 'TemporaryPassword123' },
+    });
+    expect(temporaryPasswordLogin.status).toBe(200);
+  });
+
   it('enforces listing workflow, ownership checks, admin moderation, and public filtering', async () => {
     const userA = await registerAndApproveUser({
       fullName: 'Owner A',
@@ -610,6 +692,26 @@ describe('Landnest API security, ownership, workflow, and validation', () => {
     const userACsrf = userA.csrf;
     const userBCookies = userB.cookies;
     const userBCsrf = userB.csrf;
+
+    const missingCity = await invokeApp({
+      method: 'POST',
+      url: '/api/v1/properties',
+      cookies: userACookies,
+      headers: { 'x-csrf-token': userACsrf },
+      json: {
+        title: 'Statewide Listing',
+        description: 'A plot listing without a city should be rejected.',
+        propertyType: 'LAND_PLOT',
+        listingPurpose: 'SALE',
+        price: 750000,
+        totalAreaSqFt: 1200,
+        facingDirection: 'EAST',
+        roadWidth: '30 ft road',
+        landmark: 'Near the main road',
+        locality: 'Anna Nagar',
+      },
+    });
+    expect(missingCity.status).toBe(400);
 
     // Owner creates draft
     const createRes = await invokeApp({
