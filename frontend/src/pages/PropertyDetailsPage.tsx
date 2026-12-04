@@ -67,10 +67,10 @@ export function PropertyDetailsPage() {
 
   useSeoMeta(
     property
-      ? `${property.title} in ${property.location.locality}, Tamil Nadu | landnest.`
-      : 'Property details | landnest.',
+      ? `${property.title} in ${property.location.locality}, Tamil Nadu | propers.in`
+      : 'Property details | propers.in',
     property?.description.slice(0, 155) ||
-      'Explore property details, specifications, location, and inquiry options on Landnest.',
+      'Explore property details, specifications, location, and inquiry options on propers.in.',
     property ? `/properties/${property.slug}` : undefined
   );
 

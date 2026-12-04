@@ -7,7 +7,7 @@ import { SearchSection } from '../components/SearchSection';
 import { formatINR, formatPropertyPrice } from '../utils/format';
 import { buildListingPath, fromLocalitySlug, toLocalitySlug } from '../utils/seo';
 
-describe('Landnest formatting and accessible UI behavior', () => {
+describe('propers.in formatting and accessible UI behavior', () => {
   it('builds clean SEO-friendly URLs for buy, rent, and locations', () => {
     expect(toLocalitySlug('Anna Nagar')).toBe('anna-nagar');
     expect(fromLocalitySlug('anna-nagar')).toBe('Anna Nagar');

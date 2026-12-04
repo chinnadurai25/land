@@ -2,8 +2,8 @@ import crypto from 'node:crypto';
 import { env } from '../config/env.js';
 import { prisma } from '../lib/prisma.js';
 import { AppError } from '../lib/errors.js';
-export const SESSION_COOKIE_NAME = 'landnest_session';
-export const CSRF_COOKIE_NAME = 'landnest_csrf';
+export const SESSION_COOKIE_NAME = 'propers_session';
+export const CSRF_COOKIE_NAME = 'propers_csrf';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export function hashSessionToken(rawToken) {
     return crypto

@@ -112,29 +112,29 @@ export function HomePage({
     if (filters.location) {
       const purposeWord = filters.purpose === 'RENT' ? 'Rent' : 'Buy';
       return {
-        title: `${purposeWord} Properties in ${filters.location}, Tamil Nadu | landnest.`,
-        description: `Browse verified lands, plots, and properties in ${filters.location}, Tamil Nadu on Landnest.`,
+        title: `${purposeWord} Properties in ${filters.location}, Tamil Nadu | propers.in`,
+        description: `Browse verified lands, plots, and properties in ${filters.location}, Tamil Nadu on propers.in.`,
         canonical: routerLocation.pathname,
       };
     }
     if (routePurpose === 'RENT') {
       return {
-        title: 'Rent Homes & Commercial Spaces Across Tamil Nadu | landnest.',
+        title: 'Rent Homes & Commercial Spaces Across Tamil Nadu | propers.in',
         description:
-          'Find residential homes and commercial spaces for rent across Tamil Nadu on Landnest.',
+          'Find residential homes and commercial spaces for rent across Tamil Nadu on propers.in.',
         canonical: '/rent-properties',
       };
     }
     if (routePurpose === 'SALE') {
       return {
-        title: 'Buy Lands, Plots & Properties Across Tamil Nadu | landnest.',
+        title: 'Buy Lands, Plots & Properties Across Tamil Nadu | propers.in',
         description:
           'Explore residential plots, agricultural land, and properties for sale across Tamil Nadu.',
         canonical: '/buy-properties',
       };
     }
     return {
-      title: 'landnest. — Lands, Plots & Properties Across Tamil Nadu',
+      title: 'propers.in — Lands, Plots & Properties Across Tamil Nadu',
       description:
         'Discover lands, plots, and properties across Tamil Nadu. Transparent details and personal guidance for your next move.',
       canonical: routerLocation.pathname === '/contact' ? '/contact' : '/',
@@ -147,7 +147,7 @@ export function HomePage({
   useEffect(() => {
     const currentPath = `${routerLocation.pathname}${routerLocation.search}`;
     try {
-      const saved = window.sessionStorage.getItem('landnest:listing-scroll');
+      const saved = window.sessionStorage.getItem('propers:listing-scroll');
       if (saved) {
         const parsed = JSON.parse(saved) as { path?: string; scrollY?: number };
         if (parsed.path === currentPath && typeof parsed.scrollY === 'number') return;
@@ -173,11 +173,11 @@ export function HomePage({
     if (loading) return;
     const currentPath = `${routerLocation.pathname}${routerLocation.search}`;
     try {
-      const saved = window.sessionStorage.getItem('landnest:listing-scroll');
+      const saved = window.sessionStorage.getItem('propers:listing-scroll');
       if (!saved) return;
       const parsed = JSON.parse(saved) as { path?: string; scrollY?: number };
       if (parsed.path !== currentPath || typeof parsed.scrollY !== 'number') return;
-      window.sessionStorage.removeItem('landnest:listing-scroll');
+      window.sessionStorage.removeItem('propers:listing-scroll');
       window.requestAnimationFrame(() => {
         window.scrollTo({ top: parsed.scrollY, behavior: 'auto' });
       });
@@ -288,7 +288,7 @@ export function HomePage({
     const returnTo = `${routerLocation.pathname}${routerLocation.search}`;
     try {
       window.sessionStorage.setItem(
-        'landnest:listing-scroll',
+        'propers:listing-scroll',
         JSON.stringify({ path: returnTo, scrollY: window.scrollY })
       );
     } catch {

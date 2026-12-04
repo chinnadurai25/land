@@ -44,11 +44,11 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
           <p className="font-medium">Your next chapter begins anywhere in Tamil Nadu.</p>
           <div className="flex items-center gap-6">
             <a
-              href="mailto:hello@landnest.in"
+              href="mailto:hello@propers.in"
               className="hidden items-center gap-2 transition-colors hover:text-[#E7F5EE] sm:inline-flex"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>hello@landnest.in</span>
+              <span>hello@propers.in</span>
             </a>
             <a
               href="tel:+914522530100"

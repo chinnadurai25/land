@@ -342,13 +342,13 @@ async function main() {
   const demoOwnerHash = await bcrypt.hash(randomPassword, 10);
 
   const demoOwner = await prisma.user.upsert({
-    where: { email: 'demo-curator@landnest.in' },
+    where: { email: 'demo-curator@propers.in' },
     update: {
       accountStatus: 'APPROVED',
     },
     create: {
       fullName: 'Landnest Illustrative Curator',
-      email: 'demo-curator@landnest.in',
+      email: 'demo-curator@propers.in',
       phone: '+91 452 253 0100',
       passwordHash: demoOwnerHash,
       role: 'USER',

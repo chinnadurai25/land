@@ -24,7 +24,7 @@ export function TrustSection() {
       <div className="rounded-[32px] border border-[#C6E2D3] bg-gradient-to-br from-[#E7F5EE] via-[#E6F4F1] to-[#FDF3E7] px-6 py-10 sm:px-10 sm:py-14">
         <div className="max-w-2xl mb-8 sm:mb-10">
           <p className="text-[14px] font-bold tracking-wide text-[#1B7A56] uppercase">
-            WHY LANDNEST
+            WHY PROPERS.IN
           </p>
           <h2
             id="trust-heading"

@@ -6,7 +6,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Configure required env before importing app
 process.env.NODE_ENV = 'test';
-process.env.DATABASE_URL = 'mysql://test:test@localhost:3306/landnest_test';
+process.env.DATABASE_URL = 'mysql://test:test@localhost:3306/propers_test';
 process.env.SESSION_SECRET = 'test-session-secret-at-least-32-chars-long';
 process.env.CAPTCHA_SECRET = 'test-captcha-secret-at-least-32-chars-long';
 process.env.STORAGE_DRIVER = 'local';
@@ -454,7 +454,7 @@ async function invokeApp(options: {
 }
 
 function buildMultipartBody(fieldName: string, fileBuf: Buffer, filename: string, contentType: string) {
-  const boundary = `----LandnestBoundary${crypto.randomBytes(8).toString('hex')}`;
+  const boundary = `----PropersBoundary${crypto.randomBytes(8).toString('hex')}`;
   const head = Buffer.from(
     `--${boundary}\r\nContent-Disposition: form-data; name="${fieldName}"; filename="${filename}"\r\nContent-Type: ${contentType}\r\n\r\n`,
     'utf8'
@@ -493,11 +493,11 @@ async function registerAndApproveUser(input: {
   });
   expect(loginRes.status).toBe(200);
   const cookies = loginRes.headers['set-cookie'] as string[];
-  const csrf = extractCookieValue(cookies, 'landnest_csrf')!;
+  const csrf = extractCookieValue(cookies, 'propers_csrf')!;
   return { user: loginRes.body.user, cookies, csrf, regRes };
 }
 
-describe('Landnest API security, ownership, workflow, and validation', () => {
+describe('propers.in API security, ownership, workflow, and validation', () => {
   it('registers pending users, blocks login until admin approves or rejects, enforces CSRF, and monitors activity', async () => {
     const regRes = await invokeApp({
       method: 'POST',
@@ -554,7 +554,7 @@ describe('Landnest API security, ownership, workflow, and validation', () => {
     expect(loginRes.body.user.email).toBe('anitha@example.com');
 
     const cookies = loginRes.headers['set-cookie'] as string[];
-    const csrfToken = extractCookieValue(cookies, 'landnest_csrf');
+    const csrfToken = extractCookieValue(cookies, 'propers_csrf');
     expect(csrfToken).toBeTruthy();
 
     // Mutating request with session cookie but missing CSRF header must be blocked (403)

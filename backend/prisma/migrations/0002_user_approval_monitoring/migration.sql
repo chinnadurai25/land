@@ -8,4 +8,4 @@ ALTER TABLE `User`
 CREATE INDEX `User_accountStatus_createdAt_idx` ON `User`(`accountStatus`, `createdAt`);
 
 -- Approve existing seeded demo curator / legacy accounts
-UPDATE `User` SET `accountStatus` = 'APPROVED' WHERE `email` = 'demo-curator@landnest.in' OR `role` = 'ADMIN';
+UPDATE `User` SET `accountStatus` = 'APPROVED' WHERE `email` = 'demo-curator@propers.in' OR `role` = 'ADMIN';

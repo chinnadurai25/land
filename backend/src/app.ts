@@ -62,7 +62,7 @@ export function createApp() {
   }
 
   app.get('/api/v1/health', (_req, res) => {
-    res.json({ status: 'ok', service: 'landnest-api' });
+    res.json({ status: 'ok', service: 'propers-api' });
   });
 
   app.use(attachSessionUser);

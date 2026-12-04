@@ -386,7 +386,7 @@ export function AdminPage() {
               <ShieldCheck className="h-7 w-7" aria-hidden="true" />
             </span>
             <p className="text-[14px] font-bold uppercase tracking-wide text-[#1B7A56]">
-              LANDNEST ADMIN PORTAL
+              PROPERS.IN ADMIN PORTAL
             </p>
             <h1 className="text-[23.76px] sm:text-[27.72px] font-bold text-[#123326]">
               Administrator Sign In
@@ -494,7 +494,7 @@ export function AdminPage() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
           <p className="text-[14px] font-bold uppercase tracking-wide text-[#1B7A56]">
-            LANDNEST ADMIN CONTROL
+            PROPERS.IN ADMIN CONTROL
           </p>
           <h1 className="text-[25.74px] sm:text-[33.66px] font-bold text-[#123326]">
             Administrator Dashboard

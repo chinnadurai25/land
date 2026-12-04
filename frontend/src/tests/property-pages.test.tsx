@@ -30,7 +30,7 @@ describe('AddPropertyPage', () => {
 
   it('renders the listing form as a page and restores its browser draft', () => {
     window.localStorage.setItem(
-      'landnest:listing-draft:v1:owner-test',
+      'propers:listing-draft:v1:owner-test',
       JSON.stringify({
         title: 'Saved garden plot',
         description: 'A quiet plot close to the ring road.',
@@ -66,7 +66,7 @@ describe('AddPropertyPage', () => {
     });
 
     await waitFor(() => {
-      const saved = window.localStorage.getItem('landnest:listing-draft:v1:owner-test');
+      const saved = window.localStorage.getItem('propers:listing-draft:v1:owner-test');
       expect(saved).not.toBeNull();
       expect(JSON.parse(saved || '{}').title).toBe('Willow corner property');
     });

@@ -3,7 +3,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 let csrfTokenMemory: string | null = null;
 
 function readCsrfCookie(): string | null {
-  const match = document.cookie.match(/(?:^|;\s*)landnest_csrf=([^;]+)/);
+  const match = document.cookie.match(/(?:^|;\s*)propers_csrf=([^;]+)/);
   return match ? decodeURIComponent(match[1]) : null;
 }
 

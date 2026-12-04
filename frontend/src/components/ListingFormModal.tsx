@@ -24,7 +24,7 @@ interface ListingFormModalProps {
   onDeleted?: (propertyId: string) => void;
 }
 
-const DRAFT_KEY_PREFIX = 'landnest:listing-draft:v1:';
+const DRAFT_KEY_PREFIX = 'propers:listing-draft:v1:';
 const AMENITIES_MARKER = '\n\nAmenities: ';
 
 export function ListingFormModal({
@@ -987,7 +987,7 @@ export function ListingFormModal({
         </Link>
         <header className="my-7 rounded-[30px] border border-[#C6E2D3] bg-gradient-to-br from-[#E7F5EE] via-[#E6F4F1] to-[#FDF3E7] p-6 shadow-sm sm:p-8">
           <p className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#1B7A56]">
-            LANDNEST PROPERTY LISTING
+            PROPERS.IN PROPERTY LISTING
           </p>
           <h1 className="mt-2 text-[clamp(27.72px,3.96vw,41.58px)] font-bold leading-tight text-[#123326]">
             Add a property

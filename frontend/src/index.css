@@ -5,16 +5,16 @@
 @layer base {
   :root {
     color-scheme: light;
-    --landnest-forest: #1B7A56;
-    --landnest-leaf: #3B9E6D;
-    --landnest-teal: #0F766E;
-    --landnest-heading: #123326;
-    --landnest-ivory: #F7FBF8;
-    --landnest-sage: #E7F5EE;
-    --landnest-aqua: #E6F4F1;
-    --landnest-sand: #FDF3E7;
-    --landnest-footer: #123326;
-    --landnest-border: #C6E2D3;
+    --propers-forest: #1B7A56;
+    --propers-leaf: #3B9E6D;
+    --propers-teal: #0F766E;
+    --propers-heading: #123326;
+    --propers-ivory: #F7FBF8;
+    --propers-sage: #E7F5EE;
+    --propers-aqua: #E6F4F1;
+    --propers-sand: #FDF3E7;
+    --propers-footer: #123326;
+    --propers-border: #C6E2D3;
   }
 
   html {

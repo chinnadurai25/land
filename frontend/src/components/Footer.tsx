@@ -125,18 +125,18 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
                 <span>+91 452 253 0100</span>
               </a>
               <a
-                href="mailto:hello@landnest.in"
+                href="mailto:hello@propers.in"
                 className="flex min-h-[44px] items-center gap-2.5 break-all hover:text-[#BFE8CF] transition-colors"
               >
                 <Mail className="h-5 w-5 shrink-0 text-[#BFE8CF]" aria-hidden="true" />
-                <span>hello@landnest.in</span>
+                <span>hello@propers.in</span>
               </a>
             </div>
           </div>
         </div>
 
         <div className="mt-10 border-t border-[#1B7A56] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] text-[#E6F4F1]/80">
-          <p>© {currentYear} landnest. Tamil Nadu Real Estate &amp; Land Marketplace.</p>
+          <p>© {currentYear} propers.in Tamil Nadu Real Estate &amp; Land Marketplace.</p>
           <p>Sample demo properties are illustrative until independently verified.</p>
         </div>
       </div>
