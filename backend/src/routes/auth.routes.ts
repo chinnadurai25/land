@@ -185,7 +185,11 @@ authRouter.post('/forgot-password', authRateLimiter, async (req, res, next) => {
         });
       });
 
-      const resetUrl = new URL('/reset-password', env.FRONTEND_URL.split(',')[0].trim());
+      const rawFrontendUrl = env.FRONTEND_URL.split(',')[0].trim();
+      const baseFrontendUrl = /^https?:\/\//i.test(rawFrontendUrl)
+        ? rawFrontendUrl
+        : `https://${rawFrontendUrl}`;
+      const resetUrl = new URL('/reset-password', baseFrontendUrl);
       resetUrl.searchParams.set('token', token);
       await sendPasswordResetEmail({
         email: user.email,
