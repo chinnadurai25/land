@@ -36,12 +36,19 @@ export const loginSchema = z.object({
     email: z.string().trim().toLowerCase().email('Please enter a valid email address'),
     password: z.string().min(1, 'Password is required'),
 });
+export const forgotPasswordSchema = z.object({
+    email: z.string().trim().toLowerCase().email('Please enter a valid email address').max(120),
+});
 const newPasswordSchema = z
     .string()
     .min(8, 'Password must be at least 8 characters')
     .max(128, 'Password is too long')
     .regex(/[A-Za-z]/, 'Password must contain at least one letter')
     .regex(/[0-9]/, 'Password must contain at least one number');
+export const resetPasswordSchema = z.object({
+    token: z.string().trim().min(1).max(128),
+    newPassword: newPasswordSchema,
+});
 export const changePasswordSchema = z
     .object({
     currentPassword: z.string().min(1, 'Current password is required'),

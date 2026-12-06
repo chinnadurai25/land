@@ -11,11 +11,15 @@ process.env.SESSION_SECRET = 'test-session-secret-at-least-32-chars-long';
 process.env.CAPTCHA_SECRET = 'test-captcha-secret-at-least-32-chars-long';
 process.env.STORAGE_DRIVER = 'local';
 process.env.FRONTEND_URL = 'http://localhost:5173';
+process.env.SMTP_USER = 'smtp@example.test';
+process.env.SMTP_APP_PASSWORD = 'test-app-password';
+process.env.CONTACT_EMAIL = 'contact@example.test';
 
 // In-memory relational store backing Prisma mock for isolated end-to-end Express tests
 const db = {
   users: [] as any[],
   sessions: [] as any[],
+  passwordResetTokens: [] as any[],
   locations: [] as any[],
   properties: [] as any[],
   images: [] as any[],
@@ -28,6 +32,7 @@ const db = {
 function resetDb() {
   db.users = [];
   db.sessions = [];
+  db.passwordResetTokens = [];
   db.locations = [];
   db.properties = [];
   db.images = [];
@@ -137,6 +142,28 @@ vi.mock('../src/lib/prisma.js', () => {
           return true;
         });
         return { count: 1 };
+      },
+    },
+    passwordResetToken: {
+      create: async ({ data }: any) => {
+        const row = { id: crypto.randomUUID(), createdAt: new Date(), usedAt: null, ...data };
+        db.passwordResetTokens.push(row);
+        return row;
+      },
+      findUnique: async ({ where }: any) =>
+        db.passwordResetTokens.find((row) => row.tokenHash === where.tokenHash) || null,
+      updateMany: async ({ where, data }: any) => {
+        let count = 0;
+        for (const row of db.passwordResetTokens) {
+          if (where.id && row.id !== where.id) continue;
+          if (where.tokenHash && row.tokenHash !== where.tokenHash) continue;
+          if (where.userId && row.userId !== where.userId) continue;
+          if (where.usedAt === null && row.usedAt !== null) continue;
+          if (where.expiresAt?.gt && row.expiresAt <= where.expiresAt.gt) continue;
+          Object.assign(row, data);
+          count += 1;
+        }
+        return { count };
       },
     },
     location: {
@@ -339,6 +366,13 @@ vi.mock('../src/lib/prisma.js', () => {
   return { prisma: mockPrisma };
 });
 
+vi.mock('../src/services/email.js', () => ({
+  assertEmailConfigured: vi.fn(),
+  sendInquiryEmail: vi.fn().mockResolvedValue(undefined),
+  sendPasswordResetEmail: vi.fn().mockResolvedValue(undefined),
+}));
+
+import { sendInquiryEmail, sendPasswordResetEmail } from '../src/services/email.js';
 import { createApp } from '../src/app.js';
 
 let app: ReturnType<typeof createApp>;
@@ -675,6 +709,67 @@ describe('propers.in API security, ownership, workflow, and validation', () => {
     expect(temporaryPasswordLogin.status).toBe(200);
   });
 
+  it('sends one-time password reset links and revokes existing sessions', async () => {
+    const member = await registerAndApproveUser({
+      fullName: 'Reset Owner',
+      email: 'reset-owner@example.com',
+      phone: '+91 98421 11223',
+      password: 'Password123',
+    });
+    const additionalSession = await invokeApp({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      json: { email: 'reset-owner@example.com', password: 'Password123' },
+    });
+    expect(db.sessions).toHaveLength(2);
+    vi.mocked(sendPasswordResetEmail).mockClear();
+
+    const forgotPassword = await invokeApp({
+      method: 'POST',
+      url: '/api/v1/auth/forgot-password',
+      json: { email: 'reset-owner@example.com' },
+    });
+    expect(forgotPassword.status).toBe(200);
+    expect(forgotPassword.body.message).toMatch(/if an account exists/i);
+    expect(sendPasswordResetEmail).toHaveBeenCalledTimes(1);
+
+    const resetEmail = vi.mocked(sendPasswordResetEmail).mock.calls[0]?.[0];
+    expect(resetEmail).toBeDefined();
+    const token = new URL(resetEmail!.resetUrl).searchParams.get('token');
+    expect(token).toBeTruthy();
+    expect(db.passwordResetTokens[0].tokenHash).not.toBe(token);
+
+    const resetPassword = await invokeApp({
+      method: 'POST',
+      url: '/api/v1/auth/reset-password',
+      json: { token, newPassword: 'ChangedPassword123' },
+    });
+    expect(resetPassword.status).toBe(200);
+    expect(db.sessions).toHaveLength(0);
+
+    const replay = await invokeApp({
+      method: 'POST',
+      url: '/api/v1/auth/reset-password',
+      json: { token, newPassword: 'AnotherPassword123' },
+    });
+    expect(replay.status).toBe(400);
+
+    const oldPasswordLogin = await invokeApp({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      json: { email: 'reset-owner@example.com', password: 'Password123' },
+    });
+    expect(oldPasswordLogin.status).toBe(401);
+    const newPasswordLogin = await invokeApp({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      json: { email: 'reset-owner@example.com', password: 'ChangedPassword123' },
+    });
+    expect(newPasswordLogin.status).toBe(200);
+    expect(additionalSession.status).toBe(200);
+    expect(member.user.email).toBe('reset-owner@example.com');
+  });
+
   it('enforces listing workflow, ownership checks, admin moderation, and public filtering', async () => {
     const userA = await registerAndApproveUser({
       fullName: 'Owner A',
@@ -878,6 +973,13 @@ describe('propers.in API security, ownership, workflow, and validation', () => {
     });
     expect(okRes.status).toBe(201);
     expect(db.inquiries).toHaveLength(1);
+    expect(sendInquiryEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        name: 'Meenakshi',
+        email: 'meenakshi@example.com',
+        propertyType: 'Land / Plot',
+      })
+    );
 
     // Reusing same captcha fails (single-use)
     const replayRes = await invokeApp({

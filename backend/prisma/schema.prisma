@@ -72,23 +72,24 @@ enum AccountStatus {
 }
 
 model User {
-  id                String          @id @default(cuid())
+  id                String        @id @default(cuid())
   fullName          String
-  email             String          @unique
+  email             String        @unique
   passwordHash      String
   phone             String
-  role              Role            @default(USER)
-  accountStatus     AccountStatus   @default(PENDING)
-  accountReviewNote String?         @db.Text
+  role              Role          @default(USER)
+  accountStatus     AccountStatus @default(PENDING)
+  accountReviewNote String?       @db.Text
   lastLoginAt       DateTime?
-  createdAt         DateTime        @default(now())
-  updatedAt         DateTime        @updatedAt
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
 
-  sessions     Session[]
-  properties   Property[]
-  inquiries    Inquiry[]
-  favorites    Favorite[]
-  auditLogs    AdminAuditLog[]
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
+  properties          Property[]
+  inquiries           Inquiry[]
+  favorites           Favorite[]
+  auditLogs           AdminAuditLog[]
 
   @@index([accountStatus, createdAt])
 }
@@ -100,22 +101,36 @@ model Session {
   expiresAt DateTime
   createdAt DateTime @default(now())
 
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@index([expiresAt])
 }
 
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique @db.Char(64)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, usedAt])
+  @@index([expiresAt])
+}
+
 model Location {
-  id         String     @id @default(cuid())
+  id         String   @id @default(cuid())
   locality   String
   city       String
-  state      String     @default("Tamil Nadu")
+  state      String   @default("Tamil Nadu")
   postalCode String?
-  latitude   Decimal?   @db.Decimal(10, 7)
-  longitude  Decimal?   @db.Decimal(10, 7)
-  createdAt  DateTime   @default(now())
-  updatedAt  DateTime   @updatedAt
+  latitude   Decimal? @db.Decimal(10, 7)
+  longitude  Decimal? @db.Decimal(10, 7)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 
   properties Property[]
 
@@ -148,11 +163,11 @@ model Property {
   updatedAt         DateTime          @updatedAt
   publishedAt       DateTime?
 
-  owner             User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  location          Location          @relation(fields: [locationId], references: [id])
-  images            PropertyImage[]
-  inquiries         Inquiry[]
-  favorites         Favorite[]
+  owner     User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  location  Location        @relation(fields: [locationId], references: [id])
+  images    PropertyImage[]
+  inquiries Inquiry[]
+  favorites Favorite[]
 
   @@index([publicationStatus, listingPurpose, propertyType])
   @@index([publicationStatus, isFeatured])
@@ -174,7 +189,7 @@ model PropertyImage {
   isCover      Boolean       @default(false)
   createdAt    DateTime      @default(now())
 
-  property     Property      @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
 
   @@index([propertyId, displayOrder])
 }
@@ -192,8 +207,8 @@ model Inquiry {
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 
-  property     Property?     @relation(fields: [propertyId], references: [id], onDelete: SetNull)
-  user         User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  property Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+  user     User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   @@index([status, createdAt])
   @@index([propertyId])
@@ -205,8 +220,8 @@ model Favorite {
   propertyId String
   createdAt  DateTime @default(now())
 
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
 
   @@unique([userId, propertyId])
   @@index([userId])
@@ -221,7 +236,7 @@ model AdminAuditLog {
   details    String?  @db.Text
   createdAt  DateTime @default(now())
 
-  admin      User     @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  admin User @relation(fields: [adminId], references: [id], onDelete: Cascade)
 
   @@index([adminId, createdAt])
   @@index([targetType, targetId])

@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Lock, Mail, Phone, User } from 'lucide-react';
-import { ApiError } from '../api/client';
+import { apiFetch, ApiError } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { AccessibleModal } from './AccessibleModal';
 
 export function AuthModal() {
   const { authModalOpen, authModalNotice, closeAuthModal, login, register } = useAuth();
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [mode, setMode] = useState<'login' | 'register' | 'forgot-password'>('login');
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -15,7 +15,6 @@ export function AuthModal() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
-  const [showForgotHelp, setShowForgotHelp] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,7 +24,13 @@ export function AuthModal() {
     setSuccessMsg(null);
 
     try {
-      if (mode === 'login') {
+      if (mode === 'forgot-password') {
+        const res = await apiFetch<{ message: string }>('/auth/forgot-password', {
+          method: 'POST',
+          body: JSON.stringify({ email: email.trim() }),
+        });
+        setSuccessMsg(res.message);
+      } else if (mode === 'login') {
         await login(email.trim(), password);
         setPassword('');
       } else {
@@ -58,8 +63,18 @@ export function AuthModal() {
     <AccessibleModal
       open={authModalOpen}
       onClose={closeAuthModal}
-      title={mode === 'login' ? 'Sign in to Landnest' : 'Create your Landnest account'}
-      subtitle="Save properties, manage your listings, and track review status."
+      title={
+        mode === 'login'
+          ? 'Sign in to Landnest'
+          : mode === 'register'
+          ? 'Create your Landnest account'
+          : 'Reset your password'
+      }
+      subtitle={
+        mode === 'forgot-password'
+          ? 'We’ll email you a secure password reset link.'
+          : 'Save properties, manage your listings, and track review status.'
+      }
       maxWidthClass="max-w-lg"
       fullScreenMobile={false}
     >
@@ -71,34 +86,48 @@ export function AuthModal() {
         )}
 
         {/* Mode Switch */}
-        <div className="grid grid-cols-2 rounded-full bg-[#E7F5EE] p-1 border border-[#C6E2D3]">
+        {mode === 'forgot-password' ? (
           <button
             type="button"
             onClick={() => {
               setMode('login');
               setError(null);
-              setShowForgotHelp(false);
+              setSuccessMsg(null);
             }}
-            className={`min-h-[44px] rounded-full text-[14px] font-bold transition ${
-              mode === 'login' ? 'bg-[#1B7A56] text-white' : 'text-[#123326]'
-            }`}
+            className="min-h-[40px] text-[14px] font-bold text-[#1B7A56] hover:text-[#0F766E]"
           >
-            Sign In
+            Back to Sign In
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMode('register');
-              setError(null);
-              setShowForgotHelp(false);
-            }}
-            className={`min-h-[44px] rounded-full text-[14px] font-bold transition ${
-              mode === 'register' ? 'bg-[#1B7A56] text-white' : 'text-[#123326]'
-            }`}
-          >
-            Register
-          </button>
-        </div>
+        ) : (
+          <div className="grid grid-cols-2 rounded-full bg-[#E7F5EE] p-1 border border-[#C6E2D3]">
+            <button
+              type="button"
+              onClick={() => {
+                setMode('login');
+                setError(null);
+                setSuccessMsg(null);
+              }}
+              className={`min-h-[44px] rounded-full text-[14px] font-bold transition ${
+                mode === 'login' ? 'bg-[#1B7A56] text-white' : 'text-[#123326]'
+              }`}
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode('register');
+                setError(null);
+                setSuccessMsg(null);
+              }}
+              className={`min-h-[44px] rounded-full text-[14px] font-bold transition ${
+                mode === 'register' ? 'bg-[#1B7A56] text-white' : 'text-[#123326]'
+              }`}
+            >
+              Register
+            </button>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'register' && (
@@ -126,7 +155,6 @@ export function AuthModal() {
                   />
                 </div>
               </div>
-
               <div>
                 <label
                   htmlFor="auth-phone"
@@ -178,48 +206,48 @@ export function AuthModal() {
             </div>
           </div>
 
-          <div>
-            <label
-              htmlFor="auth-password"
-              className="block mb-1.5 text-[14px] font-bold text-[#123326]"
-            >
-              Password*
-            </label>
-            <div className="relative">
-              <Lock
-                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#1B7A56]"
-                aria-hidden="true"
-              />
-              <input
-                id="auth-password"
-                type="password"
-                required
-                minLength={8}
-                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder={mode === 'register' ? 'Min 8 chars, letter + number' : 'Your password'}
-                className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white pl-12 pr-4 text-[14px]"
-              />
+          {mode !== 'forgot-password' && (
+            <div>
+              <label
+                htmlFor="auth-password"
+                className="block mb-1.5 text-[14px] font-bold text-[#123326]"
+              >
+                Password*
+              </label>
+              <div className="relative">
+                <Lock
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#1B7A56]"
+                  aria-hidden="true"
+                />
+                <input
+                  id="auth-password"
+                  type="password"
+                  required
+                  minLength={8}
+                  autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={
+                    mode === 'register' ? 'Min 8 chars, letter + number' : 'Your password'
+                  }
+                  className="min-h-[52px] w-full rounded-2xl border border-[#C6E2D3] bg-white pl-12 pr-4 text-[14px]"
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           {mode === 'login' && (
-            <div className="space-y-2">
-              <button
-                type="button"
-                onClick={() => setShowForgotHelp((visible) => !visible)}
-                className="min-h-[40px] text-[14px] font-bold text-[#1B7A56] hover:text-[#0F766E]"
-              >
-                Forgot password?
-              </button>
-              {showForgotHelp && (
-                <p className="rounded-xl border border-[#C6E2D3] bg-[#E7F5EE] px-4 py-3 text-[14px] text-[#123326]">
-                  Contact an administrator to reset your password. After receiving a temporary
-                  password, sign in and change it from your account page.
-                </p>
-              )}
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setMode('forgot-password');
+                setError(null);
+                setSuccessMsg(null);
+              }}
+              className="min-h-[40px] text-[14px] font-bold text-[#1B7A56] hover:text-[#0F766E]"
+            >
+              Forgot password?
+            </button>
           )}
 
           {error && (
@@ -249,7 +277,9 @@ export function AuthModal() {
               ? 'Please wait...'
               : mode === 'login'
               ? 'Sign In'
-              : 'Create Account'}
+              : mode === 'register'
+              ? 'Create Account'
+              : 'Send Reset Link'}
           </button>
         </form>
       </div>

@@ -4,6 +4,7 @@ import { prisma } from '../lib/prisma.js';
 import { AppError } from '../lib/errors.js';
 import { createInquirySchema } from '../validation/schemas.js';
 import { createMathCaptcha, verifyAndConsumeMathCaptcha } from '../services/captcha.js';
+import { sendInquiryEmail } from '../services/email.js';
 export const inquiriesRouter = Router();
 const inquiryRateLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -45,6 +46,7 @@ inquiriesRouter.post('/inquiries', inquiryRateLimiter, async (req, res, next) =>
             }
             verifiedPropertyId = property.id;
         }
+        await sendInquiryEmail(data);
         const inquiry = await prisma.inquiry.create({
             data: {
                 propertyId: verifiedPropertyId,

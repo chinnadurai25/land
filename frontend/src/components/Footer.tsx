@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 
 interface FooterProps {
   onNavigateSection: (section: 'home' | 'buy' | 'rent' | 'contact') => void;
@@ -113,17 +113,6 @@ export function Footer({ onNavigateSection, onSelectLocation }: FooterProps) {
               Contact Details
             </h3>
             <div className="space-y-3 text-[14px] text-[#F7FBF8]/90">
-              <p className="flex items-start gap-2.5">
-                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#BFE8CF]" aria-hidden="true" />
-                <span>Serving across Tamil Nadu</span>
-              </p>
-              <a
-                href="tel:+914522530100"
-                className="flex min-h-[44px] items-center gap-2.5 hover:text-[#BFE8CF] transition-colors"
-              >
-                <Phone className="h-5 w-5 shrink-0 text-[#BFE8CF]" aria-hidden="true" />
-                <span>+91 452 253 0100</span>
-              </a>
               <a
                 href="mailto:hello@propers.in"
                 className="flex min-h-[44px] items-center gap-2.5 break-all hover:text-[#BFE8CF] transition-colors"

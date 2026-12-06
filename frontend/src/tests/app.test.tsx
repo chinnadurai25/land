@@ -3,11 +3,21 @@ import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { AccessibleModal } from '../components/AccessibleModal';
+import { Footer } from '../components/Footer';
 import { SearchSection } from '../components/SearchSection';
 import { formatINR, formatPropertyPrice } from '../utils/format';
 import { buildListingPath, fromLocalitySlug, toLocalitySlug } from '../utils/seo';
 
 describe('propers.in formatting and accessible UI behavior', () => {
+  it('keeps only the email address in footer contact details', () => {
+    render(<Footer onNavigateSection={vi.fn()} onSelectLocation={vi.fn()} />);
+
+    const contactDetails = screen.getByRole('heading', { name: 'Contact Details' }).parentElement;
+    expect(contactDetails).toHaveTextContent('hello@propers.in');
+    expect(contactDetails).not.toHaveTextContent('Serving across Tamil Nadu');
+    expect(contactDetails).not.toHaveTextContent('+91 452 253 0100');
+  });
+
   it('builds clean SEO-friendly URLs for buy, rent, and locations', () => {
     expect(toLocalitySlug('Anna Nagar')).toBe('anna-nagar');
     expect(fromLocalitySlug('anna-nagar')).toBe('Anna Nagar');

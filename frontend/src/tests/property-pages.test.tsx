@@ -3,6 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { AddPropertyPage } from '../pages/AddPropertyPage';
 import { ListingFormModal } from '../components/ListingFormModal';
+import { MyPropertiesSection } from '../components/MyPropertiesSection';
+import { AuthModal } from '../components/AuthModal';
+import { ResetPasswordPage } from '../pages/ResetPasswordPage';
 import { apiFetch } from '../api/client';
 import type { PropertyImageItem, PropertyItem } from '../types';
 
@@ -23,6 +26,11 @@ vi.mock('../context/AuthContext', () => ({
     },
     loading: false,
     openAuthModal: vi.fn(),
+    authModalOpen: true,
+    authModalNotice: null,
+    closeAuthModal: vi.fn(),
+    login: vi.fn(),
+    register: vi.fn(),
   }),
 }));
 
@@ -35,6 +43,103 @@ describe('AddPropertyPage', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it('lets a user request a password reset link from sign in', async () => {
+    vi.mocked(apiFetch).mockResolvedValueOnce({
+      message: 'If an account exists for that email, a password reset link has been sent.',
+    } as never);
+
+    render(
+      <MemoryRouter>
+        <AuthModal />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Forgot password?' }));
+    fireEvent.change(screen.getByLabelText('Email Address*'), {
+      target: { value: 'owner@example.com' },
+    });
+    expect(screen.queryByLabelText('Password*')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Send Reset Link' }));
+
+    await waitFor(() => expect(apiFetch).toHaveBeenCalledWith(
+      '/auth/forgot-password',
+      expect.objectContaining({
+        method: 'POST',
+        body: JSON.stringify({ email: 'owner@example.com' }),
+      })
+    ));
+    expect(await screen.findByRole('status')).toHaveTextContent(/password reset link has been sent/i);
+  });
+
+  it('requires matching passwords before submitting a reset link', async () => {
+    render(
+      <MemoryRouter initialEntries={['/reset-password?token=one-time-token']}>
+        <ResetPasswordPage />
+      </MemoryRouter>
+    );
+
+    fireEvent.change(screen.getByLabelText('New password'), {
+      target: { value: 'ChangedPassword123' },
+    });
+    fireEvent.change(screen.getByLabelText('Confirm new password'), {
+      target: { value: 'DifferentPassword123' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Update Password' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('The passwords do not match.');
+    expect(apiFetch).not.toHaveBeenCalled();
+  });
+
+  it('shows approved and pending listings with distinct owner-facing statuses', async () => {
+    const listing: PropertyItem = {
+      id: 'property-test',
+      ownerId: 'owner-test',
+      title: 'Test property',
+      slug: 'test-property',
+      description: 'A property description that is long enough.',
+      propertyType: 'LAND_PLOT',
+      listingPurpose: 'SALE',
+      price: 1000000,
+      rentPeriod: null,
+      totalAreaSqFt: 1200,
+      areaInCents: 2.75,
+      pricePerSqFt: 833,
+      facingDirection: 'EAST',
+      roadWidth: '30 ft road',
+      approvalStatus: 'NOT_PROVIDED',
+      approvalReference: null,
+      landmark: 'Near the main road',
+      publicationStatus: 'PUBLISHED',
+      isFeatured: false,
+      isDemo: false,
+      createdAt: '2026-01-01T00:00:00.000Z',
+      updatedAt: '2026-01-01T00:00:00.000Z',
+      publishedAt: '2026-01-02T00:00:00.000Z',
+      location: { id: 'location-test', locality: 'Madurai', city: 'Madurai', state: 'Tamil Nadu' },
+      images: [],
+      isFavorited: false,
+    };
+    vi.mocked(apiFetch).mockResolvedValueOnce({
+      items: [
+        listing,
+        { ...listing, id: 'pending-property', title: 'Pending property', publicationStatus: 'PENDING_REVIEW' },
+      ],
+    } as never);
+
+    render(
+      <MyPropertiesSection
+        onOpenNewListing={vi.fn()}
+        onEditListing={vi.fn()}
+        listingRefreshNonce={0}
+      />
+    );
+
+    const approvedStatus = await screen.findByText('Admin approved');
+    expect(approvedStatus.closest('span')).toHaveClass('bg-[#1B7A56]');
+    const pendingStatus = screen.getByText('Waiting for admin approval');
+    expect(pendingStatus.closest('span')).toHaveClass('bg-[#FDF3E7]');
   });
 
   it('renders the listing form as a page and restores its browser draft', () => {

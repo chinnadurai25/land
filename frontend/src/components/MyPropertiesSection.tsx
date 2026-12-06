@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Edit3, Home, MapPin, Plus, Send, Trash2 } from 'lucide-react';
+import { CheckCircle2, Edit3, Home, MapPin, Plus, Send, Trash2 } from 'lucide-react';
 import { apiFetch, ApiError } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import type { PropertyItem, PublicationStatus } from '../types';
@@ -232,7 +232,16 @@ export function MyPropertiesSection({
                       <span
                         className={`inline-flex rounded-full border px-3 py-0.5 text-[12.87px] font-bold ${statusMeta.badgeClass}`}
                       >
-                        {statusMeta.label}
+                        {item.publicationStatus === 'PUBLISHED' ? (
+                          <>
+                            <CheckCircle2 className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                            Admin approved
+                          </>
+                        ) : item.publicationStatus === 'PENDING_REVIEW' ? (
+                          'Waiting for admin approval'
+                        ) : (
+                          statusMeta.label
+                        )}
                       </span>
                       <h3 className="text-[18.81px] font-bold text-[#123326] break-words">
                         {item.title}

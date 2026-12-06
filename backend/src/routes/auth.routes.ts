@@ -1,9 +1,17 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
+import { createHash, randomBytes } from 'node:crypto';
 import rateLimit from 'express-rate-limit';
+import { env } from '../config/env.js';
 import { prisma } from '../lib/prisma.js';
 import { AppError } from '../lib/errors.js';
-import { changePasswordSchema, loginSchema, registerSchema } from '../validation/schemas.js';
+import {
+  changePasswordSchema,
+  forgotPasswordSchema,
+  loginSchema,
+  registerSchema,
+  resetPasswordSchema,
+} from '../validation/schemas.js';
 import {
   CSRF_COOKIE_NAME,
   SESSION_COOKIE_NAME,
@@ -12,6 +20,10 @@ import {
   hashSessionToken,
   requireAuth,
 } from '../middleware/auth.js';
+import {
+  assertEmailConfigured,
+  sendPasswordResetEmail,
+} from '../services/email.js';
 
 export const authRouter = Router();
 
@@ -142,6 +154,102 @@ authRouter.post('/login', authRateLimiter, async (req, res, next) => {
       },
       csrfToken,
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+authRouter.post('/forgot-password', authRateLimiter, async (req, res, next) => {
+  try {
+    const data = forgotPasswordSchema.parse(req.body);
+    assertEmailConfigured();
+
+    const user = await prisma.user.findUnique({
+      where: { email: data.email },
+      select: { id: true, fullName: true, email: true },
+    });
+
+    if (user) {
+      const token = randomBytes(32).toString('base64url');
+      const tokenHash = createHash('sha256').update(token).digest('hex');
+      const now = new Date();
+      const expiresAt = new Date(now.getTime() + 30 * 60 * 1000);
+
+      await prisma.$transaction(async (tx) => {
+        await tx.passwordResetToken.updateMany({
+          where: { userId: user.id, usedAt: null },
+          data: { usedAt: now },
+        });
+        await tx.passwordResetToken.create({
+          data: { userId: user.id, tokenHash, expiresAt },
+        });
+      });
+
+      const resetUrl = new URL('/reset-password', env.FRONTEND_URL.split(',')[0].trim());
+      resetUrl.searchParams.set('token', token);
+      await sendPasswordResetEmail({
+        email: user.email,
+        fullName: user.fullName,
+        resetUrl: resetUrl.toString(),
+      });
+    }
+
+    res.json({
+      message: 'If an account exists for that email, a password reset link has been sent.',
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+authRouter.post('/reset-password', authRateLimiter, async (req, res, next) => {
+  try {
+    const data = resetPasswordSchema.parse(req.body);
+    const tokenHash = createHash('sha256').update(data.token).digest('hex');
+    const now = new Date();
+    const resetToken = await prisma.passwordResetToken.findUnique({
+      where: { tokenHash },
+    });
+
+    if (!resetToken || resetToken.usedAt || resetToken.expiresAt <= now) {
+      throw new AppError(
+        400,
+        'INVALID_OR_EXPIRED_RESET_TOKEN',
+        'This password reset link is invalid or has expired. Request a new one.'
+      );
+    }
+
+    const passwordHash = await bcrypt.hash(data.newPassword, 12);
+    await prisma.$transaction(async (tx) => {
+      const consumedToken = await tx.passwordResetToken.updateMany({
+        where: {
+          id: resetToken.id,
+          tokenHash,
+          usedAt: null,
+          expiresAt: { gt: now },
+        },
+        data: { usedAt: now },
+      });
+      if (consumedToken.count !== 1) {
+        throw new AppError(
+          400,
+          'INVALID_OR_EXPIRED_RESET_TOKEN',
+          'This password reset link is invalid or has expired. Request a new one.'
+        );
+      }
+
+      await tx.user.update({
+        where: { id: resetToken.userId },
+        data: { passwordHash },
+      });
+      await tx.session.deleteMany({ where: { userId: resetToken.userId } });
+      await tx.passwordResetToken.updateMany({
+        where: { userId: resetToken.userId, usedAt: null },
+        data: { usedAt: now },
+      });
+    });
+
+    res.json({ message: 'Password reset successfully. You can now sign in.' });
   } catch (err) {
     next(err);
   }

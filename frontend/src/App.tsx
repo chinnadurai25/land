@@ -11,6 +11,7 @@ import { AddPropertyPage } from './pages/AddPropertyPage';
 import { AdminPage } from './pages/AdminPage';
 import { HomePage } from './pages/HomePage';
 import { PropertyDetailsPage } from './pages/PropertyDetailsPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import type { PropertyItem } from './types';
 import { toLocalitySlug } from './utils/seo';
 
@@ -105,6 +106,7 @@ function AppShell() {
             }
           />
           <Route path="/admin" element={<AdminPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="*" element={<HomePage {...homeProps} />} />
         </Routes>
       </div>

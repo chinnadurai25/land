@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Heart, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Heart, MapPin, Phone } from 'lucide-react';
 import type { PropertyItem } from '../types';
 import {
   FACING_LABELS,
@@ -78,6 +78,12 @@ export function PropertyCard({
               <span className="inline-flex items-center rounded-full bg-[#1B7A56]/95 px-3.5 py-1.5 text-[14px] font-bold text-white shadow-sm">
                 {property.listingPurpose === 'SALE' ? 'For Sale' : 'For Rent'}
               </span>
+              {property.publicationStatus === 'PUBLISHED' && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#E7F5EE]/95 px-3 py-1.5 text-[14px] font-bold text-[#1B7A56] shadow-sm">
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  Admin approved
+                </span>
+              )}
             </div>
 
             <button
