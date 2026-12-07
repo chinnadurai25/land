@@ -1,5 +1,18 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 
+export function resolveApiAssetUrl(url: string): string {
+  if (!url) return url;
+  if (/^https?:\/\//i.test(url)) return url;
+  if (/^\/api\/v1\//.test(url) && /^https?:\/\//i.test(API_BASE)) {
+    try {
+      return `${new URL(API_BASE).origin}${url}`;
+    } catch {
+      return url;
+    }
+  }
+  return url;
+}
+
 let csrfTokenMemory: string | null = null;
 
 function readCsrfCookie(): string | null {
