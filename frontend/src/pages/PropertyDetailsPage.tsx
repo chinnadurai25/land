@@ -7,7 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
-  ExternalLink,
   Heart,
   Landmark,
   MapPin,
@@ -299,10 +298,6 @@ export function PropertyDetailsPage() {
       ? ''
       : property.description.slice(amenitiesIndex + amenitiesMarker.length);
   const locationLabel = formatLocationLine(property.location.locality, property.location.city);
-  const locationQuery = encodeURIComponent(
-    `${property.location.locality}, ${property.location.city}, ${property.location.state}`
-  );
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${locationQuery}`;
   const contactPhone = property.owner?.phone || '+914522530100';
   const whatsappUrl = `https://wa.me/${contactPhone.replace(/\D/g, '')}?text=${encodeURIComponent(
     `Hello Landnest, I am interested in "${property.title}" at ${locationLabel} (${formatPropertyPrice(
@@ -538,31 +533,6 @@ export function PropertyDetailsPage() {
                 </div>
               ))}
             </dl>
-          </section>
-
-          <section className="rounded-[24px] border border-[#C6E2D3] bg-[#E7F5EE] p-5 sm:p-7">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1B7A56] text-white">
-                  <MapPin className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <div>
-                  <h2 className="text-[21.78px] font-bold text-[#123326]">Location</h2>
-                  <p className="mt-1 text-[14px] text-[#3E584A]">
-                    {locationLabel}, {property.location.state}
-                  </p>
-                </div>
-              </div>
-              <a
-                href={mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#1B7A56] bg-white px-5 py-3 text-[14px] font-bold text-[#1B7A56] hover:bg-[#1B7A56] hover:text-white"
-              >
-                Open in Google Maps
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
           </section>
 
           {related.length > 0 && (
