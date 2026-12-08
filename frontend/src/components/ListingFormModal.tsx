@@ -69,6 +69,12 @@ export function ListingFormModal({
   const [submittedProperty, setSubmittedProperty] = useState<PropertyItem | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
+  const notifyImagesChanged = (updatedImages: PropertyImageItem[]) => {
+    if (editingProperty) {
+      onSaved({ ...editingProperty, images: updatedImages }, 'Property images updated.');
+    }
+  };
+
   useEffect(() => {
     if (!open) return;
     setDraftReady(false);
@@ -358,6 +364,7 @@ export function ListingFormModal({
       }
 
       let imageCount = images.length;
+      let updatedImages = images;
       let uploadedCount = 0;
       const failures: string[] = [];
 
@@ -376,7 +383,8 @@ export function ListingFormModal({
             }
           );
 
-          setImages((prev) => [...prev, res.image]);
+          updatedImages = [...updatedImages, res.image];
+          setImages(updatedImages);
           imageCount += 1;
           uploadedCount += 1;
         } catch (err) {
@@ -386,6 +394,10 @@ export function ListingFormModal({
               : 'Ensure the image is JPEG, PNG, or WebP under 5 MB.';
           failures.push(`${file.name}: ${reason}`);
         }
+      }
+
+      if (uploadedCount > 0) {
+        notifyImagesChanged(updatedImages);
       }
 
       if (failures.length > 0) {
@@ -417,7 +429,9 @@ export function ListingFormModal({
         method: 'PATCH',
         body: JSON.stringify({ isCover: true }),
       });
-      setImages((prev) => prev.map((img) => ({ ...img, isCover: img.id === imageId })));
+      const updatedImages = images.map((img) => ({ ...img, isCover: img.id === imageId }));
+      setImages(updatedImages);
+      notifyImagesChanged(updatedImages);
     } catch {
       setFeedback({ type: 'error', text: 'Could not update cover photo.' });
     }
@@ -427,7 +441,13 @@ export function ListingFormModal({
     if (!propertyId) return;
     try {
       await apiFetch(`/properties/${propertyId}/images/${imageId}`, { method: 'DELETE' });
-      setImages((prev) => prev.filter((img) => img.id !== imageId));
+      const removedImage = images.find((img) => img.id === imageId);
+      const updatedImages = images.filter((img) => img.id !== imageId);
+      if (removedImage?.isCover && updatedImages[0]) {
+        updatedImages[0] = { ...updatedImages[0], isCover: true };
+      }
+      setImages(updatedImages);
+      notifyImagesChanged(updatedImages);
     } catch {
       setFeedback({ type: 'error', text: 'Could not delete image.' });
     }
@@ -835,7 +855,7 @@ export function ListingFormModal({
                 <option value="LAYOUT">Layout Diagram</option>
               </select>
 
-              <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#1B7A56] px-5 py-2 text-[14px] font-bold text-white hover:bg-[#0F766E]">
+              <label className="relative inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#1B7A56] px-5 py-2 text-[14px] font-bold text-white hover:bg-[#0F766E]">
                 <Upload className="h-4 w-4" aria-hidden="true" />
                 <span>{uploading ? 'Uploading...' : 'Upload Image'}</span>
                 <input
@@ -844,7 +864,7 @@ export function ListingFormModal({
                   multiple
                   disabled={uploading}
                   onChange={handleFileChange}
-                  className="sr-only"
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
                 />
               </label>
             </div>
@@ -857,11 +877,11 @@ export function ListingFormModal({
                   key={img.id}
                   className="relative overflow-hidden rounded-2xl border border-[#C6E2D3] bg-white p-2 space-y-2"
                 >
-                  <div className="h-28 w-full overflow-hidden rounded-xl bg-[#E7F5EE]">
+                  <div className="h-48 w-full overflow-hidden rounded-xl bg-[#E7F5EE] sm:h-56">
                     <SafeImage
-                      src={img.thumbnailUrl || img.imageUrl}
+                      src={img.imageUrl}
                       alt={img.altText}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </div>
                   <div className="flex items-center justify-between gap-1">
@@ -1040,6 +1060,7 @@ export function ListingFormModal({
       subtitle="Save a draft in your account and submit for team review before public listing."
       maxWidthClass="max-w-4xl"
       fullScreenMobile
+      fullScreen={Boolean(editingProperty)}
     >
       {formContent}
     </AccessibleModal>

@@ -15,7 +15,6 @@ interface PropertyListingsSectionProps {
   onPageChange: (page: number) => void;
   onClearFilters: () => void;
   onOpenDetails: (property: PropertyItem) => void;
-  onToggleFavorite: (property: PropertyItem) => void;
 }
 
 export function PropertyListingsSection({
@@ -30,7 +29,6 @@ export function PropertyListingsSection({
   onPageChange,
   onClearFilters,
   onOpenDetails,
-  onToggleFavorite,
 }: PropertyListingsSectionProps) {
   const hasActiveFilters =
     Boolean(filters.type) ||
@@ -198,7 +196,6 @@ export function PropertyListingsSection({
                 property={property}
                 index={index}
                 onOpenDetails={onOpenDetails}
-                onToggleFavorite={onToggleFavorite}
               />
             ))}
           </div>

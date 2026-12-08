@@ -72,7 +72,7 @@ export function HomePage({
   }>();
   const navigate = useNavigate();
   const routerLocation = useLocation();
-  const { user, openAuthModal } = useAuth();
+  const { user } = useAuth();
 
   const filters = useMemo(
     () => deriveFilters(searchParams, routePurpose, localitySlug),
@@ -299,33 +299,6 @@ export function HomePage({
     });
   };
 
-  const handleToggleFavorite = async (property: PropertyItem) => {
-    if (!user) {
-      openAuthModal({
-        notice: 'Sign in or create an account to save properties across your devices.',
-      });
-      return;
-    }
-
-    const nextFavorited = !property.isFavorited;
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === property.id ? { ...item, isFavorited: nextFavorited } : item
-      )
-    );
-    try {
-      await apiFetch(`/me/favorites/${property.id}`, {
-        method: nextFavorited ? 'POST' : 'DELETE',
-      });
-    } catch {
-      setItems((prev) =>
-        prev.map((item) =>
-          item.id === property.id ? { ...item, isFavorited: !nextFavorited } : item
-        )
-      );
-    }
-  };
-
   return (
     <main>
       <Hero
@@ -381,7 +354,6 @@ export function HomePage({
           navigate('/');
         }}
         onOpenDetails={handleOpenDetails}
-        onToggleFavorite={(prop) => void handleToggleFavorite(prop)}
       />
 
       <TrustSection />

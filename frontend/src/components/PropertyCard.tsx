@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, Heart, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
 import type { PropertyItem } from '../types';
 import {
   FACING_LABELS,
@@ -14,15 +14,9 @@ interface PropertyCardProps {
   property: PropertyItem;
   index: number;
   onOpenDetails: (property: PropertyItem) => void;
-  onToggleFavorite: (property: PropertyItem) => void;
 }
 
-export function PropertyCard({
-  property,
-  index,
-  onOpenDetails,
-  onToggleFavorite,
-}: PropertyCardProps) {
+export function PropertyCard({ property, index, onOpenDetails }: PropertyCardProps) {
   const shouldReduceMotion = useReducedMotion();
   const coverImage = property.images[0];
   const imageSrc = coverImage?.thumbnailUrl || coverImage?.imageUrl || '/images/plot-bama.svg';
@@ -63,7 +57,7 @@ export function PropertyCard({
             />
           </button>
 
-          {/* Top Badges + Favorite Button */}
+          {/* Top Badges */}
           <div className="pointer-events-none absolute top-3 left-3 right-3 flex flex-wrap items-start justify-between gap-2">
             <div className="flex flex-wrap gap-2">
               <span
@@ -78,34 +72,7 @@ export function PropertyCard({
               <span className="inline-flex items-center rounded-full bg-[#1B7A56]/95 px-3.5 py-1.5 text-[14px] font-bold text-white shadow-sm">
                 {property.listingPurpose === 'SALE' ? 'For Sale' : 'For Rent'}
               </span>
-              {property.publicationStatus === 'PUBLISHED' && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#E7F5EE]/95 px-3 py-1.5 text-[14px] font-bold text-[#1B7A56] shadow-sm">
-                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                  Admin approved
-                </span>
-              )}
             </div>
-
-            <button
-              type="button"
-              onClick={() => onToggleFavorite(property)}
-              aria-label={
-                property.isFavorited
-                  ? `Remove ${property.title} from saved properties`
-                  : `Save ${property.title} to favorites`
-              }
-              aria-pressed={property.isFavorited}
-              className={`pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border shadow-sm transition-colors ${
-                property.isFavorited
-                  ? 'border-[#1B7A56] bg-[#1B7A56] text-white'
-                  : 'border-white/60 bg-[#F7FBF8]/90 text-[#123326] hover:bg-white'
-              }`}
-            >
-              <Heart
-                className={`h-5 w-5 ${property.isFavorited ? 'fill-current' : ''}`}
-                aria-hidden="true"
-              />
-            </button>
           </div>
 
           {/* Bottom Area Overlay */}

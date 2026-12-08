@@ -9,6 +9,7 @@ interface AccessibleModalProps {
   subtitle?: string;
   maxWidthClass?: string;
   fullScreenMobile?: boolean;
+  fullScreen?: boolean;
   children: React.ReactNode;
 }
 
@@ -22,6 +23,7 @@ export function AccessibleModal({
   subtitle,
   maxWidthClass = 'max-w-3xl',
   fullScreenMobile = true,
+  fullScreen = false,
   children,
 }: AccessibleModalProps) {
   const titleId = useId();
@@ -89,7 +91,9 @@ export function AccessibleModal({
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center sm:p-4 md:p-6"
+          className={`fixed inset-0 z-50 flex items-center justify-center ${
+            fullScreen ? '' : 'sm:p-4 md:p-6'
+          }`}
           role="presentation"
         >
           <motion.div
@@ -112,11 +116,13 @@ export function AccessibleModal({
             animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.98 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: 'easeOut' }}
-            className={`relative z-10 flex w-full flex-col bg-[#F7FBF8] border border-[#C6E2D3] shadow-2xl overflow-hidden ${
-              fullScreenMobile
-                ? 'h-full sm:h-auto sm:max-h-[92vh] sm:rounded-[28px]'
-                : 'max-h-[92vh] mx-3 rounded-[24px] sm:rounded-[28px]'
-            } ${maxWidthClass}`}
+            className={`relative z-10 flex min-h-0 w-full flex-col bg-[#F7FBF8] border border-[#C6E2D3] shadow-2xl overflow-hidden ${
+              fullScreen
+                ? 'h-full max-h-full max-w-none rounded-none'
+                : fullScreenMobile
+                  ? 'h-full sm:h-auto sm:max-h-[92vh] sm:rounded-[28px]'
+                  : 'max-h-[92vh] mx-3 rounded-[24px] sm:rounded-[28px]'
+            } ${fullScreen ? '' : maxWidthClass}`}
             style={{
               paddingBottom: fullScreenMobile ? 'env(safe-area-inset-bottom)' : undefined,
             }}
@@ -143,7 +149,9 @@ export function AccessibleModal({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">{children}</div>
+            <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
+              {children}
+            </div>
           </motion.div>
         </div>
       )}

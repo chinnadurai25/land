@@ -551,7 +551,6 @@ export function PropertyDetailsPage() {
                         state: { returnTo: returnTo || `${location.pathname}${location.search}` },
                       })
                     }
-                    onToggleFavorite={(selected) => void handleToggleFavorite(selected)}
                   />
                 ))}
               </div>

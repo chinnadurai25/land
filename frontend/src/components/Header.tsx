@@ -3,9 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   LogOut,
-  Mail,
   Menu,
-  Phone,
   Plus,
   ShieldCheck,
   User as UserIcon,
@@ -39,29 +37,6 @@ export function Header({ onNavigateSection, onAddFreeListing }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full">
-      <div className="bg-gradient-to-r from-[#1B7A56] to-[#3B9E6D] text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-2 text-[11.88px] sm:px-6 sm:text-[14px]">
-          <p className="font-medium">Your next chapter begins anywhere in Tamil Nadu.</p>
-          <div className="flex items-center gap-6">
-            <a
-              href="mailto:hello@propers.in"
-              className="hidden items-center gap-2 transition-colors hover:text-[#E7F5EE] sm:inline-flex"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>hello@propers.in</span>
-            </a>
-            <a
-              href="tel:+914522530100"
-              className="inline-flex items-center gap-2 transition-colors hover:text-[#E7F5EE]"
-            >
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">+91 452 253 0100</span>
-              <span className="sm:hidden">Call us</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
       <div className="border-b border-[#C6E2D3] bg-[#F7FBF8]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:py-3.5">
           {/* Logo */}
