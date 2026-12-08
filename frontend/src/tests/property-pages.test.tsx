@@ -12,6 +12,7 @@ import type { PropertyImageItem, PropertyItem } from '../types';
 vi.mock('../api/client', () => ({
   apiFetch: vi.fn(),
   ApiError: class ApiError extends Error {},
+  resolveApiAssetUrl: (url: string) => url,
 }));
 
 vi.mock('../context/AuthContext', () => ({

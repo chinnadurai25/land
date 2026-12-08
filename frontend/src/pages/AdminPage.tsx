@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { apiFetch, ApiError } from '../api/client';
 import { AccessibleModal } from '../components/AccessibleModal';
+import { SafeImage } from '../components/SafeImage';
 import { useAuth } from '../context/AuthContext';
 import type {
   AccountStatus,
@@ -782,6 +783,26 @@ export function AdminPage() {
                       {formatPropertyPrice(prop.price, prop.listingPurpose, prop.rentPeriod)}
                     </p>
                   </div>
+
+                  {prop.images.length > 0 && (
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      {prop.images.map((image) => (
+                        <div
+                          key={image.id}
+                          className="overflow-hidden rounded-xl border border-[#C6E2D3] bg-[#F7FBF8]"
+                        >
+                          <SafeImage
+                            src={image.thumbnailUrl || image.imageUrl}
+                            alt={image.altText}
+                            className="h-28 w-full object-cover"
+                          />
+                          <p className="px-2 py-1.5 text-xs font-medium text-[#52675D]">
+                            {image.category === 'LAYOUT' ? 'Layout' : 'Site photo'}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                   {/* Property Validation Specs */}
                   <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#E7F5EE] bg-[#F7FBF8] p-3.5 text-[14px]">
